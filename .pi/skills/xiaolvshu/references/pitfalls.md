@@ -26,7 +26,7 @@
 
 ## 审图阶段
 
-10. **审图 agent 误读"缺字/截断"**：读图 OCR 假阴性率高（首发 5 判 4 误："合集/地/惯。"全部实际完好），直接采信会白白重渲甚至改错文案。-> 凡"疑似缺字/截断"，亲自开图逐字转录核验后才可采信；核验通过即推翻，notes 写明核验方式。（dev-docs/experience/sticker-review-agent-misread-truncation.md）2026-11-16 LoopForge 篇补充：workflow 审图 agent 本环境无读图工具时会自调外部视觉 API（DashScope qwen-vl）兜底，其风格性意见（"卖点横排不可辨""金句偏上留白大"）也可能把组件设计当缺陷——同样亲核后推翻，组件契约与容量纪律表是推翻依据。
+10. **审图 agent 误读"缺字/截断"**：读图 OCR 假阴性率高（首发 5 判 4 误："合集/地/惯。"全部实际完好），直接采信会白白重渲甚至改错文案。-> 凡"疑似缺字/截断"，亲自开图逐字转录核验后才可采信；核验通过即推翻，notes 写明核验方式。（dev-docs/experience/sticker-review-agent-misread-truncation.md）2026-11-16 LoopForge 篇补充：workflow 审图 agent 本环境无读图工具时会自调外部视觉 API（DashScope qwen-vl）兜底，其风格性意见（"卖点横排不可辨""金句偏上留白大"）也可能把组件设计当缺陷——同样亲核后推翻，组件契约与容量纪律表是推翻依据。2026-11-29 sakurai-skill 篇补充：主模型无视觉时用嵌套 headless pi + 视觉模型 @file 传图可替代外部 API（本例 glm-5.3-flash），但小字号误读依旧：攒气→携气、srv1→srtv1（srv1 是 YouTube 字幕格式术语、本字正确）、CSS text-transform 大写被当文案改写——三处均靠**源文件（diagrams/*.html 与 index.html 变量）grep 核实推翻**；风格性意见（quote 下部 68% 留白失衡）再次被 LoopForge 先例推翻。判定纪律不变：视觉意见只当线索，源文件+组件契约+像素分析（零依赖 PNG 逐行墨迹扫描）才是判据。
 
 ## 发布阶段
 
