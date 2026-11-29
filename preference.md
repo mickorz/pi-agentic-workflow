@@ -34,4 +34,5 @@
 - **2026-11-27** xiaolvshu 素材策略定案：图像素材只做贴图+截图（两条真实通道）；AI 生图维持 2026-11-19 克制偏好不收紧；全组统一 3:4 1080x1440（封面定全组展示比例，组内永不混尺寸）；文字卡/清单/金句页保留（"只做贴图和截图"指图像素材来源，非页面类型）。出处：小红书配图尺寸干货文对照后用户拍板。
 - **2026-11-14** 小绿书/文章线文章目录一律建在 vault `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/`，不在 git 仓库内建 60_Workspace（仓库内目录会被仓库根 `.aws-article` 截胡 find_config_root 导致凭据找不到，且素材混入 git）。详见 dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。
 - **2026-11-16** xiaolvshu 大纲.md 必含发布标题候选小节：>=2 个候选、每条 len() 实测 <=20 字、标出首选；确认点 1 连标题一起定，pages.json.title 与 --title 锁同一候选。已同步入 xiaolvshu SKILL.md 确认点 1 段。
+- **2026-11-29** xiaolvshu GitHub 克隆不进 vault：GitHub 仓库链接输入的克隆统一落本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`（Windows：`C:\Users\<用户>\xiaolvshu-repos\`），不再 clone 进文章目录 `引用/`——vault 走坚果云同步，全量克隆含 .git 占网盘空间；克隆可复用（同 URL 直接用，要新版重 clone），vault 内只留复制进 `_cards/assets/` 的最终素材，译制 README.zh-CN.md 也落克隆目录。已同步入 xiaolvshu SKILL.md；当日 15 个存量克隆已迁出 vault（清单见 `~/xiaolvshu-repos/README.md`）。出处：sakurai-skill 篇用户反馈网盘空间占用。
 - **2026-11-04** 工作台切过主题的文章必须走 layout-html 入箱（publish --html-file layout.html），不能落回默认固定转换。

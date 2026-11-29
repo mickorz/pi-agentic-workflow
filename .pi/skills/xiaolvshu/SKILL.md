@@ -1,7 +1,7 @@
 ---
 name: xiaolvshu
 display_name: 小绿书创作全流程
-description: 素材(本地文章目录或 GitHub 仓库链接，2026-11-12 起支持 GitHub 链接，clone 入 引用/ 后流程同本地)到成套 3:4 小绿书卡片(封面+内容页)的完整流程：页面规划(大纲.md 用户确认，两确认点制 2026-11-12)->版式渲染与截图证据页->审图(误读亲核)->两阶段发布授权->newspic 入草稿箱(后台手发)。生图唯一通道 image-use(ChatGPT 订阅，无授权门)。Use when 用户要把素材/github 项目"做成小绿书/做成卡片/卡片化/发布贴图/发布图片帖"。
+description: 素材(本地文章目录或 GitHub 仓库链接，2026-11-12 起支持 GitHub 链接，2026-11-29 起 clone 入 ~/xiaolvshu-repos/ 本地缓存、不进 vault，流程同本地)到成套 3:4 小绿书卡片(封面+内容页)的完整流程：页面规划(大纲.md 用户确认，两确认点制 2026-11-12)->版式渲染与截图证据页->审图(误读亲核)->两阶段发布授权->newspic 入草稿箱(后台手发)。生图唯一通道 image-use(ChatGPT 订阅，无授权门)。Use when 用户要把素材/github 项目"做成小绿书/做成卡片/卡片化/发布贴图/发布图片帖"。
 description_zh: 素材到成套卡片、审图、newspic 入草稿箱的小绿书生产全流程，含页面容量纪律与踩坑规避清单。
 ---
 
@@ -24,7 +24,7 @@ description_zh: 素材到成套卡片、审图、newspic 入草稿箱的小绿�
 | E 发表 | 公众号后台手动发表（无自动发表通道） | — |
 | F 发布登记 | 发布成功后跑 publish_ledger.py 登记（含类型标签）| `<vault>/60_Workspace/写作/单篇/发布索引.json` |
 
-文章目录约定：**一律建在 Obsidian vault 内** `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/`（2026-11-14 定案）。红线：**严禁建在 pi-workflow 仓库内**（含新建仓库内 60_Workspace）——仓库根 `.aws-article/` 只存 vault_root 指针无 aws.env，会让 publish.py 向上查找提前命中致凭据找不到；且仓库内目录未 gitignore，素材/产物会混入 git。踩坑记录：dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。卡片工作目录 `_cards/` 在文章目录下，与文章线 imgs/ 天然隔离（publish-state 记 kind=sticker，混型发布显式拒绝）。
+文章目录约定：**一律建在 Obsidian vault 内** `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/`（2026-11-14 定案）。红线：**严禁建在 pi-workflow 仓库内**（含新建仓库内 60_Workspace）——仓库根 `.aws-article/` 只存 vault_root 指针无 aws.env，会让 publish.py 向上查找提前命中致凭据找不到；且仓库内目录未 gitignore，素材/产物会混入 git。踩坑记录：dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。**GitHub 仓库克隆不落 vault（2026-11-29 定案）**：vault 走坚果云网盘同步，全量克隆（含 .git）动辄数十 MB 占网盘空间——克隆统一放本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`（见下文「输入两种」；存量克隆同日已迁出，清单在 `~/xiaolvshu-repos/README.md`）。卡片工作目录 `_cards/` 在文章目录下，与文章线 imgs/ 天然隔离（publish-state 记 kind=sticker，混型发布显式拒绝）。
 
 ## 耗时记录（2026-11-11 新增，复用文章线 track_time.py）
 
@@ -73,11 +73,11 @@ python3 "$S" report --vault-root "<vault>/60_Workspace/写作/单篇"
 **输入两种（2026-11-12 新增 GitHub 链接）**：
 
 1. **本地文章目录**（现有方式）：素材已在 vault `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/` 下
-2. **GitHub 仓库链接**（如 `https://github.com/can4hou6joeng4/boss-agent-cli`）：agent 建文章目录（主题取 repo 名，**必须建在 vault `E:/Obsidian/newsky/60_Workspace/写作/单篇/` 下**，见上方红线）后 `git clone --depth 1 <url> "<文章目录>/引用/<repo名>/"`，从 README/docs/仓库结构提取素材三问的答案；截图素材从仓库内图片/演示 assets 取（复制进 `_cards/assets/` 走 prep_screenshots）；仓库拉取失败（私有/网络）→ 用 zread 系列 GitHub 工具读结构化内容作为回落；后续流程与本地目录完全一致
+2. **GitHub 仓库链接**（如 `https://github.com/can4hou6joeng4/boss-agent-cli`）：agent 建文章目录（主题取 repo 名，**必须建在 vault `E:/Obsidian/newsky/60_Workspace/写作/单篇/` 下**，见上方红线）后克隆仓库、从 README/docs/仓库结构提取素材三问的答案；截图素材从仓库内图片/演示 assets 取（复制进 `_cards/assets/` 走 prep_screenshots）；仓库拉取失败（私有/网络）→ 用 zread 系列 GitHub 工具读结构化内容作为回落；后续流程与本地目录完全一致。**克隆落点（2026-11-29 定案）：本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`**（Windows：`C:\Users\<用户>\xiaolvshu-repos\`），命令 `git clone --depth 1 <url> ~/xiaolvshu-repos/<owner>-<repo>/`——**不再 clone 进 `<文章目录>/引用/`**（旧做法，vault 坚果云同步、全量克隆含 .git 占网盘空间）；已存在同 URL 克隆直接复用（要新版本 rm 后重 clone）；克隆在 vault 外，**把克隆绝对路径记进 `_cards/大纲.md` 素材来源行**，防后续找不到；翻译版 README.zh-CN.md 等中间产物也落克隆目录不落 vault，vault 内只留复制进 `_cards/assets/` 的最终素材
 
 **README 首屏截图（2026-11-27 新增，仅 tool/hybrid 类；skill-library 类跳过本节，走模式 B 结构化分析）**：用 chrome-use（chrome_devtools 系列）打开仓库页，截 README 渲染区首屏存 `_cards/assets/github-readme-first-screen.png`；该文件存在时 workflow 规划提示词强制第一页 role=cover + screenshot-with-caption（真实项目截图作封面，对齐真实素材优先偏好）。要点：
 
-- **语言变体优先；无中文版先翻译再截（2026-11-27 二次迭代）**：①有中文变体（README.zh-CN.md 等）→ 从 README 内语言切换链接解析真实路径（如 `/blob/main/README.zh-CN.md`），走 blob 页渲染预览截图；②**无中文变体 → 先翻译出中文版再截，不截英文**（读者看不懂英文）：翻译保 markdown 结构（标题/列表/代码块/链接/表格原样，专有名词/命令/模型名保留英文），落 `<文章目录>/引用/<repo>/README.zh-CN.md`；渲染 = `gh api markdown -f text="$MD" -f mode=gfm -f context="<owner>/<repo>"`（gh 已认证 5000/h；**gfm 模式+仓库 context 更贴近 README 原生语义**——表格/任务列表/仓库引用，2026-11-27 评审建议，后续仓库默认用 gfm；helix 篇无表格用的 markdown 模式）优先，匿名 urllib（60/h/IP）回落；得 HTML 片段 → 在英文 blob 页 evaluate 注入 `article.markdown-body.innerHTML`（样式 100% GitHub 原生，读者无感知）→ 钉元素法照旧；注入被 React 洗掉就重新注入再截
+- **语言变体优先；无中文版先翻译再截（2026-11-27 二次迭代）**：①有中文变体（README.zh-CN.md 等）→ 从 README 内语言切换链接解析真实路径（如 `/blob/main/README.zh-CN.md`），走 blob 页渲染预览截图；②**无中文变体 → 先翻译出中文版再截，不截英文**（读者看不懂英文）：翻译保 markdown 结构（标题/列表/代码块/链接/表格原样，专有名词/命令/模型名保留英文），落克隆目录 `~/xiaolvshu-repos/<owner>-<repo>/README.zh-CN.md`（不进 vault）；渲染 = `gh api markdown -f text="$MD" -f mode=gfm -f context="<owner>/<repo>"`（gh 已认证 5000/h；**gfm 模式+仓库 context 更贴近 README 原生语义**——表格/任务列表/仓库引用，2026-11-27 评审建议，后续仓库默认用 gfm；helix 篇无表格用的 markdown 模式）优先，匿名 urllib（60/h/IP）回落；得 HTML 片段 → 在英文 blob 页 evaluate 注入 `article.markdown-body.innerHTML`（样式 100% GitHub 原生，读者无感知）→ 钉元素法照旧；注入被 React 洗掉就重新注入再截
   - **首屏中文结构调优（helix 篇实测）**：若原 README 首屏被大图占据（Logo+截图占满 823px，中文全在下方），翻译版可把中文简介/特性段移到图片段之前——本地化排版本就是翻译职责，保证首屏有中文
   - **图片徽章网络不可靠**：shields.io 徽章（camo 代理或直连）在部分网络会破图（helix 篇 5/5 破）→ 翻译版把图片徽章改成纯文字链接行（永不破图）
   - **相对路径重写（注入前对 markdown 源做，比改 HTML 稳）**：API 不知道文件在仓库的位置。以 README 所在目录为基准：`base_raw=https://raw.githubusercontent.com/<owner>/<repo>/<分支>/<readme目录>/`、`base_blob=https://github.com/<owner>/<repo>/blob/<分支>/<readme目录>/`；图片 `](./a.png)`/`](a.png)`/`](../x.png)` 及 `<img src="相对">` → `base_raw`+归化路径；链接指向 `.md`/无扩展名 → `base_blob`+路径；`#锚点`与绝对 http(s) 保持原样（不重写）
