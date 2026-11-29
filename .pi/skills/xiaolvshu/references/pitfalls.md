@@ -66,6 +66,13 @@
 - **源图本身有残行/瑕疵时先修图再渲染**：chrome 打开 file:// 源图 → canvas drawImage + fillRect 涂白 → 替换 body 按 1:1 CSS px 展示 → emulate 同尺寸 @dpr1 视口截图，得像素 1:1 新 PNG（不写 PNG 解码器，#21 同源；file:// 页 canvas 无跨域污染）
 - **疑似“切边”必须实测**：Range.getClientRects() 量行右缘 vs 文章盒右缘——本次 zai 两次报“疑似轻微切到”，实测余量 168px，纯误报（C 节铁律实证）
 
+## 26. SVG `<image>` 加载检查 naturalWidth 假阴性（2026-11-29，sakurai-skill 篇）
+
+- 症状：图形页（diagram 嵌真实产物小图）渲染前检查 `image.naturalWidth === 0` 计数=0，实际图片文件名写错（hajiki-icon.png 不存在）却检查通过，截图出来是破图占位符
+- 根因：SVG `<image>` 元素无 `naturalWidth` 属性（undefined），把 undefined 当 1 放行 = 假阴性；skill 原文的 naturalWidth 检查口径只适用于 HTML `<img>`
+- 解法：对 SVG `<image>` 用 `new Image(); im.src = new URL(href, location.href); await im.decode(); im.naturalWidth === 0 则真失败`（fetch+Image 双重探测）；截图前目检一张即可兜底
+- 规矩：图形页嵌图后先目检再进后续阶段；检查口径按元素类型分流（HTML img 用 naturalWidth，SVG image 用 Image 代理探测）
+
 ## 23. GitHub README 首屏截图三坑（2026-11-27，markitdown 实测）
 
 - **选择器漂移**：`#readme` 与 `[data-testid="readme"]` 在 2026-11 的 GitHub react 版仓库页已不存在，命中的是 `article.markdown-body`。-> 选择器按优先级逐级回落，命中后用 innerText 长度（>=500 字符量级）+ 可见性确认是 README 正文，不假设 DOM 恒定
