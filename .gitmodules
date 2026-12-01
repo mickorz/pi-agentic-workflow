@@ -75,3 +75,7 @@
 	path = thirdparties/mdldm-maitian
 	url = https://github.com/mickorz/mdldm-maitian.git
 	branch = main
+[submodule "thirdparties/ref-to-pptx-skill"]
+	path = thirdparties/ref-to-pptx-skill
+	url = https://github.com/forguse/ref-to-pptx-skill.git
+	branch = main
