@@ -164,6 +164,7 @@ AI 生图页（可选）：**通道唯一 image-use（2026-11-12 定案：ChatGP
 **图形页（流程图/架构图/结构化清单，2026-11-11 新增）**：内容含流程/架构/分组关系、纯文字卡表达不了时，用 diagram-design 规范手绘 SVG（参考 `.pi/skills/xiaolvshu/assets/diagram-templates/` 两个模板：workflow-map 架构图 / install-flow 流程图，参数化点见文件头注释；版式选型查同目录 PROTOTYPES.md 原型库——2026-12-02 新增：L 分层/P 并列/F 流程/D 全貌细节/M 映射五系列，每条带构图关系/可调变量/验收判据三段式，大纲标注原型编号；ref-to-pptx page-prototypes 机制借鉴）。**风格规范读 `assets/style-profile.json`**（2026-12-01 定案：02-七件套偏好结构化——palette/typography/spacing/composition/constraints 五段确定性输入；分层/清单/对比类讲解图默认沿用，流程/架构图可按内容选模板灰系或本规范；ref-to-pptx 调研后元素级借鉴，调研见 dev-docs/research/2026-12-01-ref-to-pptx-参考驱动页面生成调研.md）。硬纪律：
 - **SVG viewBox 正方形 800×800 = well_ratio 1x1 比例**——图比例=框比例，免疫 contain/cover/fill 一切裁切与变形坑（pitfalls #19）
 - 文字 ≥16px（viewBox 基准，落卡后 ≈14px）；命令/路径一律 Geist Mono；accent 单色 ≤2 处
+- 绘成 .svg 后先跑 `python3 .pi/skills/xiaolvshu/scripts/audit_svg.py --svg <file.svg>` （2026-12-02 新增：出界/字号/accent-warning 计数程序化自检，读 style-profile constraints；配套自测 audit_svg_Example.py；模板 HTML 为历史结构参考其字号偏小，新绘 SVG 以 audit 通过为准）
 - 产出链：chrome emulate 1200×1200 打开 HTML → 截图 → 裁出 svg 区域（body flex 居中：x=(宽-800)/2, y=(高-800)/2，尺寸 800×800）→ 存 `_cards/assets/<名称>.png` → pages.json 用 screenshot-with-caption + well_ratio 1x1 + crop manual contain
 - 渲染前跑 `python3 .pi/skills/xiaolvshu/scripts/preflight_fonts.py` 预置字体内嵌缓存（首次必跑，否则字体内嵌下载超时，见 pitfalls #20）
 
