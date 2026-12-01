@@ -45,7 +45,11 @@ def _check_required_fields(page: dict, spec: dict, errs: list) -> None:
             cur = cur[part]
         if cur is None:
             continue
-        if not isinstance(cur, str) and not isinstance(cur, list):
+        if typ is dict:
+            if not isinstance(cur, dict) or not cur:
+                errs.append(f"page.no={page.get('no')} 字段 {dotpath} 必须是非空对象")
+            continue
+        if not isinstance(cur, str) and not isinstance(cur, list) and not isinstance(cur, dict):
             errs.append(f"page.no={page.get('no')} 字段 {dotpath} 类型应为 {typ.__name__}")
             continue
         if typ is str and (not isinstance(cur, str) or not cur.strip()):
@@ -54,8 +58,9 @@ def _check_required_fields(page: dict, spec: dict, errs: list) -> None:
             if not isinstance(cur, list) or not cur:
                 errs.append(f"page.no={page.get('no')} 字段 {dotpath} 必须是非空数组")
                 continue
-            if not all(isinstance(x, str) and x.strip() for x in cur):
-                errs.append(f"page.no={page.get('no')} 字段 {dotpath} 元素必须是非空字符串")
+            # 元素允许非空字符串（points 等）或非空对象（process-card steps 的 {"t","d"} 等）
+            if not all((isinstance(x, str) and x.strip()) or (isinstance(x, dict) and x) for x in cur):
+                errs.append(f"page.no={page.get('no')} 字段 {dotpath} 元素必须是非空字符串或非空对象")
                 continue
             lo, hi = spec.get("points_range", (1, 99))
             if not (lo <= len(cur) <= hi):

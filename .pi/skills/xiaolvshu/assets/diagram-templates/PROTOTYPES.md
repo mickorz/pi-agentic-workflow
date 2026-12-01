@@ -1,5 +1,7 @@
 # 讲解图版式原型库（PROTOTYPES）
 
+> 分工（2026-12-02）：本库管 **SVG 图形页**（架构/流程/映射等需画图的构图）；**纯文字内容页**用 Text Layout System（text-card/editorial-essay/process-card/comparison-card，见 SKILL.md 版式选型与 components.py）——能当文字卡讲清的不画图，需要图形构图才来本库。
+
 按**当页任务**查找构图关系。每个原型给三段式：构图关系（怎么摆）/ 可调变量（能动什么）/ 验收判据（怎么算画对）。文字只表达构图关系，具体配色、字级、间距一律从 `../style-profile.json` 取（02-七件套规范），硬纪律（viewBox 800x800、字 ≥16px、accent ≤2、warning ≤1）不因原型放宽。
 
 与两个 HTML 模板的关系：`workflow-map.html`（架构图）/ `install-flow.html`（流程图）是 F 系列的可运行参考实现；其余原型是文字构图库，按关系现场绘 SVG。两者都过同一套验收。

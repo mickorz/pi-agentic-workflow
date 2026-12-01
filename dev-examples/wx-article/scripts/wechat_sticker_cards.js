@@ -116,10 +116,18 @@ if (pagesExists) {
     '3. ' + SKILL_GZ + '/references/platform-specs.md —— 3:4 尺寸/封面结构\n\n' +
     '硬性要求：\n' +
     '- schema_version=2；page 1 必须 role=cover；页数 1~9；no 唯一递增\n' +
-    '- source 仅 html|ai-image；html 页 layout 必须是组件表枚举：cover-hook/text-card/screenshot-with-caption/checklist/quote\n' +
+    '- source 仅 html|ai-image；html 页 layout 必须是组件表枚举：cover-hook/text-card/screenshot-with-caption/checklist/quote/editorial-essay/process-card/comparison-card\n' +
     '- screenshot 页 asset 以 _cards/assets/ 开头且文件真实存在（把用户截图复制到 ' + CARD + '/assets/）\n' +
     '- ai-image 页必须写 prompt（画面语义+3:4 竖版+中文文字直写+统一色板）\n' +
     '- title <=20 字（微信小绿书后台标题上限，2026-11-10 实测）；content(配文) <=1000 字\n\n' +
+    '- 文字版式选型（2026-12-02 Text Layout System，按内容结构选，勿全组千篇一律 text-card）：\n' +
+    '  一个观点/痛点 -> text-card(Statement)：copy.title 主标题 + body 单段 + 可选 copy.takeaway 结论行\n' +
+    '  解释原理/概念 -> editorial-essay：copy.body 用 \n 分 2-3 段（每段 1-2 句完整句），可选 copy.takeaway\n' +
+    '  介绍步骤/工作流 -> process-card：copy.steps=[{"t":"步骤名(<=8字)","d":"说明(完整句)"}] 3-5 步\n' +
+    '  表达差异/前后对照 -> comparison-card：copy.left/right={"tag":"标签","t":"标题","items":["要点"]} items 3-4 条\n' +
+    '  多个并列要点 -> checklist；金句结论 -> quote\n' +
+    '  密度纪律（layout-recipes 硬规则 >=75% 画布）：essay 至少 2 段+takeaway；process 每步说明完整句；comparison items 每条 6-12 字；内容不够就合并页或换版式，不许欠额发布\n' +
+    '  注意：竖版卡片(data-medium=card)下 comparison 为上下对照（Before 上/After 下+横线）、essay 为标题上解释下——Guizang 官方卡片媒介形态，勿要求左右分栏\n\n' +
     '写完后返回：页表摘要（页号/角色/layout/素材）。',
     { label: '页面规划', agentType: 'general' })
 }

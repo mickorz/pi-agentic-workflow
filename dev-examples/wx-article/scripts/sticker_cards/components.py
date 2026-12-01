@@ -56,6 +56,9 @@ KICKERS = {
     "evidence": "实证 · Evidence",
     "checklist": "清单 · Checklist",
     "quote": "引言 · Quote",
+    "process": "流程 · Process",
+    "compare": "对比 · Compare",
+    "explain": "解释 · Explain",
 }
 
 # 图框纵横比（gz-figure data-ratio 合法值；units 宽/高，用于 manual-crop 几何）
@@ -105,19 +108,133 @@ def _render_cover(page: dict, page_no: int, article_root: Path | None = None) ->
 
 
 def _render_text_card(page: dict, page_no: int, article_root: Path | None = None) -> str:
-    """单观点文字卡：kicker + h-display（大字）+ lead（正文）。"""
+    """Statement 观点卡：eyebrow + h-display 主标题 + lead 正文 + takeaway 结论行（2026-12-02 重构）。
+
+    行为修正：emphasis 不再劫持主标题（旧实现 emphasis or title），改为底部强调行；
+    title 永远是页面第一视觉重点。eyebrow 缺省用 KICKERS["point"]。
+    """
     copy = page["copy"]
     title = copy["title"]
     body = copy["body"]
-    emphasis = page.get("emphasis") or ""
-    big = esc_multiline(emphasis or title)
-    kick = esc(title if emphasis else KICKERS["point"])
+    eyebrow = copy.get("eyebrow") or KICKERS["point"]
+    takeaway = copy.get("takeaway") or page.get("emphasis") or ""
+    take_html = ""
+    if takeaway:
+        take_html = (
+            '        <div class="gz-compare__rule"></div>' + NL
+            + f'        <p class="gz-t-meta">{esc_multiline(takeaway)}</p>' + NL
+        )
     return (
         poster_open(page_no)
         + '      <div class="content stack gap-4">' + NL
-        + _kicker(kick)
-        + f'        <h1 class="h-display">{big}</h1>' + NL
+        + _kicker(esc(eyebrow))
+        + f'        <h1 class="h-display">{esc_multiline(title)}</h1>' + NL
         + f'        <p class="lead">{esc_multiline(body)}</p>' + NL
+        + take_html
+        + "      </div>" + NL
+        + POSTER_CLOSE
+    )
+
+
+def _render_editorial_essay(page: dict, page_no: int, article_root: Path | None = None) -> str:
+    """解释卡（M03 Editorial Essay Split，gz-components.md/layout-recipes.md）：左大标题+右多段+中细线。
+
+    copy.body 用 
+ 分段（2-3 段为宜，密度 >=75% 见 layout-recipes M03）。
+    """
+    copy = page["copy"]
+    title = copy["title"]
+    eyebrow = copy.get("eyebrow") or KICKERS["explain"]
+    paras = [s.strip() for s in copy["body"].split(chr(10)) if s.strip()]  # body 用换行分段
+    right = "".join(
+        f'          <p class="gz-t-small" style="margin-bottom:18px">{esc_multiline(s)}</p>' + NL
+        for s in paras
+    )
+    takeaway = copy.get("takeaway") or ""
+    take_html = (
+        f'          <p class="gz-t-meta" style="margin-top:8px">{esc_multiline(takeaway)}</p>' + NL
+        if takeaway else ""
+    )
+    return (
+        poster_open(page_no)
+        + '      <div class="content stack gap-4">' + NL
+        + _kicker(esc(eyebrow))
+        + '        <div class="gz-compare">' + NL
+        + '          <section class="gz-compare__side" data-side="before">' + NL
+        + f'            <h1 class="h-display">{esc_multiline(title)}</h1>' + NL
+        + "          </section>" + NL
+        + '          <div class="gz-compare__rule"></div>' + NL
+        + '          <section class="gz-compare__side" data-side="after">' + NL
+        + right
+        + take_html
+        + "          </section>" + NL
+        + "        </div>" + NL
+        + "      </div>" + NL
+        + POSTER_CLOSE
+    )
+
+
+def _render_process_card(page: dict, page_no: int, article_root: Path | None = None) -> str:
+    """轻流程卡（gz-process 编号流程）：copy.steps = [{"t": 名称, "d": 说明}]，3-6 步。"""
+    copy = page["copy"]
+    title = copy["title"]
+    eyebrow = copy.get("eyebrow") or KICKERS["process"]
+    steps = copy["steps"]
+    n = len(steps)
+    items = ""
+    for i, s in enumerate(steps, 1):
+        items += (
+            '      <li class="gz-process__step">' + NL
+            + f'        <span class="gz-process__nb gz-t-label">{i:02d}</span>' + NL
+            + f'        <h3 class="gz-process__title gz-t-heading">{esc(s.get("t", ""))}</h3>' + NL
+            + f'        <p class="gz-process__desc gz-t-small">{esc_multiline(s.get("d", ""))}</p>' + NL
+            + "      </li>" + NL
+        )
+    return (
+        poster_open(page_no)
+        + '      <div class="content stack gap-4">' + NL
+        + _kicker(esc(eyebrow))
+        + f'        <h1 class="h-display">{esc_multiline(title)}</h1>' + NL
+        + f'        <ol class="gz-process" style="--n:{n}">' + NL
+        + items
+        + "        </ol>" + NL
+        + "      </div>" + NL
+        + POSTER_CLOSE
+    )
+
+
+def _render_comparison_card(page: dict, page_no: int, article_root: Path | None = None) -> str:
+    """对比卡（gz-compare 前后对照）：copy.left/right = {"tag": 标签, "t": 标题, "items": [要点]}。"""
+    copy = page["copy"]
+    title = copy["title"]
+    eyebrow = copy.get("eyebrow") or KICKERS["compare"]
+
+    def side(side: dict, default_tag: str) -> str:
+        tag = esc(side.get("tag") or default_tag)
+        head = esc(side.get("t", ""))
+        rows = "".join(
+            f'          <li>{esc(x)}</li>' + NL for x in side.get("items", [])
+        )
+        return (
+            '          <section class="gz-compare__side" data-side="before">' + NL
+            + f'            <div class="gz-compare__tag gz-t-label">{tag}</div>' + NL
+            + f'            <h3 class="gz-compare__title gz-t-heading">{head}</h3>' + NL
+            + '            <ul class="gz-compare__list gz-t-small">' + NL
+            + rows
+            + "            </ul>" + NL
+            + "          </section>" + NL
+        )
+
+    return (
+        poster_open(page_no)
+        + '      <div class="content stack gap-4">' + NL
+        + _kicker(esc(eyebrow))
+        + f'        <h1 class="h-display">{esc_multiline(title)}</h1>' + NL
+        + '        <div class="gz-compare">' + NL
+        + side(copy["left"], "Before").replace('data-side="before"', 'data-side="before"', 1)
+        + '          <div class="gz-compare__rule"></div>' + NL
+        + side(copy["right"], "After").replace('data-side="before"', 'data-side="after"', 1)
+        + "        </div>" + NL
         + "      </div>" + NL
         + POSTER_CLOSE
     )
@@ -261,8 +378,24 @@ COMPONENTS: dict[str, dict] = {
     },
     "text-card": {
         "required": {"copy.title": str, "copy.body": str},
-        "optional": {"emphasis": str},
+        "optional": {"copy.eyebrow": str, "copy.takeaway": str, "emphasis": str},
         "render": _render_text_card,
+    },
+    "editorial-essay": {
+        "required": {"copy.title": str, "copy.body": str},
+        "optional": {"copy.eyebrow": str, "copy.takeaway": str},
+        "render": _render_editorial_essay,
+    },
+    "process-card": {
+        "required": {"copy.title": str, "copy.steps": list},
+        "optional": {"copy.eyebrow": str},
+        "steps_range": (3, 6),
+        "render": _render_process_card,
+    },
+    "comparison-card": {
+        "required": {"copy.title": str, "copy.left": dict, "copy.right": dict},
+        "optional": {"copy.eyebrow": str},
+        "render": _render_comparison_card,
     },
     "screenshot-with-caption": {
         "required": {"asset": str, "copy.title": str, "copy.caption": str},
