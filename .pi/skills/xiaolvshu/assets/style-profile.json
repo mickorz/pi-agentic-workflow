@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "xiaolvshu-diagram-02-七件套",
+  "basis": "preference.md 2026-11-12 生图偏好（02-七件套定样）的结构化版本；2026-12-01 ref-to-pptx 调研后定案元素级借鉴（style-profile 确定性输入）。适用范围：分层/清单/对比类技术讲解图默认沿用本规范；流程/架构图可按内容选用 diagram-templates 模板灰系或本规范。",
+  "canvas": [800, 800],
+  "language": "zh-CN",
+  "palette": {
+    "paper": "#F5F8FC",
+    "ink": "#142B49",
+    "accent": "#1776E8",
+    "secondary": "#16B6AF",
+    "warning": "#FF9B35"
+  },
+  "color_use": {
+    "paper": "全图底色，暖白不刺眼",
+    "ink": "标题与条块正文文字，深海蓝保证对比度",
+    "accent": "焦点元素（关键条块色底/焦点图形），全图不超过 2 处",
+    "secondary": "次强调：次级条块边线、辅助图形、连接线",
+    "warning": "警示色：关键行/红线提示，全图仅 1 处"
+  },
+  "typography": {
+    "title": {"family": "Noto Sans SC", "weight": 700, "size": 34, "use": "顶部大号中文标题（viewBox 800 基准，落卡后约 30px）"},
+    "body": {"family": "Noto Sans SC", "weight": 400, "size": 18, "use": "条块内说明文字；硬纪律 >=16px（pitfalls #19）"},
+    "mono": {"family": "Geist Mono", "weight": 500, "size": 16, "use": "命令/路径/参数一律等宽，不做英文代码注记行"}
+  },
+  "spacing": {
+    "margin": 48,
+    "title_to_body": 24,
+    "block_gap": 24,
+    "label_gap": 12
+  },
+  "composition": {
+    "mode": "纵向堆叠条块清单式",
+    "rules": [
+      "顶部大号中文标题，标题下留 title_to_body 间距再起条块",
+      "主体为等宽横向条块纵向排列，每块一个要点",
+      "关键行用 accent 色底 + 短注记",
+      "警示行用 warning 色底，全图仅 1 处",
+      "图内不放英文代码注记行（2026-11-12 定案）",
+      "一张图只讲一个核心观点；复杂内容拆两张不压一张大图"
+    ]
+  },
+  "constraints": {
+    "viewBox": "正方形 800x800 = well_ratio 1x1，比例相等免疫 contain/cover 裁切（pitfalls #19）",
+    "min_font_px": 16,
+    "accent_max": 2,
+    "warning_max": 1
+  }
+}
