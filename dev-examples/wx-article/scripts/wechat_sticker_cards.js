@@ -81,6 +81,20 @@ if (!args.article_dir) {
     return { cards_status: 'FAILED', publish_status, artifacts,
       report: 'article_dir 位于 pi-workflow 仓库内（' + args.article_dir + '）。文章目录必须建在 vault E:/Obsidian/newsky/60_Workspace/写作/单篇/ 下，禁止建在仓库内；详见 dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。' }
   }
+  // 守卫(2026-12-02)：文章目录 引用/ 下残留全量克隆（含 .git）→ WARN 不阻断（历史存量篇目断点续跑不被挡死）。
+  // 2026-11-29 定案：克隆落 ~/xiaolvshu-repos/<owner>-<repo>/ 不进 vault（坚果云同步，全量克隆占网盘空间）；
+  // 迁移用 git mv 保留 .git 并更新大纲克隆落点；详见 dev-docs/experience/xiaolvshu-pull-before-start-clone-location.md。
+  const cloneGuard = await command({
+    executable: 'node',
+    args: ['-e', "const fs=require('fs'),path=require('path');const ref=path.join(process.argv[1],'引用');try{const hits=fs.readdirSync(ref).filter(d=>{try{return fs.existsSync(path.join(ref,d,'.git'))}catch(e){return false}});if(hits.length){console.log('CLONES_IN_VAULT:'+hits.join(','));process.exit(7)}}catch(e){} process.exit(0)", args.article_dir],
+    timeoutMs: 15000, label: 'guard:clones-not-in-vault',
+  })
+  if (cloneGuard.exitCode === 7) {
+    const hits = (cloneGuard.stdout.match(/CLONES_IN_VAULT:(.+)/) || [])[1] || ''
+    log('[WARN] 检测到 文章目录/引用/ 下残留全量克隆：' + hits +
+      '。2026-11-29 定案：克隆应放 ~/xiaolvshu-repos/<owner>-<repo>/（vault 走坚果云同步，全量克隆含 .git 占网盘空间）。' +
+      '本次继续执行，建议尽快 git mv 迁出并更新 _cards/大纲.md 克隆落点；详见 dev-docs/experience/xiaolvshu-pull-before-start-clone-location.md')
+  }
 }
 const pagesExists = await fileExists(pagesPath)
 if (pagesExists) {
