@@ -120,9 +120,11 @@ def _render_text_card(page: dict, page_no: int, article_root: Path | None = None
     takeaway = copy.get("takeaway") or page.get("emphasis") or ""
     take_html = ""
     if takeaway:
+        # rule+takeaway 用 margin-top:auto 推到画布底部：Statement 允许有意留白，
+        # 但必须上下锚点齐（layout-recipes M04：top kicker + bottom meta row + hairline rule）
         take_html = (
-            '        <div class="gz-compare__rule"></div>' + NL
-            + f'        <p class="gz-t-meta">{esc_multiline(takeaway)}</p>' + NL
+            '        <div class="gz-compare__rule" style="margin-top:auto"></div>' + NL
+            + f'        <p class="gz-t-meta" style="margin-top:14px">{esc_multiline(takeaway)}</p>' + NL
         )
     return (
         poster_open(page_no)
