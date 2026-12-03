@@ -86,3 +86,9 @@
 - 症状：正文 lead 是自然流排，折行点渲染器决定——"出名称头像简介"行尾断出"出名"、"备发布资料"行尾断出"备发"，快速扫读歧义（审图 zai 逐行转录暴露）
 - 解法：text-card body 走 esc_multiline，**支持 \n 手工断行**——发现歧义直接在 pages.json body 里写 \n 按语义断行（断行行宽须 ≤ 自然行宽，否则混入自动折行前功尽弃），build -> render --only 该页 -> normalize -> 重审
 - 规矩：规划阶段对 8 项并列长句预判折行点；改断行一次到位（本篇两轮才定稿，第一轮只换词没控断行点，白重渲一次）
+
+## 26. 图形页出图后 chrome 页面不关（2026-12-03，用户反馈）
+
+- 症状：制作开篇用 chrome_devtools 打开 `_cards/diagrams/*.html`（或 README blob 页）出图，出完图页面经常留在浏览器里不关，多篇累积后一堆死标签页
+- 解法：出图流程加收尾动作——素材落 `_cards/assets/` 并经 zai 核验后，**立即 `chrome_devtools_close_page` 关掉本篇打开的所有页面**（graph HTML、blob 页、临时预览页）；browser 重启/reconnect 后 page id 会变，关之前先 `list_pages` 再按 id 关
+- 规矩：一篇一清，出图收尾和 track_time 记录一样是阶段完成的固定动作；发现遗留时逐个关闭，不批量杀浏览器进程
