@@ -110,6 +110,7 @@ pages.json（schema v2）硬约束，`validate_pages.py` 会拦：
 
 - 页数 1~9；页 1 必须 role=cover；no 唯一递增；source 仅 html|ai-image
 - html 页 layout 必填枚举：cover-hook / text-card(Statement) / editorial-essay(解释卡) / process-card(轻流程卡) / comparison-card(对比卡) / screenshot-with-caption / checklist / quote（2026-12-02 Text Layout System 新增三版式：按内容结构选型勿千篇一律 text-card——一个观点→text-card、解释原理→editorial-essay(body \n 分 2-3 段)、介绍步骤→process-card(steps [{t,d}] 3-5)、表达差异→comparison-card(left/right {tag,t,items[]})、并列要点→checklist、金句→quote；竖版卡片媒介下 comparison/essay 为上下对照形态——Guizang 官方设计，勿要求左右分栏；密度纪律 >=75% 画布：essay 2-3 段+takeaway、process 每步完整句、comparison items 3-4 条，内容不够合并页或换版式）
+- **页 2 版式定案（2026-12-03 用户拍板）**：封面后首张内容卡（页 2）**一律用 checklist 列表形式**，不用 text-card 大段陈述——开篇痛点/能力用编号列表（points+notes）更易扫读；规画时直接按 checklist 写，不再先写 text-card 再返工（mdldm-maitian 篇首例）
 - screenshot 页 asset 以 `_cards/assets/` 开头且文件真实存在（先把素材图复制进去）
 - **title <=20 字**（微信后台实测上限，draft/add 接口不拦但后台拦）；content 配文 <=1000 字
 - pages.json.title 就是发布标题（兜底链第一顺位），与最终 --title 保持一致——两者都进发布 hash，不一致会导致下次重跑 hash 漂移、触发无谓的 draft_update

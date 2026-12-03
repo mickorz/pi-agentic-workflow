@@ -40,3 +40,7 @@
 - **2026-11-16** xiaolvshu 大纲.md 必含发布标题候选小节：>=2 个候选、每条 len() 实测 <=20 字、标出首选；确认点 1 连标题一起定，pages.json.title 与 --title 锁同一候选。已同步入 xiaolvshu SKILL.md 确认点 1 段。
 - **2026-11-29** xiaolvshu GitHub 克隆不进 vault：GitHub 仓库链接输入的克隆统一落本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`（Windows：`C:\Users\<用户>\xiaolvshu-repos\`），不再 clone 进文章目录 `引用/`——vault 走坚果云同步，全量克隆含 .git 占网盘空间；克隆可复用（同 URL 直接用，要新版重 clone），vault 内只留复制进 `_cards/assets/` 的最终素材，译制 README.zh-CN.md 也落克隆目录。已同步入 xiaolvshu SKILL.md；当日 15 个存量克隆已迁出 vault（清单见 `~/xiaolvshu-repos/README.md`）。出处：sakurai-skill 篇用户反馈网盘空间占用。
 - **2026-11-04** 工作台切过主题的文章必须走 layout-html 入箱（publish --html-file layout.html），不能落回默认固定转换。
+
+## 工具与流程（xiaolvshu 续）
+
+- **2026-12-03** 页 2 版式定案：封面后首张内容卡（页 2）一律用 **checklist 列表形式**，不用 text-card 大段陈述——开篇痛点/能力用编号列表（points+notes）更易扫读，规划时直接按 checklist 写。出处：mdldm-maitian 篇用户反馈"第二张如果是文字卡，下次都设成列表形式"。已同步入 xiaolvshu SKILL.md A 节 pages.json 硬约束段。
