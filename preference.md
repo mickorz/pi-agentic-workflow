@@ -44,3 +44,7 @@
 ## 工具与流程（xiaolvshu 续）
 
 - **2026-12-03** 页 2 版式定案：封面后首张内容卡（页 2）一律用 **checklist 列表形式**，不用 text-card 大段陈述——开篇痛点/能力用编号列表（points+notes）更易扫读，规划时直接按 checklist 写。出处：mdldm-maitian 篇用户反馈"第二张如果是文字卡，下次都设成列表形式"。已同步入 xiaolvshu SKILL.md A 节 pages.json 硬约束段。
+
+## 工具与流程（发表时间戳）
+
+- **2026-12-04** 「发表」时间戳规则：publish 入箱成功即自动记 `--stage 发表`（发表时间按草稿箱时间计，即 publish 时刻），不等后台手动发表确认、不事后补记；后台手动发表与入箱的间隔不计入耗时分析。已同步入 gzh-article-craft 与 xiaolvshu 两条 SKILL.md 耗时记录段。
