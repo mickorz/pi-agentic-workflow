@@ -1,5 +1,5 @@
 /**
- * Bot 进程优雅停止（F2，P0-B T1；需求：dev-docs/design/2026-10-22-wechat-persistent-service.md §4 F2）
+ * Bot 进程优雅停止（F2，P0-B T1；需求：dev-docs/design/completed/2026-10-22-wechat-persistent-service.md §4 F2）
  *
  * 双触发源共享一条停止路径：
  *   - 前台：SIGINT（Ctrl-C）

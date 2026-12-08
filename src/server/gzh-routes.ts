@@ -1,7 +1,7 @@
 /**
  * GZH 排版工作台文章路由(T0.2,方案 V2)
  *
- * 设计:dev-docs/planning/2026-11-03-GZH排版工作台执行方案.md 4.2/4.3
+ * 设计:dev-docs/planning/2026-11/2026-11-03-GZH排版工作台执行方案.md 4.2/4.3
  * 端点(Bearer 保护,由 app.ts 的 onRequest 钩子统一校验):
  *   GET  /api/gzh/articles            文章目录列表(按 md mtime 倒序,限 30)
  *   GET  /api/gzh/article?dir=<abs>   加载正文(图片引用重写为签名 URL)+ yaml 字段 + 基线哈希

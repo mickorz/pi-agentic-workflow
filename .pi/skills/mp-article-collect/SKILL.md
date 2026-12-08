@@ -49,7 +49,7 @@ templates/xiaolvshu/<标题>/
 
 | 症状 | 处置 |
 |------|------|
-| chrome-use 未找到 / open 失败 | 正常打开日常 Chrome（扩展随浏览器上线），**不杀 Chrome**；见 `dev-docs/experience/chrome-use-relay-not-connected-upgrade-1-5.md` |
+| chrome-use 未找到 / open 失败 | 正常打开日常 Chrome（扩展随浏览器上线），**不杀 Chrome**；见 `dev-docs/experience/2026-10/2026-10-29-chrome-use-relay-not-connected-upgrade-1-5.md` |
 | 浏览器锁占用（lock age 报错） | 等其他采集/生图任务结束；锁超 30min 自动接管 |
 | 文章页字段为空 | 链接失效或未登录态被拦截——真实 Chrome 打开该链接人工确认后重跑 |
 | 单图下载失败（warnings） | md 已标注占位，人工补图或忽略 |

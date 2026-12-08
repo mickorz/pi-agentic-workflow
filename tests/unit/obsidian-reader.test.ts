@@ -1,6 +1,6 @@
 /**
  * P1a Phase R：ObsidianReader 注入链 + vault_query.py 契约 + runtime DSL `obsidian` 接线
- * 方案：dev-docs/design/2026-10-23-p1a-obsidian-service-执行方案.md §1/§4/§5
+ * 方案：dev-docs/design/completed/2026-10-23-p1a-obsidian-service-执行方案.md §1/§4/§5
  *
  * 覆盖（§6 Phase R 出口）：命中 / 零命中 / truncated / 大小写 / scope / 大文件跳过 /
  * 预算超时 / 排序稳定 + 注入链三级 + obsidian.config.json 新配置链 + readNote 上限 + DSL 注入。

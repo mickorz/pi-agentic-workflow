@@ -1,5 +1,5 @@
 /**
- * 微信 Bot 服务单实例锁（F5，需求：dev-docs/design/2026-10-22-wechat-persistent-service.md）
+ * 微信 Bot 服务单实例锁（F5，需求：dev-docs/design/completed/2026-10-22-wechat-persistent-service.md）
  *
  * acquire 流程：
  *   normalizeDataDir(dataDir)

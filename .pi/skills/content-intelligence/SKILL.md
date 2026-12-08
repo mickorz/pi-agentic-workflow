@@ -50,7 +50,7 @@ description_zh: 选题的市场研究全流程：样本收集与证据分级、�
 
 关键词组合（其他渠道档）：`选题核心词` + `平台词` + `表现词`。
 
-平台可达性速查（2026-11-11 实测，详见 dev-docs/research/2026-11-11-content-intelligence实测研究方法说明.md）：
+平台可达性速查（2026-11-11 实测，详见 dev-docs/research/2026-11/2026-11-11-content-intelligence实测研究方法说明.md）：
 
 ### 步 3 样本收集纪律（红线）
 
