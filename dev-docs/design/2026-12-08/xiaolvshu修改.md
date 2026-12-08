@@ -1,1 +1,0 @@
-xiaolvshu在接受github链接时，先去github readme中找是否有官网，然后启动ego lite browser，提供的地址检索一遍，是否适合 截图做展示
