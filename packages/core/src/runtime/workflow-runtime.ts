@@ -588,8 +588,15 @@ async function executeWorkflow(
   /** 规范化 workflow 脚本路径：父脚本目录优先，其次 shared.cwd；realpath + Windows 大小写归一（自环检查用） */
   const canonicalWorkflowPath = (p: string): string => {
     const candidates: string[] = [];
-    if (scope.scriptPath) {
-      candidates.push(path.resolve(path.dirname(path.resolve(scope.scriptPath)), p));
+    // 父脚本目录优先。基准取 scope.canonicalPath（绝对规范路径）——子 workflow 的 scriptPath
+    // 可能是相对路径，path.resolve 以进程 cwd 为基准会错位（P0 2026-12-08 包化前置修复）
+    const parentDir = scope.canonicalPath
+      ? path.dirname(scope.canonicalPath)
+      : scope.scriptPath
+        ? path.dirname(path.resolve(scope.scriptPath))
+        : undefined;
+    if (parentDir) {
+      candidates.push(path.resolve(parentDir, p));
     }
     candidates.push(path.resolve(shared.cwd, p));
     // 取第一个真实存在的候选；都不存在则用最后一个（后续读盘报精确错误）
@@ -1279,6 +1286,18 @@ async function executeWorkflow(
     shared.scheduler.setConcurrency(value);
   };
 
+  // ── scriptDir（P0 2026-12-08 包化前置）：脚本自身目录定位 ──
+  // 语义边界：scriptDir 只负责定位 workflow 自己的 package 资产（Python/Node 后端、模板、
+  // 静态资源）；用户工作空间定位仍是 shared.cwd（fileExists/command 默认 cwd 相对 shared.cwd
+  // 解析，不变）。取值基准 canonicalPath 优先（绝对规范路径；子 workflow 传相对 scriptPath
+  // 时 path.resolve 以进程 cwd 为基准会错位），scriptPath 次之，无路径信息退回 shared.cwd
+  // （纯脚本内容运行的行为兼容：视作"脚本就在 cwd"）
+  const scriptDir = scope.canonicalPath
+    ? path.dirname(scope.canonicalPath)
+    : scope.scriptPath
+      ? path.dirname(path.resolve(scope.scriptPath))
+      : shared.cwd;
+
   // globals：每次 invocation 独立构造（args 闭包绑定当前 scope）
   const globals: Record<string, unknown> = {
     agent,
@@ -1296,6 +1315,7 @@ async function executeWorkflow(
     phase,
     log,
     args,
+    scriptDir,
     setConcurrency,
     verify,
     retry,

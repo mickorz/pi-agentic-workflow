@@ -6,7 +6,7 @@
 
 ## 特性
 
-- **JS DSL**：`agent` / `parallel` / `sequence` / `fallback` / `race` / `workflow()`（子流程）/ `check` / `verify`（AI 对抗审查）/ `checkpoint`（人工审批挂起）/ `command` / `phase` / `log` / `setConcurrency` / `retry`
+- **JS DSL**：`agent` / `parallel` / `sequence` / `fallback` / `race` / `workflow()`（子流程）/ `check` / `verify`（AI 对抗审查）/ `checkpoint`（人工审批挂起）/ `command` / `phase` / `log` / `setConcurrency` / `retry` / `scriptDir`（脚本自身目录）
 - **确定性重放**：脚本在受控 VM 执行，`Date.now()` / `Math.random()` 被中和；每次 agent/command 调用按哈希写 journal，恢复时哈希命中直接回放（不重复消耗 token），脚本内容变更即拒绝复用
 - **失败语义**：可恢复失败有界重试；耗尽后登记"阶段失败闸门"，下个 phase 边界终止并报告——**绝不静默成功**
 - **事件同源**：`run.*` / `node.*` 事件 sequence 单调，CLI / JSONL / SSE 消费同一份流
@@ -82,6 +82,11 @@ return { cleaned, ok }
 ```
 
 规则：脚本必须确定性（`Date.now()` / `Math.random()` 不可用）；`meta.capabilities` 声明所需领域能力；`agent()` / `command()` 至少调用一次。
+
+路径全局（包化前置，2026-12-08）：
+
+- `scriptDir`：当前脚本自身所在目录（canonicalPath 优先解析；子 workflow 各自取子脚本目录）——定位脚本自己的 package 资产（Python/Node 后端、模板、静态资源），如 `command({ executable: "python3", args: [scriptDir + "/backend/run.py", ...] })`；
+- `args.cwd` / `fileExists()` / `command({ cwd })` 仍以 run 级 cwd（`WorkflowRunOptions.cwd`，缺省 process.cwd()）为基准——用户工作空间定位，与 `scriptDir` 各管一摊，不因后者存在而改变。
 
 ## 注入实现参考
 
