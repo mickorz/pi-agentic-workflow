@@ -45,6 +45,10 @@
 
 - **2026-12-03** 页 2 版式定案：封面后首张内容卡（页 2）一律用 **checklist 列表形式**，不用 text-card 大段陈述——开篇痛点/能力用编号列表（points+notes）更易扫读，规划时直接按 checklist 写。出处：mdldm-maitian 篇用户反馈"第二张如果是文字卡，下次都设成列表形式"。已同步入 xiaolvshu SKILL.md A 节 pages.json 硬约束段。
 
+## 工程与架构
+
+- **2026-12-08** workflow 引擎拆包 v2 定案（用户评审后修正）：① core 只含编排语义与契约，业务能力（Obsidian/gzh）与实现（JSONL 存储、spawn 命令）一律出 core——"有无第三方依赖"不是 Core 归属判据；② 新增 CommandExecutor + WorkflowPersistence 两个注入抽象，与 AgentSessionRunner 并列为宿主适配缝；③ 发布策略先只发 core 包，不为拆包而拆包；④ 执行顺序 Batch 0-4：先冻结边界不搬代码，pi-code-mode 作为第二宿主验证先于 npm 发布；⑤ 本轮只更新调研文档，暂缓大规模代码迁移。文档 dev-docs/research/2026-12-08-工作流执行架构与移植性评估.md（第九至十三章）。
+
 ## 工具与流程（发表时间戳）
 
 - **2026-12-04** 「发表」时间戳规则：publish 入箱成功即自动记 `--stage 发表`（发表时间按草稿箱时间计，即 publish 时刻），不等后台手动发表确认、不事后补记；后台手动发表与入箱的间隔不计入耗时分析。已同步入 gzh-article-craft 与 xiaolvshu 两条 SKILL.md 耗时记录段。
