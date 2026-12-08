@@ -10,7 +10,7 @@ import path from "node:path";
 import { createWebApp } from "../../src/server/app.js";
 import { ProjectRegistry } from "../../src/server/projects.js";
 import { createRunApplicationService } from "../../src/application/run-service.js";
-import type { AgentSessionRunner } from "../../src/agent/session-runner.js";
+import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
 import { resolveWebConfig } from "../../src/server/config.js";
 
 interface SseEvent {

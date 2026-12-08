@@ -3,7 +3,7 @@
  * LLM 可注入（NFR-002：单测不依赖真实 LLM）；提示词只含候选元数据不含源码（IR-002）。
  */
 
-import { validateJsonSchema } from "../adapters/pi/schema-validator.js";
+import { validateJsonSchema } from "@pi-agentic-workflow/core";
 import type { RoutePlan, WorkflowRegistration, Action, Intent } from "../contracts/wx.js";
 
 /** LLM 路由接口（Fake 可注入）；输出为原始 JSON 文本（服务端再校验） */

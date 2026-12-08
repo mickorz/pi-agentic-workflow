@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateJsonSchema, SchemaValidationError } from "../../src/adapters/pi/schema-validator.js";
+import { validateJsonSchema, SchemaValidationError } from "@pi-agentic-workflow/core";
 
 const schema = {
   type: "object",

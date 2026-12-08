@@ -32,8 +32,8 @@ import { TaskControlFacade, OBSIDIAN_OP_KIND } from "../../src/agent-host/task-c
 import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
 import { computeRegistryDigest } from "../../src/agent-host/digest.js";
 import { createObsidianWriter, validWriteRel, MAX_CONTENT_BYTES } from "../../src/runtime/obsidian-writer.js";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
-import { parseWorkflowScript } from "../../src/runtime/vm.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
+import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
 import type { PendingAction } from "../../src/agent-host/types.js";
 

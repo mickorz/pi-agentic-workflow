@@ -15,7 +15,7 @@ import path from "node:path";
 import { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import { PiAgentAdapter } from "../../src/adapters/pi/pi-agent-adapter.js";
 import { ModelResolver } from "../../src/adapters/pi/model-resolver.js";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 
 const explicit = process.env.PI_WORKFLOW_INTEGRATION === "1";
 

@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseWorkflowScript } from "../../src/runtime/vm.js";
+import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 
 const valid = `export const meta = { name: "demo", description: "d", phases: [{ title: "a" }] }
 return 1`;

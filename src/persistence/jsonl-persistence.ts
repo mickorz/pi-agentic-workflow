@@ -28,7 +28,7 @@ import {
   writeResult,
   type RunListItem,
   type RunManifestOnDisk,
-} from "../persistence/run-store.js";
+} from "@pi-agentic-workflow/core";
 import { appendJournalEntry, loadJournal } from "../persistence/journal.js";
 import { appendEvent, lastEventSequence, readEvents } from "../events/jsonl-sink.js";
 import {
@@ -38,9 +38,9 @@ import {
   type SaveDecisionInput,
   type TransitionRunInput,
   type WorkflowPersistence,
-} from "../runtime/persistence-contract.js";
-import type { JournalEntry } from "../runtime/types.js";
-import type { WorkflowEvent } from "../events/types.js";
+} from "@pi-agentic-workflow/core";
+import type { JournalEntry } from "@pi-agentic-workflow/core";
+import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 
 export interface JsonlPersistenceOptions {
   baseDir: string;

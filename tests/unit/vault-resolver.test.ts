@@ -17,9 +17,9 @@ import {
   detectPython,
   vaultResolve,
 } from "../../src/runtime/vault-resolver.js";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "../../src/runtime/errors.js";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 
 const dmDir = path.resolve("dev-examples/wx-article/scripts/draft_manager");
 const resolverScript = path.join(dmDir, "vault_resolver.py");

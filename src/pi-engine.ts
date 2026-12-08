@@ -10,10 +10,11 @@
  * pi-code-mode 等其他宿主不使用本文件（自带 runner 与沙盒 commandExecutor）。
  */
 
-import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "./engine.js";
+import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "@pi-agentic-workflow/core";
 import { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
 import { nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
 import { createObsidianCapabilityRegistry } from "./capabilities/obsidian.js";
+import { JsonlPersistence } from "./persistence/jsonl-persistence.js";
 
 /** 根层 runner 工厂：等价迁移原 engine 兜底行为（cwd + defaultModel 按 run 构造） */
 export function piRunnerFactory(ctx: { cwd: string; model?: string }): PiAgentAdapter {
@@ -30,6 +31,8 @@ export function createPiWorkflowEngine(config: EngineConfig = {}): WorkflowEngin
     ...config,
     ...(config.runner || config.runnerFactory ? {} : { runnerFactory: piRunnerFactory }),
     ...(config.commandExecutor ? {} : { commandExecutor: nodeSpawnCommandExecutor }),
+    // 持久化介质缺省（core 无默认——红线）：JSONL 文件实现
+    ...(config.persistence ? {} : { persistence: new JsonlPersistence({ baseDir: cwd }) }),
     // 领域能力（obsidian 三原语）由根层注册：core 不内置；行为与拆包前一致
     ...(config.capabilities ? {} : { capabilities: createObsidianCapabilityRegistry({ cwd }) }),
   });

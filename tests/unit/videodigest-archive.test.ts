@@ -7,7 +7,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdi
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseWorkflowScript } from "../../src/runtime/vm.js";
+import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import { readFileSync as rf } from "node:fs";
 

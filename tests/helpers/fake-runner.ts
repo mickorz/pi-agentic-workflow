@@ -2,7 +2,7 @@
  * 测试用 fake runner 工厂（在 AgentSessionRunner 注入缝处替换 Pi SDK）
  */
 
-import type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "../../src/agent/session-runner.js";
+import type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "@pi-agentic-workflow/core";
 
 export interface CallLog {
   prompt: string;
@@ -56,7 +56,7 @@ export function structuredRunner(value: unknown) {
 /** 抛结构性（不可恢复）错误的 runner：用 WorkflowError 模拟 */
 export function structuralFailureRunner() {
   return makeRunner(async () => {
-    const { WorkflowError, WorkflowErrorCode } = await import("../../src/runtime/errors.js");
+    const { WorkflowError, WorkflowErrorCode } = await import("@pi-agentic-workflow/core");
     throw new WorkflowError("structural failure (script bug)", WorkflowErrorCode.SCRIPT_VALIDATION_ERROR, {
       recoverable: false,
     });

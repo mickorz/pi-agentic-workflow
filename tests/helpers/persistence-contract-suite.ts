@@ -20,7 +20,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { PersistenceConflictError, type WorkflowPersistence } from "../../src/runtime/persistence-contract.js";
+import { PersistenceConflictError, type WorkflowPersistence } from "@pi-agentic-workflow/core";
 
 export interface ContractSuiteContext {
   p: WorkflowPersistence;

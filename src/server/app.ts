@@ -35,7 +35,7 @@ import type { WebServerConfig } from "./config.js";
 import type { RunApplicationService } from "../application/run-service.js";
 import { ServiceError, type StartRunOptions } from "../application/run-service.js";
 import { ProjectError, type ProjectRegistry } from "./projects.js";
-import type { WorkflowEvent } from "../events/types.js";
+import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 import { registerGzhRoutes, GZH_ERROR_STATUS, deriveImgSecret } from "./gzh-routes.js";
 import { registerStaticRoutes } from "./static-routes.js";
 

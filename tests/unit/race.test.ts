@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 test("首个成功分支获胜，其余分支被取消（P1-02）", async () => {
@@ -71,7 +71,7 @@ return r`;
 
 test("结构性错误在 race 中直接上抛", async () => {
   const { runner } = makeRunner(async () => {
-    const { WorkflowError, WorkflowErrorCode } = await import("../../src/runtime/errors.js");
+    const { WorkflowError, WorkflowErrorCode } = await import("@pi-agentic-workflow/core");
     throw new WorkflowError("structural", WorkflowErrorCode.SCRIPT_VALIDATION_ERROR, { recoverable: false });
   });
   const script = `export const meta = { name: "race_struct" }

@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RunSupervisor } from "../../src/server/worker-supervisor.js";
 import { createRunApplicationService } from "../../src/application/run-service.js";
-import { readManifest } from "../../src/persistence/run-store.js";
+import { readManifest } from "@pi-agentic-workflow/core";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const workerEntry = path.join(repoRoot, "src/server/worker-main.ts");

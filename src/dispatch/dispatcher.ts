@@ -15,7 +15,7 @@ import { WorkflowRegistry } from "./registry.js";
 import { IntentRouter } from "./intent-router.js";
 import { routeByUrlDirect } from "./url-router.js";
 import { TaskStore } from "./task-store.js";
-import { validateJsonSchema } from "../adapters/pi/schema-validator.js";
+import { validateJsonSchema } from "@pi-agentic-workflow/core";
 import {
   DispatchError,
   type BotInboundMessage,

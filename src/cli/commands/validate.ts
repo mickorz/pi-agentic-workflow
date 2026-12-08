@@ -4,7 +4,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { parseWorkflowScript } from "../../runtime/vm.js";
+import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 
 export async function validate(argv: string[]): Promise<number> {
   const target = argv[0];

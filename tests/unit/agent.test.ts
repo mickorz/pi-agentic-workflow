@@ -2,8 +2,8 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
-import { WorkflowError, WorkflowErrorCode } from "../../src/runtime/errors.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const basic = 'export const meta = { name: "agent_test" }\nconst r = await agent("hello")\nreturn r';

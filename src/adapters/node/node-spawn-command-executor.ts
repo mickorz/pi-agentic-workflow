@@ -16,9 +16,9 @@ import {
   DEFAULT_COMMAND_TIMEOUT_MS,
   type CommandContext,
   type CommandExecutor,
-} from "../../runtime/command-executor.js";
-import { WorkflowError, WorkflowErrorCode } from "../../runtime/errors.js";
-import type { CommandResult, CommandSpec } from "../../runtime/types.js";
+} from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
+import type { CommandResult, CommandSpec } from "@pi-agentic-workflow/core";
 
 export class NodeSpawnCommandExecutor implements CommandExecutor {
   async execute(spec: CommandSpec, context: CommandContext): Promise<CommandResult> {

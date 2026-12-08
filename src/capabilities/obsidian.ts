@@ -10,7 +10,7 @@
  * core（workflow-runtime）不再 import 本文件——依赖方向：根层 → obsidian-extension → core。
  */
 
-import { WorkflowCapabilityRegistry } from "../runtime/capabilities.js";
+import { WorkflowCapabilityRegistry } from "@pi-agentic-workflow/core";
 import { createObsidianReader, vaultQueryRead, vaultQueryCanonicalize } from "../runtime/obsidian-reader.js";
 import { createObsidianWriter } from "../runtime/obsidian-writer.js";
 import { vaultResolve as callVaultResolver } from "../runtime/vault-resolver.js";

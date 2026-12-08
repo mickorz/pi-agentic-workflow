@@ -15,10 +15,10 @@
  * 无需独立 checkpoint 消息。
  */
 import readline from "node:readline";
-import { type WorkflowHandle, type CheckpointDecision } from "../engine.js";
+import { type WorkflowHandle, type CheckpointDecision } from "@pi-agentic-workflow/core";
 import { createPiWorkflowEngine } from "../pi-engine.js";
-import type { AgentSessionRunner } from "../agent/session-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "../runtime/errors.js";
+import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 
 /** 测试 fake runner：确定性文本回复；延迟窗口内响应 abort（模拟可取消的真实 Agent） */
 function createFakeRunner(): AgentSessionRunner {
@@ -136,7 +136,7 @@ rl.on("line", (line) => {
   }
   const type = msg.type;
   if (type === "start" && !finished) {
-    const input = msg.input as import("../engine.js").WorkflowInput;
+    const input = msg.input as import("@pi-agentic-workflow/core").WorkflowInput;
     const runId = msg.runId as string;
     void (async () => {
       try {

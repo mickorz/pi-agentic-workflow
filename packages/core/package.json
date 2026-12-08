@@ -4,12 +4,13 @@
   "description": "Workflow execution kernel: DSL primitives, scheduler, injection seams (AgentSessionRunner / CommandExecutor / WorkflowPersistence), checkpoint, events. Host-agnostic — no Pi SDK, no command-execution default, no persistence implementation.",
   "type": "module",
   "license": "MIT",
-  "main": "./index.ts",
-  "types": "./index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./index.ts",
-      "default": "./index.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "engines": {
@@ -17,5 +18,12 @@
   },
   "dependencies": {
     "acorn": "^8.14.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc"
   }
 }

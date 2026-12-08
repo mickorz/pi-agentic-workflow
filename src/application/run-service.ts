@@ -14,15 +14,16 @@
 
 import path from "node:path";
 import fs from "node:fs";
-import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory } from "../engine.js";
-import type { CommandExecutor } from "../runtime/command-executor.js";
-import type { WorkflowPersistence } from "../runtime/persistence-contract.js";
-import type { WorkflowEvent } from "../events/types.js";
+import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory } from "@pi-agentic-workflow/core";
+import type { CommandExecutor } from "@pi-agentic-workflow/core";
+import type { WorkflowPersistence } from "@pi-agentic-workflow/core";
+import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 import { CheckpointService } from "./checkpoint-service.js";
 import { loadJournal } from "../persistence/journal.js";
-import { readManifest, updateManifest, isPidAlive, runDir, type RunListItem } from "../persistence/run-store.js";
+import { JsonlPersistence } from "../persistence/jsonl-persistence.js";
+import { readManifest, updateManifest, isPidAlive, runDir, type RunListItem } from "@pi-agentic-workflow/core";
 import type { CheckpointRecordV2, RunDecision } from "../contracts/web.js";
-import type { AgentSessionRunner } from "../agent/session-runner.js";
+import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
 
 export type ServiceErrorCode =
   | "INVALID_INPUT"
@@ -72,7 +73,7 @@ export interface ServiceConfig {
   runnerFactory?: RunnerFactory;
   /** v3 9.1（Batch 0-A）：宿主命令执行器（command() 原语；根层用 nodeSpawnCommandExecutor） */
   commandExecutor?: CommandExecutor;
-  /** v3 9.2（Batch 0-B）：持久化实现（注入后 engine 读写全走契约；缺省 JSONL 文件实现） */
+  /** v3 9.2：持久化实现（缺省 JSONL 文件实现——根层应用服务提供介质默认；core 无默认） */
   persistence?: WorkflowPersistence;
   /** 最大并行 Run 数（缺省 2） */
   maxConcurrentRuns?: number;
@@ -100,7 +101,7 @@ export class RunApplicationService {
       ...(config.runner ? { runner: config.runner } : {}),
       ...(config.runnerFactory ? { runnerFactory: config.runnerFactory } : {}),
       ...(config.commandExecutor ? { commandExecutor: config.commandExecutor } : {}),
-      ...(config.persistence ? { persistence: config.persistence } : {}),
+      persistence: config.persistence ?? new JsonlPersistence({ baseDir: this.baseDir }),
     });
     this.executor = config.supervisor ?? this.engine;
     this.checkpoints = new CheckpointService(this.baseDir);

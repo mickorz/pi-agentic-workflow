@@ -30,11 +30,12 @@ import {
   updateManifest,
   type RunListItem,
   type RunManifestOnDisk,
-} from "../persistence/run-store.js";
+} from "@pi-agentic-workflow/core";
 import { appendEvent } from "../events/jsonl-sink.js";
-import type { WorkflowEvent } from "../events/types.js";
-import { parseWorkflowScript } from "../runtime/vm.js";
-import { WorkflowScriptError } from "../engine.js";
+import { JsonlPersistence } from "../persistence/jsonl-persistence.js";
+import type { WorkflowEvent } from "@pi-agentic-workflow/core";
+import { parseWorkflowScript } from "@pi-agentic-workflow/core";
+import { WorkflowScriptError } from "@pi-agentic-workflow/core";
 import {
   createWorkflowEngine,
   type CheckpointDecision,
@@ -42,7 +43,7 @@ import {
   type WorkflowEngine,
   type WorkflowHandle,
   type WorkflowInput,
-} from "../engine.js";
+} from "@pi-agentic-workflow/core";
 
 /** 内存事件队列上限（与 engine 一致；超出丢弃最旧，消费者走持久层游标） */
 const EVENT_BUFFER_LIMIT = 500;
@@ -109,7 +110,8 @@ export class RunSupervisor implements Pick<WorkflowEngine, "start" | "resume" | 
     this.onWorkerLog = config.onWorkerLog ?? (() => {});
     this.workerCommand =
       config.workerCommand ?? resolveDefaultWorkerCommand();
-    this.reader = createWorkflowEngine({ baseDir: this.baseDir });
+    // Batch 2：core 无持久化默认——只读引擎同样显式注入 JSONL 实现
+    this.reader = createWorkflowEngine({ baseDir: this.baseDir, persistence: new JsonlPersistence({ baseDir: this.baseDir }) });
   }
 
   /** 引擎形状：getRun/listRuns/readEventsSince 透传（纯磁盘读） */

@@ -2,9 +2,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "../../src/runtime/errors.js";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 
 test("retry 糖：attempts 耗尽返回最后一次结果（不抛错）", async () => {
   let attempts = 0;

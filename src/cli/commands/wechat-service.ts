@@ -24,7 +24,7 @@ import { createRequire } from "node:module";
 import { readServiceLock } from "../../gateway/service-lock.js";
 import { readBotStatus, aggregateServiceStatus, type BotStatusFile } from "../../gateway/bot-status.js";
 import { readBotStats } from "../../gateway/bot-stats.js";
-import { listRuns } from "../../persistence/run-store.js";
+import { listRuns } from "@pi-agentic-workflow/core";
 
 const PM2_APP_NAME = "wechat-bot";
 

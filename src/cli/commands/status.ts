@@ -8,7 +8,7 @@ import {
   isPidAlive,
   readManifest,
   runDir,
-} from "../../persistence/run-store.js";
+} from "@pi-agentic-workflow/core";
 import { journalPath, loadJournal } from "../../persistence/journal.js";
 
 export async function status(argv: string[]): Promise<number> {

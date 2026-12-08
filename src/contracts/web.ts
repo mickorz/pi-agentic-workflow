@@ -5,7 +5,7 @@
  * Web/API 消费面经 toV2Event() 映射为 WorkflowEventV1（seq / run.created / checkpoint.approved|rejected）。
  */
 
-import type { WorkflowEvent } from "../events/types.js";
+import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 
 export type RunStatusV2 =
   | "created"

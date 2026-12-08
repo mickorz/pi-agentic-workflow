@@ -15,7 +15,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { runDir } from "../persistence/run-store.js";
+import { runDir } from "@pi-agentic-workflow/core";
 import type { CheckpointRecordV2, RunDecision } from "../contracts/web.js";
 
 interface RequestedLine {

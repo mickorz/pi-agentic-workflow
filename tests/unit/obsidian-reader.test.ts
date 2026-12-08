@@ -21,7 +21,7 @@ import {
   vaultQueryCanonicalize,
 } from "../../src/runtime/obsidian-reader.js";
 import { detectPython } from "../../src/runtime/vault-resolver.js";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
 import { makeRunner } from "../helpers/fake-runner.js";
 

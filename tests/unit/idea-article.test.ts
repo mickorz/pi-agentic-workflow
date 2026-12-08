@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { nodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-command-executor.js";
 import { makeRunner } from "../helpers/fake-runner.js";
 

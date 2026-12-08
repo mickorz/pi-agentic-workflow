@@ -55,3 +55,15 @@ export function isWorkflowEvent(value: unknown): value is WorkflowEvent {
     typeof v.type === "string"
   );
 }
+
+/** 校验事件流完整性：sequence 严格递增且从 1 连续（纯校验，无 IO——从 jsonl-sink 归位，Batch 2） */
+export function validateEventSequence(events: WorkflowEvent[]): { valid: boolean; issue?: string } {
+  let expected = events[0]?.sequence ?? 1;
+  for (const event of events) {
+    if (event.sequence !== expected) {
+      return { valid: false, issue: `sequence 断裂：期望 ${expected}，实际 ${event.sequence}` };
+    }
+    expected += 1;
+  }
+  return { valid: true };
+}

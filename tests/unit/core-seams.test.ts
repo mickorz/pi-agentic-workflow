@@ -12,10 +12,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWorkflowEngine } from "../../src/engine.js";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { createWorkflowEngine } from "@pi-agentic-workflow/core";
+import { JsonlPersistence } from "../../src/persistence/jsonl-persistence.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "../../src/runtime/errors.js";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 
 const tmpDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "core-seams-"));
 
@@ -23,7 +24,7 @@ test("engine 缺 runner 且无 runnerFactory：start 显式报错（不静默兜
   const base = tmpDir();
   const scriptPath = path.join(base, "wf.js");
   fs.writeFileSync(scriptPath, 'export const meta = { name: "seams" }\nreturn 1\n');
-  const engine = createWorkflowEngine({ baseDir: base });
+  const engine = createWorkflowEngine({ baseDir: base , persistence: new JsonlPersistence({ baseDir: base }) });
   await assert.rejects(
     () => engine.start({ scriptPath }),
     (error: unknown) => {
@@ -52,7 +53,7 @@ test("runWorkflow 缺 commandExecutor：脚本调 command() 抛 COMMAND_EXECUTOR
 });
 
 test("core 包边界（Batch 1）：契约/编排模块零宿主层 import", () => {
-  const root = path.resolve(import.meta.dirname, "../../src");
+  const root = path.resolve(import.meta.dirname, "../../packages/core/src");
   const hostMarkers = ['"../server/', '"../cli/', '"../dispatch/', '"../gateway/', '"../../src/server', '@earendil-works'];
   for (const rel of [
     "runtime/persistence-contract.ts",
@@ -79,7 +80,7 @@ test("core 包边界（Batch 1）：契约/编排模块零宿主层 import", () 
 
 test("core 源码零 Pi 依赖：engine/runtime 不 import adapters/pi", () => {
   // v3 验收：Pi 解耦 = core（engine + runtime）grep 零命中
-  const root = path.resolve(import.meta.dirname, "../../src");
+  const root = path.resolve(import.meta.dirname, "../../packages/core/src");
   for (const rel of ["engine.ts", "runtime/workflow-runtime.ts", "runtime/command-executor.ts"]) {
     const source = fs.readFileSync(path.join(root, rel), "utf8");
     assert.equal(

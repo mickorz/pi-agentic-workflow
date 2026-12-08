@@ -14,7 +14,7 @@ import {
   runsRoot,
   updateManifest,
   writeResult,
-} from "../../src/persistence/run-store.js";
+} from "@pi-agentic-workflow/core";
 import { appendJournalEntry, loadJournal } from "../../src/persistence/journal.js";
 
 function withDir(fn: (dir: string) => Promise<void> | void) {

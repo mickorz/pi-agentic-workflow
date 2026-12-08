@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { delayedEchoRunner, makeRunner, echoRunner } from "../helpers/fake-runner.js";
 
 const script = (topic: string) => `export const meta = { name: "parallel_test" }
@@ -71,7 +71,7 @@ return answers`;
 
 test("不可恢复失败终止整个 run", async () => {
   const { runner } = makeRunner(async () => {
-    const { WorkflowError, WorkflowErrorCode } = await import("../../src/runtime/errors.js");
+    const { WorkflowError, WorkflowErrorCode } = await import("@pi-agentic-workflow/core");
     throw new WorkflowError("script bug", WorkflowErrorCode.SCRIPT_VALIDATION_ERROR, { recoverable: false });
   });
   await assert.rejects(

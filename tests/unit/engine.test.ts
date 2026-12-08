@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWorkflowEngine } from "../../src/engine.js";
+import { createWorkflowEngine } from "@pi-agentic-workflow/core";
+import { JsonlPersistence } from "../../src/persistence/jsonl-persistence.js";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const SCRIPT = `export const meta = { name: "engine_demo" }
@@ -27,7 +28,7 @@ function withBase(fn: (base: string, scriptPath: string) => Promise<void>) {
 
 test("start + events 订阅 + result + 快照", withBase(async (base, scriptPath) => {
   const { runner } = makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
 
   const handle = await engine.start({ scriptPath });
   const types: string[] = [];
@@ -58,7 +59,7 @@ test("respondToCheckpoint：engine 级审批通道（approve/reject）", withBas
   const scriptPath = path.join(base, "cp.js");
   fs.writeFileSync(scriptPath, cpScript);
   const { runner } = makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
 
   const handle = await engine.start({ scriptPath });
   // 等到 checkpoint.requested 后批准
@@ -101,7 +102,7 @@ test("cancel：engine 内取消 → cancelled 快照", withBase(async (base, scr
       setTimeout(() => controllerAbort.abort(), 10);
     });
   });
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
   const handle = await engine.start({ scriptPath });
   void handle.result.catch(() => {});
   // 立即取消
@@ -117,7 +118,7 @@ test("cancel：engine 内取消 → cancelled 快照", withBase(async (base, scr
 
 test("readEventsSince：游标续读（V2 SSE 续读面）", withBase(async (base, scriptPath) => {
   const { runner } = makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
   const handle = await engine.start({ scriptPath });
   await handle.result;
   const all = await engine.readEventsSince(handle.runId, 0);
@@ -133,13 +134,13 @@ test("resume：engine 恢复回放已提交节点", withBase(async (base, script
     calls++;
     return { type: "text" as const, value: `v:${p}`, sessionId: "s" };
   });
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
   const first = await engine.start({ scriptPath });
   await first.result;
   assert.equal(calls, 1);
 
   // 标记为 interrupted 后 resume（绕过 completed 检查：用新 run 模拟 —— 直接验证哈希拒绝）
-  const { WorkflowError, WorkflowErrorCode } = await import("../../src/runtime/errors.js");
+  const { WorkflowError, WorkflowErrorCode } = await import("@pi-agentic-workflow/core");
   // completed 不能 resume
   const resumed = await engine.resume(first.runId).then(
     () => "ok",

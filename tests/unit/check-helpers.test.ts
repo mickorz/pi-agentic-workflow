@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "../../src/runtime/errors.js";
+import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 
 const okRunner = () => makeRunner(async () => ({ type: "text" as const, value: "ok", sessionId: "s" }));
 
@@ -88,7 +88,7 @@ return { okCmd, badCmd, slowTimeout }`;
 });
 
 test("quality-gates 示例脚本可解析", async () => {
-  const { parseWorkflowScript } = await import("../../src/runtime/vm.js");
+  const { parseWorkflowScript } = await import("@pi-agentic-workflow/core");
   const content = fs.readFileSync(path.resolve("examples/quality-gates.js"), "utf-8");
   const { meta } = parseWorkflowScript(content);
   assert.equal(meta.name, "quality_gates");

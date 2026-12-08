@@ -10,9 +10,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWorkflowEngine } from "../../src/engine.js";
+import { createWorkflowEngine } from "@pi-agentic-workflow/core";
+import { JsonlPersistence } from "../../src/persistence/jsonl-persistence.js";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { hashArgs, hashContent, runDir } from "../../src/persistence/run-store.js";
+import { hashArgs, hashContent, runDir } from "@pi-agentic-workflow/core";
 
 const SCRIPT = `export const meta = { name: "v1_compat_demo" }
 const a = await agent("one", { label: "n1" })
@@ -63,7 +64,7 @@ function writeV1Run(base: string, manifest: Record<string, unknown>, journalLine
 
 test("V1 manifest（无 ownerInstanceId/startedAt）：getRun/listRuns 可读、终态判定正确", withBase(async (base) => {
   const { runner } = makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
   writeV1Run(base, v1Manifest({ status: "completed", runId: "run-v1done" }));
 
   const snap = await engine.getRun("run-v1done");
@@ -80,7 +81,7 @@ test("V1 manifest（无 ownerInstanceId/startedAt）：getRun/listRuns 可读、
 
 test("V1 running manifest + 死 pid：effectiveStatus=interrupted（不假成功）", withBase(async (base) => {
   const { runner } = makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
   writeV1Run(base, v1Manifest({ status: "running", runId: "run-v1dead", pid: 999999999 }));
 
   const snap = await engine.getRun("run-v1dead");
@@ -95,7 +96,7 @@ test("V1 journal（既有条目结构）：resume 回放不重复执行、收敛
     calls++;
     return { type: "text" as const, value: `v:${p}`, sessionId: "s" };
   });
-  const engine = createWorkflowEngine({ baseDir: base, runner });
+  const engine = createWorkflowEngine({ baseDir: base, runner , persistence: new JsonlPersistence({ baseDir: base }) });
 
   // 1) 正常跑完一次，journal 落两条（真实哈希，保证回放命中）
   const first = await engine.start({ scriptPath });

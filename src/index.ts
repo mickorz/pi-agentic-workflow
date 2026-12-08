@@ -5,22 +5,22 @@
  */
 
 // 编排核心
-export { runWorkflow } from "./runtime/workflow-runtime.js";
-export type { WorkflowRunOptions, ScriptAgentOptions } from "./runtime/workflow-runtime.js";
-export { parseWorkflowScript } from "./runtime/vm.js";
-export { WorkflowError, WorkflowErrorCode, wrapError } from "./runtime/errors.js";
-export type { AgentRecord, AgentUsage, WorkflowMeta, WorkflowRunResult } from "./runtime/types.js";
+export { runWorkflow } from "@pi-agentic-workflow/core";
+export type { WorkflowRunOptions, ScriptAgentOptions } from "@pi-agentic-workflow/core";
+export { parseWorkflowScript } from "@pi-agentic-workflow/core";
+export { WorkflowError, WorkflowErrorCode, wrapError } from "@pi-agentic-workflow/core";
+export type { AgentRecord, AgentUsage, WorkflowMeta, WorkflowRunResult } from "@pi-agentic-workflow/core";
 
 // 注入缝
-export type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "./agent/session-runner.js";
+export type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "@pi-agentic-workflow/core";
 
 // Command 执行缝（v3 9.1，Batch 0-A：core 零默认实现，宿主必注入）
-export type { CommandExecutor, CommandContext } from "./runtime/command-executor.js";
+export type { CommandExecutor, CommandContext } from "@pi-agentic-workflow/core";
 export {
   DEFAULT_COMMAND_TIMEOUT_MS,
   DEFAULT_COMMAND_OUTPUT_BYTES,
   COMMAND_KILL_GRACE_MS,
-} from "./runtime/command-executor.js";
+} from "@pi-agentic-workflow/core";
 
 // 持久化契约（v3 9.2，Batch 0-B：engine 读写全走契约；实现由宿主注入）
 export type {
@@ -29,21 +29,21 @@ export type {
   ClaimRunInput,
   AppendEventsInput,
   SaveDecisionInput,
-} from "./runtime/persistence-contract.js";
-export { PersistenceConflictError } from "./runtime/persistence-contract.js";
+} from "@pi-agentic-workflow/core";
+export { PersistenceConflictError } from "@pi-agentic-workflow/core";
 export { JsonlPersistence } from "./persistence/jsonl-persistence.js";
 
 // 根聚合层兼容入口（core 去默认后的宿主默认注入）
 export { createPiWorkflowEngine, piRunnerFactory } from "./pi-engine.js";
 export { NodeSpawnCommandExecutor, nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
-export type { RunnerFactory } from "./engine.js";
+export type { RunnerFactory } from "@pi-agentic-workflow/core";
 
 // Pi Adapter（可选依赖；runtime 不 import 它）
 export { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
 export type { PiAdapterOptions } from "./adapters/pi/pi-agent-adapter.js";
 export { resolveToolProfile, EXPLORE_TOOLS, GENERAL_TOOLS, KNOWN_AGENT_TYPES } from "./adapters/pi/tool-profiles.js";
-export { validateJsonSchema, SchemaValidationError } from "./adapters/pi/schema-validator.js";
-export type { SchemaIssue } from "./adapters/pi/schema-validator.js";
+export { validateJsonSchema, SchemaValidationError } from "@pi-agentic-workflow/core";
+export type { SchemaIssue } from "@pi-agentic-workflow/core";
 
 // 持久化（P2）
 export { loadJournal, appendJournalEntry } from "./persistence/journal.js";
@@ -55,17 +55,17 @@ export {
   hashContent,
   hashArgs,
   isPidAlive,
-} from "./persistence/run-store.js";
-export type { RunManifest, RunStatus, RunListItem } from "./persistence/run-store.js";
+} from "@pi-agentic-workflow/core";
+export type { RunManifest, RunStatus, RunListItem } from "@pi-agentic-workflow/core";
 
 // 事件（P3）
-export { WORKFLOW_EVENT_SCHEMA_VERSION, isWorkflowEvent } from "./events/types.js";
-export type { WorkflowEvent, WorkflowEventType, WorkflowEventSink } from "./events/types.js";
-export { createEventEmitter } from "./events/emitter.js";
+export { WORKFLOW_EVENT_SCHEMA_VERSION, isWorkflowEvent } from "@pi-agentic-workflow/core";
+export type { WorkflowEvent, WorkflowEventType, WorkflowEventSink } from "@pi-agentic-workflow/core";
+export { createEventEmitter } from "@pi-agentic-workflow/core";
 export { appendEvent, readEvents, validateEventSequence, eventsPath } from "./events/jsonl-sink.js";
 
 // 引擎公共 API（P3）
-export { createWorkflowEngine } from "./engine.js";
+export { createWorkflowEngine } from "@pi-agentic-workflow/core";
 export type {
   WorkflowEngine,
   WorkflowInput,
@@ -73,7 +73,7 @@ export type {
   RunSnapshot,
   CheckpointDecision,
   EngineConfig,
-} from "./engine.js";
+} from "@pi-agentic-workflow/core";
 
 // checkpoint 通道
 export { createTerminalCheckpointProvider } from "./checkpoint/terminal-provider.js";

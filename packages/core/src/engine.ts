@@ -25,7 +25,6 @@ export class WorkflowScriptError extends Error {
 import type { AgentSessionRunner } from "./agent/session-runner.js";
 import type { CommandExecutor } from "./runtime/command-executor.js";
 import type { WorkflowCapabilityRegistry } from "./runtime/capabilities.js";
-import { JsonlPersistence } from "./persistence/jsonl-persistence.js";
 import type { WorkflowPersistence } from "./runtime/persistence-contract.js";
 import {
   hashArgs,
@@ -35,7 +34,7 @@ import {
   type RunListItem,
   type RunManifestOnDisk,
 } from "./persistence/run-store.js";
-import { validateEventSequence } from "./events/jsonl-sink.js";
+import { validateEventSequence } from "./events/types.js";
 import type { WorkflowEvent } from "./events/types.js";
 import type { WorkflowRunResult } from "./runtime/types.js";
 import { WorkflowError, WorkflowErrorCode } from "./runtime/errors.js";
@@ -104,7 +103,7 @@ export interface EngineConfig {
   runnerFactory?: RunnerFactory;
   /** v3 9.1（Batch 0-A）：宿主命令执行器；core 不提供默认实现，脚本调 command() 时缺注入即抛 COMMAND_EXECUTOR_MISSING */
   commandExecutor?: CommandExecutor;
-  /** v3 9.2（Batch 0-B）：持久化实现；缺省 JsonlPersistence（本仓文件实现，行为不变）。注入后 engine 全部读写走契约 */
+  /** v3 9.2：持久化实现（core 不提供默认——红线同 runner/commandExecutor）。缺省注入见根层 createPiWorkflowEngine / RunApplicationService */
   persistence?: WorkflowPersistence;
   /** v3 第十一章（Batch 1）：领域能力注册表（obsidian 等由宿主注册；core 不内置）。缺省不注入 → 脚本无领域能力 */
   capabilities?: WorkflowCapabilityRegistry;
@@ -129,7 +128,13 @@ interface ActiveRun {
 
 export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine {
   const baseDir = config.baseDir ?? process.cwd();
-  const persistence = config.persistence ?? new JsonlPersistence({ baseDir });
+  if (!config.persistence) {
+    // v3 Batch 2：core 无持久化实现——缺注入显式报错（根层 createPiWorkflowEngine / RunApplicationService 自动注入 JSONL 实现）
+    throw new WorkflowScriptError(
+      "必须注入 WorkflowPersistence（config.persistence；core 不提供持久化实现，根层用 createPiWorkflowEngine / createRunApplicationService 自动注入 JSONL 实现）",
+    );
+  }
+  const persistence = config.persistence;
   const active = new Map<string, ActiveRun>();
 
   const attach = (runId: string): ActiveRun => {

@@ -4,7 +4,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { isWorkflowEvent, type WorkflowEvent } from "./types.js";
+import { isWorkflowEvent, validateEventSequence, type WorkflowEvent } from "@pi-agentic-workflow/core";
 
 export function eventsPath(runDir: string): string {
   return path.join(runDir, "events.jsonl");
@@ -52,14 +52,5 @@ export function readEvents(runDir: string, afterSequence = 0): EventsReadResult 
   return { events, skipped };
 }
 
-/** 校验事件流完整性：sequence 严格递增且从 1 连续 */
-export function validateEventSequence(events: WorkflowEvent[]): { valid: boolean; issue?: string } {
-  let expected = events[0]?.sequence ?? 1;
-  for (const event of events) {
-    if (event.sequence !== expected) {
-      return { valid: false, issue: `sequence 断裂：期望 ${expected}，实际 ${event.sequence}` };
-    }
-    expected += 1;
-  }
-  return { valid: true };
-}
+// validateEventSequence（纯校验）已归位 core：events/types.ts（Batch 2 物理搬迁）
+export { validateEventSequence };

@@ -94,7 +94,7 @@ async function runWorkflowScript(script: string, args: Record<string, unknown>, 
     const v = await impl()
     return { type: 'structured' as const, value: v as object, sessionId: 'fake' }
   }).runner
-  const { runWorkflow } = await import('../../src/runtime/workflow-runtime.js')
+  const { runWorkflow } = await import('@pi-agentic-workflow/core')
   const result = await runWorkflow(script, { agent: runner, cwd: repoRoot, args, commandExecutor: nodeSpawnCommandExecutor })
   return { result: JSON.parse(JSON.stringify(result.result)), counts }
 }

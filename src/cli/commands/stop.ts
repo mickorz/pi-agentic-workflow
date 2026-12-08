@@ -9,7 +9,7 @@ import {
   isPidAlive,
   readManifest,
   updateManifest,
-} from "../../persistence/run-store.js";
+} from "@pi-agentic-workflow/core";
 
 export async function stop(argv: string[]): Promise<number> {
   const runId = argv[0];

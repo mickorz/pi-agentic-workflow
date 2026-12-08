@@ -26,7 +26,7 @@ import { RunLaunchStore, RunLinkStore } from "../../src/agent-host/run-launch.js
 import { LaunchCoordinator } from "../../src/agent-host/launch-flow.js";
 import { PendingActionService } from "../../src/agent-host/pending-flow.js";
 import type { WorkflowRegistration } from "../../src/contracts/wx.js";
-import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { runWorkflow } from "@pi-agentic-workflow/core";
 
 const explicit = process.env.PI_WORKFLOW_INTEGRATION === "1";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");

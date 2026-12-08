@@ -20,7 +20,7 @@ import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
 import { renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade } from "../../src/agent-host/task-control-facade.js";
-import { parseWorkflowScript } from "../../src/runtime/vm.js";
+import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 import type { PendingAction } from "../../src/agent-host/types.js";
 
 const execFileAsync = promisify(execFile);
