@@ -34,7 +34,7 @@
 
 4. 若现有分类不适用，可新建类型子文件夹，但需保持命名风格一致，并在本文件表格中补充登记。
 5. 文档统一使用 Markdown 格式，文件名应能体现内容，例如 `2026-10-03-workflow-design.md`。
-6. **月归档（2026-12-08 定案）**：各类型目录下的 md 按 `YYYY-MM/` 子目录归档（取文件名日期前缀的年月；无前缀文件按 git 首次提交日期补前缀）。新建文档直接写入当月子目录；全仓对 dev-docs 的路径引用写完整月归档路径。
+6. **日归档（2026-12-08 定案，取代先前的月归档）**：各类型目录下的 md 按 `YYYY-MM-DD/` 子目录归档（取文件名日期前缀；无前缀文件按 git 首次提交日期补前缀）。新建文档直接写入当日日期子目录；全仓对 dev-docs 的路径引用写完整日归档路径。同日多文档聚在同一目录，便于按天回溯。
 6. **自动归类，无需询问**：发现 `dev-docs/` 根目录下有未归类的文档时，直接按内容判断类型并移动到对应子文件夹，不要向用户确认。
 7. **完成任务归档**：`dev-docs/planning/` 与 `dev-docs/design/` 下已完成的任务文档，移入所在目录的 `completed/` 子文件夹（如 `dev-docs/planning/completed/`），保持工作目录只留进行中的活。若同步插件开启，`completed/` 纳入 Obsidian 同步白名单。
 
@@ -47,7 +47,7 @@
 1. **阶段完成必须记录**：每完成一个阶段/里程碑，必须更新进度文档，不得只提交代码不更新进度。
 2. **双文件夹同步更新**：每次执行完一个里程碑，除更新 `dev-docs/progress/` 外，还必须同步更新 `dev-docs/progress-result/` 中的对应阶段执行报告（新建或追加）。两个文件夹缺一不可。
 3. **每阶段独立报告文件**：阶段报告按阶段命名（`P0-执行报告.md`、`P1-执行报告.md`、`P2-执行报告.md`...），**新阶段内容必须写入新文件，禁止向其他阶段的报告文件追加**（含 `cat >>`）。已完成阶段的报告视为只读；报告内引用其他阶段（如"P2 方向"）允许，但不承载其他阶段的执行记录。
-4. **进度文档要求维护到位**：更新 `dev-docs/progress/2026-10/2026-10-20-执行进度.md`（持续维护的总进度文档）中的里程碑状态表，并视情况为该阶段新建独立进度/验收文档；记录内容包括：完成时间、交付清单、commit 记录、经验索引、遗留问题。
+4. **进度文档要求维护到位**：更新 `dev-docs/progress/2026-10-20/2026-10-20-执行进度.md`（持续维护的总进度文档）中的里程碑状态表，并视情况为该阶段新建独立进度/验收文档；记录内容包括：完成时间、交付清单、commit 记录、经验索引、遗留问题。
 5. **进行中也要反映**：阶段启动、中途重要节点（如架构决策、验收通过/失败）都应同步到进度文档，保证文档与仓库实际状态一致。
 6. 新的进度文档放入本文件夹，命名体现阶段或日期，例如 `P0-验收报告.md`、`2026-10-03-执行进度.md`。
 
@@ -71,11 +71,11 @@
 2. **API 对应关系**：小绿书 = `draft/add` + `article_type: "newspic"`（图片走永久素材 `image_info.image_list`，无需单独接口）；文章 = news 类型 + `freepublish` 公开发表。
 3. **现状与参考**：小绿书发布通道已接入——`publish.py --xiaolvshu`（imgs/ 整组图入草稿箱 newspic，
    同状态机/锁/复用语义，kind 隔离；freepublish 对 newspic 未验证，发表靠后台手发）；
-   设计见 `dev-docs/design/2026-11/2026-11-05-小绿书发布通道设计.md`，验收见 `dev-docs/progress-result/2026-11/2026-11-05-AP-S0-执行报告.md`；
+   设计见 `dev-docs/design/2026-11-05/2026-11-05-小绿书发布通道设计.md`，验收见 `dev-docs/progress-result/2026-11-05/2026-11-05-AP-S0-执行报告.md`；
    早期参考实现 `thirdparties/wewrite/src/wewrite/toolkit/publisher.py` 的 `create_image_post()`。
 4. **小绿书创作流程独立 skill（2026-11-10）**：小绿书/卡片/贴图类需求走 `.pi/skills/xiaolvshu/`（创作规范+流程编排+审批+救火），
    不走 gzh-article-craft（文章线）；执行层为 `sticker-cards` workflow + `sticker_cards` 脚本族，
-   发布通道同第 3 条。拆分计划见 `dev-docs/planning/2026-11/2026-11-10-xiaolvshu-skill拆分执行计划.md`。
+   发布通道同第 3 条。拆分计划见 `dev-docs/planning/2026-11-10/2026-11-10-xiaolvshu-skill拆分执行计划.md`。
 
 ## Git 提交约定：改动即提交推送（2026-11-03 定案）
 
@@ -103,7 +103,7 @@
 4. **输出契约**：脚本与人/Agent 的协议靠 stdout 文本（如 `[OK]`/`[SKIP]`/`[FAIL]`/`=== ALL DONE ===`），
    改写时必须保持既有输出契约不变，下游 prompt/断言依赖这些字面量。
 5. **存量迁移**：历史上遗留的 .sh/.ps1 已全部改写为同名 .py；发现漏网的直接改写，不再修旧脚本。
-6. **平台差异注意**：信号/进程组语义在 Windows 受限（见 `dev-docs/experience/2026-10/2026-10-20-windows-signal-semantics-stop.md`），
+6. **平台差异注意**：信号/进程组语义在 Windows 受限（见 `dev-docs/experience/2026-10-20/2026-10-20-windows-signal-semantics-stop.md`），
    需要真进程信号的用例在脚本内显式跳过不适用平台并输出 SKIP，不要静默假 PASS。
 
 ### 例外登记：image_gen 执行器用 Node（2026-10-24，公众号批量生图 P0 定案）
@@ -116,7 +116,7 @@
    **同协议锁文件**互操作（`image_gen/lib` 的 Node 锁与 `draft_manager/article_lock.py` 互拍，P0 T0.7 5/5 验证）。
 3. Python 3.9 兼容注意：本仓脚本仍需兼容 `/usr/bin/python3` 3.9（不用 `dict | None` 语法，用 `typing.Optional`）。
 4. 方案背景：`dev-docs/design/completed/2026-10-23-公众号批量生图接入需求文档-V1.md`（方案背景 D1）；验证证据：
-   `dev-docs/progress-result/2026-10/2026-10-20-P0-执行报告.md`。
+   `dev-docs/progress-result/2026-10-20/2026-10-20-P0-执行报告.md`。
 
 ## 手动测试约定：全局命令与默认模型
 
@@ -135,8 +135,8 @@
    不好手动控时序的用例，参照 `dev-examples/manual-test/run-resume-suite.py` 与
    `run-stop-signal-suite.py` 写成可重复执行的 Python 脚本（逐断言输出 PASS/FAIL，结尾汇总 PASS/FAIL 计数），
    由 agent 直接执行验证，不依赖人工盯梢。平台语义差异（如 Windows 下 SIGINT/stop 行为、
-   MSYS kill 限制）见 `dev-docs/experience/2026-10/2026-10-20-windows-signal-semantics-stop.md`。
-5. 新增手动测试文档/脚本沿用同样写法，参考 `dev-docs/guides/2026-10/2026-10-19-v1-v2-manual-test.md`。
+   MSYS kill 限制）见 `dev-docs/experience/2026-10-20/2026-10-20-windows-signal-semantics-stop.md`。
+5. 新增手动测试文档/脚本沿用同样写法，参考 `dev-docs/guides/2026-10-19/2026-10-19-v1-v2-manual-test.md`。
 6. **微信工作流验收门（WX-MOCK，2026-10-27）**：新工作流或涉及 Router/Registry/授权/执行器的改动，
    必须先过 mock 验收（Gate B）再考虑真机抽检（Gate C）：
    ① 场景文件 `dev-examples/manual-test/wechat-mock/scenarios/<workflowId>.json` 与工作流同 PR 提交；

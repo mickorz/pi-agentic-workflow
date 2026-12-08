@@ -73,6 +73,6 @@ pi-agentic-workflow 仓库 tests/helpers/persistence-contract-suite.ts
 
 ## 六、引用
 
-- 调研与架构：pi-agentic-workflow `dev-docs/research/2026-12/2026-12-08-工作流执行架构与移植性评估.md`（v3）
-- 集成方案与报告：pi-code-mode `dev-docs/planning/2026-12/2026-12-08-workflow-core-batch3-integration-plan.md`、`dev-docs/progress-result/2026-12-08-workflow-core-Batch3-集成验证报告.md`
+- 调研与架构：pi-agentic-workflow `dev-docs/research/2026-12-08/2026-12-08-工作流执行架构与移植性评估.md`（v3）
+- 集成方案与报告：pi-code-mode `dev-docs/planning/2026-12-08/2026-12-08-workflow-core-batch3-integration-plan.md`、`dev-docs/progress-result/2026-12-08-workflow-core-Batch3-集成验证报告.md`
 - DSL 原语参考：pi-agentic-workflow `docs/DSL.md`

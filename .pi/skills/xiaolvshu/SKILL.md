@@ -24,7 +24,7 @@ description_zh: 素材到成套卡片、审图、newspic 入草稿箱的小绿�
 | E 发表 | 公众号后台手动发表（无自动发表通道） | — |
 | F 发布登记 | 发布成功后跑 publish_ledger.py 登记（含类型标签）| `<vault>/60_Workspace/写作/单篇/发布索引.json` |
 
-文章目录约定：**一律建在 Obsidian vault 内** `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/`（2026-11-14 定案）。红线：**严禁建在 pi-workflow 仓库内**（含新建仓库内 60_Workspace）——仓库根 `.aws-article/` 只存 vault_root 指针无 aws.env，会让 publish.py 向上查找提前命中致凭据找不到；且仓库内目录未 gitignore，素材/产物会混入 git。踩坑记录：dev-docs/experience/2026-11/2026-11-14-xiaolvshu-article-dir-must-be-in-vault.md。**GitHub 仓库克隆不落 vault（2026-11-29 定案）**：vault 走坚果云网盘同步，全量克隆（含 .git）动辄数十 MB 占网盘空间——克隆统一放本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`（见下文「输入两种」；存量克隆同日已迁出，清单在 `~/xiaolvshu-repos/README.md`）。卡片工作目录 `_cards/` 在文章目录下，与文章线 imgs/ 天然隔离（publish-state 记 kind=sticker，混型发布显式拒绝）。
+文章目录约定：**一律建在 Obsidian vault 内** `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/`（2026-11-14 定案）。红线：**严禁建在 pi-workflow 仓库内**（含新建仓库内 60_Workspace）——仓库根 `.aws-article/` 只存 vault_root 指针无 aws.env，会让 publish.py 向上查找提前命中致凭据找不到；且仓库内目录未 gitignore，素材/产物会混入 git。踩坑记录：dev-docs/experience/2026-11-14/2026-11-14-xiaolvshu-article-dir-must-be-in-vault.md。**GitHub 仓库克隆不落 vault（2026-11-29 定案）**：vault 走坚果云网盘同步，全量克隆（含 .git）动辄数十 MB 占网盘空间——克隆统一放本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`（见下文「输入两种」；存量克隆同日已迁出，清单在 `~/xiaolvshu-repos/README.md`）。卡片工作目录 `_cards/` 在文章目录下，与文章线 imgs/ 天然隔离（publish-state 记 kind=sticker，混型发布显式拒绝）。
 
 ## 耗时记录（2026-11-11 新增，复用文章线 track_time.py）
 
@@ -162,7 +162,7 @@ python $SC/verify_cards.py    --pages $C/pages.json --cards-dir $C [--require-ap
 
 AI 生图页（可选）：**通道唯一 image-use（2026-11-12 定案：ChatGPT 订阅 web，chrome-use 驱动已登录浏览器，零 API 计费、订阅内消耗，不再设付费授权门）**；支持 pi-image-gen 等其他 provider 的代码路径保留但默认不用。拒绝/失败=终止，提示词已存档可稍后重跑。纯文字+截图页的组合零费用，素材类内容优先这条路。
 
-**图形页（流程图/架构图/结构化清单，2026-11-11 新增）**：内容含流程/架构/分组关系、纯文字卡表达不了时，用 diagram-design 规范手绘 SVG（参考 `.pi/skills/xiaolvshu/assets/diagram-templates/` 两个模板：workflow-map 架构图 / install-flow 流程图，参数化点见文件头注释；版式选型查同目录 PROTOTYPES.md 原型库——2026-12-02 新增：L 分层/P 并列/F 流程/D 全貌细节/M 映射五系列，每条带构图关系/可调变量/验收判据三段式，大纲标注原型编号；ref-to-pptx page-prototypes 机制借鉴）。**风格规范读 `assets/style-profile.json`**（2026-12-01 定案：02-七件套偏好结构化——palette/typography/spacing/composition/constraints 五段确定性输入；分层/清单/对比类讲解图默认沿用，流程/架构图可按内容选模板灰系或本规范；ref-to-pptx 调研后元素级借鉴，调研见 dev-docs/research/2026-12/2026-12-01-ref-to-pptx-参考驱动页面生成调研.md）。硬纪律：
+**图形页（流程图/架构图/结构化清单，2026-11-11 新增）**：内容含流程/架构/分组关系、纯文字卡表达不了时，用 diagram-design 规范手绘 SVG（参考 `.pi/skills/xiaolvshu/assets/diagram-templates/` 两个模板：workflow-map 架构图 / install-flow 流程图，参数化点见文件头注释；版式选型查同目录 PROTOTYPES.md 原型库——2026-12-02 新增：L 分层/P 并列/F 流程/D 全貌细节/M 映射五系列，每条带构图关系/可调变量/验收判据三段式，大纲标注原型编号；ref-to-pptx page-prototypes 机制借鉴）。**风格规范读 `assets/style-profile.json`**（2026-12-01 定案：02-七件套偏好结构化——palette/typography/spacing/composition/constraints 五段确定性输入；分层/清单/对比类讲解图默认沿用，流程/架构图可按内容选模板灰系或本规范；ref-to-pptx 调研后元素级借鉴，调研见 dev-docs/research/2026-12-01/2026-12-01-ref-to-pptx-参考驱动页面生成调研.md）。硬纪律：
 - **SVG viewBox 正方形 800×800 = well_ratio 1x1 比例**——图比例=框比例，免疫 contain/cover/fill 一切裁切与变形坑（pitfalls #19）
 - 文字 ≥16px（viewBox 基准，落卡后 ≈14px）；命令/路径一律 Geist Mono；accent 单色 ≤2 处
 - 绘成 .svg 后先跑 `python3 .pi/skills/xiaolvshu/scripts/audit_svg.py --svg <file.svg>` （2026-12-02 新增：出界/字号/accent-warning 计数程序化自检，读 style-profile constraints；配套自测 audit_svg_Example.py；模板 HTML 为历史结构参考其字号偏小，新绘 SVG 以 audit 通过为准）
@@ -208,4 +208,4 @@ python $SC/publish_sticker_cards.py ... --execute --approval <64位指纹>
 
 ## 首发实战索引
 
-mcode-stack 案例（2026-11-10，7 卡全链）：标题 32->20 返工、审图误读推翻、瞬超时 resume 续跑、draft_update 真机验证——过程与证据见 `dev-docs/progress-result/2026-11/2026-11-10-AP-S1-执行报告.md`；规划/渲染/发布契约的设计细节见 `dev-docs/planning/2026-11/2026-11-05-小绿书卡片化接入执行方案.md`。
+mcode-stack 案例（2026-11-10，7 卡全链）：标题 32->20 返工、审图误读推翻、瞬超时 resume 续跑、draft_update 真机验证——过程与证据见 `dev-docs/progress-result/2026-11-10/2026-11-10-AP-S1-执行报告.md`；规划/渲染/发布契约的设计细节见 `dev-docs/planning/2026-11-05/2026-11-05-小绿书卡片化接入执行方案.md`。

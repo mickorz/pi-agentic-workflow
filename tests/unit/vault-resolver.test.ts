@@ -1,6 +1,6 @@
 /**
  * VR 阶段 B：vault-resolver 注入链（#14）+ vaultResolve 语义 + runtime DSL 接线（#11 await check 模式）
- * 方案：dev-docs/design/2026-10-23-vault-resolver-执行方案.md §S3.1/S3.2/S5
+ * 方案：dev-docs/design/completed/2026-10-23-vault-resolver-执行方案.md §S3.1/S3.2/S5
  *
  * 语义失败的下游断言遵循补丁 #11：check 失败后下游 agent（发布/写入类）必须零执行。
  */
