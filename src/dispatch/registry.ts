@@ -153,4 +153,45 @@ export class WorkflowRegistry {
     }
     return { registry, issues };
   }
+
+  /** P1.5（2026-12-08 多来源）：从多个 workflow package 源组合加载。
+   *  每源 scriptPath 相对各自 root 解析；sourceRoot/sourceId 由本方法强制注入——
+   *  registry 文件内同名字段一律被覆盖（安全边界：白名单根只来自宿主配置，防 JSON 自声明任意目录）。
+   *  跨源/源内重复 ID 由 register() 拒绝并计入 issues（先注册者胜）。 */
+  static loadFromSources(sources: WorkflowSourceConfig[]): { registry: WorkflowRegistry; issues: string[] } {
+    const issues: string[] = [];
+    const registry = new WorkflowRegistry([]);
+    for (const source of sources) {
+      const rootAbs = path.resolve(source.root);
+      const file = path.isAbsolute(source.registry) ? source.registry : path.join(rootAbs, source.registry);
+      if (!fs.existsSync(file)) {
+        issues.push(`source[${source.id}]: registry 文件不存在：${file}`);
+        continue;
+      }
+      let raw: WorkflowRegistration[];
+      try {
+        raw = JSON.parse(fs.readFileSync(file, "utf-8")) as WorkflowRegistration[];
+      } catch (e) {
+        issues.push(`source[${source.id}]: registry JSON 解析失败：${e instanceof Error ? e.message : String(e)}`);
+        continue;
+      }
+      for (const reg of raw) {
+        // 强制注入宿主配置的 sourceRoot/sourceId（覆盖文件值）后再走常规校验入表
+        const entry: WorkflowRegistration = { ...reg, sourceId: source.id, sourceRoot: rootAbs };
+        const result = registry.register(entry);
+        if (!result.ok) issues.push(`${(reg as { workflowId?: string }).workflowId ?? "?"}: ${result.error}（source=${source.id}）`);
+      }
+    }
+    return { registry, issues };
+  }
+}
+
+/** P1.5（2026-12-08）：工作流来源配置（宿主级；registry 文件不能自声明 root） */
+export interface WorkflowSourceConfig {
+  /** 来源标识（日志/横幅展示） */
+  id: string;
+  /** 脚本白名单根（相对 cwd 或绝对路径，宿主解析） */
+  root: string;
+  /** registry 文件路径（绝对，或相对 root） */
+  registry: string;
 }

@@ -110,46 +110,8 @@
     ]
   },
   {
-    "workflowId": "article-insert-images",
-    "scriptPath": "scripts/article_insert_images_meta.js",
-    "name": "文章批量插图",
-    "description": "给文章按章节批量插入 imgs/ 配图并生成/更新 article.yaml 元数据:扫描章节与图片文件名语义匹配、插到每章一句话记住前(无则章末)、封面插头部、可选去 AI 味、插图与元数据检查",
-    "argsSchema": {
-      "type": "object",
-      "properties": {
-        "article_dir": {
-          "type": "string",
-          "description": "文章目录(必填,含 1 个 .md 源文件 + imgs/ 图片目录)"
-        },
-        "skip_humanize": {
-          "type": "boolean",
-          "description": "跳过去 AI 味(可选,默认 false)"
-        },
-        "skip_confirm": {
-          "type": "boolean",
-          "description": "跳过插图中的人工确认(可选,默认 false)"
-        }
-      },
-      "required": [
-        "article_dir"
-      ]
-    },
-    "riskLevel": "write",
-    "enabled": false,
-    "keywords": [
-      "插图",
-      "配图",
-      "插入图片",
-      "article.yaml",
-      "images"
-    ],
-    "examples": [
-      "给 E:/Obsidian/MyVault/文章A 按章节插入 imgs 里的配图"
-    ]
-  },
-  {
     "workflowId": "article-inspect",
-    "scriptPath": "wx-article/scripts/article_inspect.js",
+    "scriptPath": "scripts/article_inspect.js",
     "name": "文章只读巡检",
     "description": "只读检查文章状态:定位目录(定位三选一: article_dir 绝对路径 / vault_ref(Obsidian 逻辑引用:文章名或 vault 相对路径,跨设备免绝对路径,如《AI提问技巧》或 公众号/AI入门/AI提问技巧) / article_name 工作区名称唯一命中)、正文/yaml 元数据/配图引用/封面/已有草稿状态,输出报告与缺失清单。零写文件零微信 API;只读性由 check_state.py 脚本实现保证",
     "argsSchema": {
@@ -206,7 +168,7 @@
   },
   {
     "workflowId": "article-prepare",
-    "scriptPath": "wx-article/scripts/article_prepare.js",
+    "scriptPath": "scripts/article_prepare.js",
     "name": "文章处理入草稿箱",
     "description": "文章自动补齐入草稿箱:文章定位(定位三选一: article_dir 绝对路径 / vault_ref(Obsidian 逻辑引用:文章名或 vault 相对路径,跨设备免绝对路径,如《AI提问技巧》或 公众号/AI入门/AI提问技巧) / article_name 工作区名称唯一命中) -> 确定性状态检查(含配图序号预检:全部配图带唯一序号时,缺号/越界直接中断并告知序号) -> 一次授权 -> 按需插图(序号优先/语义匹配,默认不改写正文) -> 建/更新草稿(同内容复用,变更更新,不产生重复草稿)。修改文件并调微信 API。默认必须走到草稿箱:话术「准备文章 <标题>」「处理文章 <标题>」即完成插图+入草稿箱,无需附加「插图/入草稿箱」等字样。",
     "argsSchema": {
@@ -819,7 +781,7 @@
   },
   {
     "workflowId": "github-research",
-    "scriptPath": "wx-article/scripts/github_research.js",
+    "scriptPath": "scripts/github_research.js",
     "name": "GitHub 项目研究",
     "description": "GitHub 项目研究与知识库归档: 解析URL -> 查重(命中即复用) -> 缓存状态机抓取/补齐 -> 素材边界包裹的LLM分析(七段模板+证据等级) -> 归档校验 -> 原子更新索引。可独立执行; 重复输入秒回复用, force=true 强制更新(暂存替换, 失败不破坏原档案)",
     "argsSchema": {
@@ -867,7 +829,7 @@
   },
   {
     "workflowId": "github-article",
-    "scriptPath": "wx-article/scripts/github_article.js",
+    "scriptPath": "scripts/github_article.js",
     "name": "GitHub 推荐文章生成",
     "description": "从知识库档案生成公众号推荐文章(Workflow B): 定位档案 -> 幂等规划(同角度已有即复用) -> 素材边界写作(证据核验) -> 审稿修复循环 -> 三件套落盘(article.md/article.yaml/配图建议) -> 关联登记 -> check_state 复检两级状态(article_ready/prepare_ready)。定位: projectId 或 repoUrl 二选一",
     "argsSchema": {
@@ -925,7 +887,7 @@
   },
   {
     "workflowId": "github-recommend",
-    "scriptPath": "wx-article/scripts/github_recommend.js",
+    "scriptPath": "scripts/github_recommend.js",
     "name": "GitHub 项目推荐（研究+成文）",
     "description": "一键推荐: 研究(查重抓取分析归档) -> 检查 -> 生成公众号推荐文章 -> 汇总。已研究的仓库自动复用档案; 文章失败不影响知识库。需要 repoUrl",
     "argsSchema": {
@@ -1043,6 +1005,170 @@
       "帮我把这篇文章做成小绿书卡片",
       "把这些截图做成小绿书卡片并发布",
       "sticker-cards 文章目录 E:/notes/xxx"
+    ]
+  },
+  {
+    "workflowId": "article-humanize",
+    "scriptPath": "scripts/article_humanize.js",
+    "name": "文章去 AI 味",
+    "description": "对 markdown 做 detect-rewrite-detect 去 AI 味改写（humanizer skill，ZH1-ZH15），输出改写前后 AI 味评分与问题清单；覆盖写回前自动备份 article-pre-humanize.md",
+    "argsSchema": {
+      "type": "object",
+      "properties": {
+        "md_path": {
+          "type": "string",
+          "description": "要改写的 markdown 绝对路径（与 article_dir 二选一）"
+        },
+        "article_dir": {
+          "type": "string",
+          "description": "文章目录（自动找 .md；备份放这里）"
+        },
+        "voice": {
+          "type": "string",
+          "description": "casual/professional/technical/warm/blunt（默认 professional）"
+        },
+        "aggressive": {
+          "type": "boolean",
+          "description": "重度改写（默认 false）"
+        },
+        "iterate": {
+          "type": "number",
+          "description": "迭代次数 1-3（默认 2）"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "写作用途（默认 essay）"
+        }
+      }
+    },
+    "riskLevel": "write",
+    "enabled": false,
+    "keywords": [
+      "去AI味",
+      "去 AI 味",
+      "人味",
+      "机味",
+      "改写",
+      "humanize",
+      "humanizer",
+      "润色"
+    ],
+    "examples": [
+      "把 E:/Obsidian/xxx/从零学AI-xxx 里的文章去一下 AI 味"
+    ]
+  },
+  {
+    "workflowId": "article-insert-images-meta",
+    "scriptPath": "scripts/article_insert_images_meta.js",
+    "name": "文章配图插入与元数据",
+    "description": "把文章目录 imgs 下的图片按图名语义匹配章节插入 md（每章一句话记住前），封面（根 cover.* 或 imgs/ cover 前缀）自动插入头部段落末尾（首个 ## 前，幂等）；并写/更新 article.yaml 元数据；改文件需批准",
+    "argsSchema": {
+      "type": "object",
+      "properties": {
+        "article_dir": {
+          "type": "string",
+          "description": "文章目录绝对路径（含 1 个 .md 源文件与 imgs/ 图片目录）"
+        },
+        "md_file": {
+          "type": "string",
+          "description": "指定 .md 绝对路径（可选）"
+        },
+        "title": {
+          "type": "string",
+          "description": "覆盖 article.yaml 标题（可选）"
+        },
+        "digest": {
+          "type": "string",
+          "description": "覆盖 article.yaml 摘要（可选）"
+        },
+        "author": {
+          "type": "string",
+          "description": "覆盖作者（可选）"
+        },
+        "skip_confirm": {
+          "type": "boolean",
+          "description": "跳过插图前确认；微信链路必传 true（无终端 checkpoint 通道）"
+        },
+        "skip_humanize": {
+          "type": "boolean",
+          "description": "跳过插图后的去 AI 味改写（默认不跳过）"
+        },
+        "humanize_voice": {
+          "type": "string",
+          "description": "去 AI 味 voice：casual/professional/technical/warm/blunt（默认 professional）"
+        },
+        "humanize_aggressive": {
+          "type": "boolean",
+          "description": "去 AI 味重度改写（默认 false）"
+        },
+        "humanize_iterate": {
+          "type": "number",
+          "description": "去 AI 味 detect-rewrite-detect 迭代次数 1-3（默认 2）"
+        }
+      },
+      "required": [
+        "article_dir"
+      ]
+    },
+    "riskLevel": "write",
+    "enabled": false,
+    "keywords": [
+      "插图",
+      "配图",
+      "插入图片",
+      "文章配图",
+      "元数据",
+      "article.yaml",
+      "一句话记住"
+    ],
+    "examples": [
+      "给 E:/Obsidian/xxx/从零学AI-xxx 这个文章目录插入配图并更新元数据，跳过确认"
+    ]
+  },
+  {
+    "workflowId": "market-analysis",
+    "scriptPath": "scripts/market_analysis.js",
+    "name": "市场分析",
+    "description": "微信触发市场分析：「市场分析: <主题>」确定性前缀启动 → 三渠道采集(小红书/公众号/抖音 chrome-use) → 报告落 Obsidian 60_Workspace/写作/市场分析/ → MA 编号回执。RESEARCH_READY 不代表方向确认，回复「确认 MA-xxx 方向N」生效。",
+    "argsSchema": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "分析主题（前缀路由自动注入，如「市场分析: 企业知识库」的主题部分）"
+        },
+        "limit": {
+          "type": "number",
+          "description": "每渠道采样条数（3-10，缺省 5）"
+        }
+      },
+      "required": [
+        "topic"
+      ]
+    },
+    "riskLevel": "write",
+    "capabilities": [
+      "obsidian-write"
+    ],
+    "enabled": true,
+    "prefixTriggers": [
+      "市场分析",
+      "选题分析"
+    ],
+    "prefixArg": "topic",
+    "keywords": [
+      "市场分析",
+      "选题分析",
+      "竞品分析",
+      "market-analysis"
+    ],
+    "examples": [
+      "市场分析: 企业知识库",
+      "选题分析: AI 编程课",
+      "帮我做个市场分析，主题是咖啡创业"
+    ],
+    "anyOfArgs": [
+      "topic"
     ]
   }
 ]

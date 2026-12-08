@@ -27,7 +27,22 @@ console.log('fixture vault ready');
 phase('执行')
 const REPO_R = await command({ executable: 'node', args: ['-e', 'process.stdout.write(process.cwd())'] })
 const STORE_ABS = String((REPO_R.stdout || '').trim()) + '/' + STORE
-const py = (sub, extra) => command({ executable: 'python3', args: [STORE_ABS, sub, ...extra], cwd: root, timeoutMs: 30_000 })
+// 跨平台 python 探测（同 mock-sticker-cards/idea_article_start 约定）：
+// Windows 的 python3 常为 Microsoft Store 别名 stub（exit 9009，见
+// dev-docs/experience/windows-python-subprocess-gbk-and-python3-alias.md），必须探测回退
+let PY_CACHE = null
+async function resolvePy() {
+  if (PY_CACHE) return PY_CACHE
+  for (const c of ['python3', 'python', 'py']) {
+    const p = await command({ executable: c, args: ['-c', 'import sys'], timeoutMs: 15_000, label: 'probe ' + c })
+    if (p.exitCode === 0) { PY_CACHE = c; return c }
+  }
+  throw new Error('no usable python (python3/python/py)')
+}
+const py = async (sub, extra) => {
+  const c = await resolvePy()
+  return command({ executable: c, args: [STORE_ABS, sub, ...extra], cwd: root, timeoutMs: 30_000 })
+}
 const results = []
 const lastJson = (r) => { const line = ((r.stdout || '') + '\n' + (r.stderr || '')).split('\n').filter(l => l.trim().startsWith('{')).pop(); return line ? line : 'NO_JSON:' + JSON.stringify({ exit: r.exitCode, out: (r.stdout || '').slice(0, 80), err: (r.stderr || '').slice(0, 600) }) }
 const safeParse = async (label, r) => { const line = lastJson(r); try { return JSON.parse(line) } catch (e) {

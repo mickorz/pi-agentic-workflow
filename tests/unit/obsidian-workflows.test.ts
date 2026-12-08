@@ -26,9 +26,11 @@ import type { PendingAction } from "../../src/agent-host/types.js";
 const execFileAsync = promisify(execFile);
 
 const SCRIPTS = path.resolve("dev-examples/wx-article/scripts");
+// P1.5（2026-12-08）registry 拆分后：obsidian 三流程只存在于 wx-article 包 registry（scriptPath 相对包根）；
+// am-p0 瘦身为 sandbox 源（translate/long-demo/write-demo/videodigest-extract 4 条，scriptPath 相对 dev-examples）
 const REGISTRIES = [
   { path: path.resolve("dev-examples/wx-article/registry.json"), prefix: "scripts/" },
-  { path: path.resolve("dev-examples/am-p0/registry.json"), prefix: "wx-article/scripts/" },
+  { path: path.resolve("dev-examples/am-p0/registry.json"), prefix: "" },
 ];
 
 function readScript(file: string): string {
@@ -49,51 +51,55 @@ test("parseWorkflowScript：三脚本可解析，能力声明正确", () => {
   assert.equal(search.meta.capabilities, undefined, "search 读面不声明写能力");
 });
 
-test("双 registry：三个 obsidian 流程全部在册且契约正确（loadFromFile 坏条目跳过 → 显式断言）", () => {
-  for (const reg of REGISTRIES) {
-    const { registry, issues } = WorkflowRegistry.loadFromFile(reg.path);
-    assert.deepEqual(issues, [], `${reg.path}: 无坏条目`);
-    // 面收敛后 append 可能 enabled=false，契约断言用全量视图（all(false)）
-    const rows = registry.all(false);
-    const create = rows.find((r) => r.workflowId === "obsidian-note-create");
-    const append = rows.find((r) => r.workflowId === "obsidian-note-append");
-    const search = rows.find((r) => r.workflowId === "obsidian-note-search");
-    assert.ok(create, `${reg.path}: obsidian-note-create 在册`);
-    assert.ok(append, `${reg.path}: obsidian-note-append 在册`);
-    assert.ok(search, `${reg.path}: obsidian-note-search 在册`);
-    if (!create || !append || !search) continue;
-    assert.equal(create.riskLevel, "write");
-    assert.deepEqual(create.capabilities, ["obsidian-write"]);
-    assert.equal(append.riskLevel, "write");
-    assert.deepEqual(append.capabilities, ["obsidian-write"]);
-    assert.equal(search.riskLevel, "read-only");
-    assert.equal(search.capabilities, undefined);
-    // required 参数：写流程 rel+content；检索 query
-    assert.deepEqual((create.argsSchema as { required?: string[] }).required, ["rel", "content"]);
-    assert.deepEqual((append.argsSchema as { required?: string[] }).required, ["rel", "content"]);
-    assert.deepEqual((search.argsSchema as { required?: string[] }).required, ["query"]);
-    // scriptPath 指向真实脚本（registry 前缀差异由 scriptsRoot 约定保证）
-    assert.ok(create.scriptPath.startsWith(reg.prefix), `${reg.path}: scriptPath 前缀 ${create.scriptPath}`);
-    assert.ok(
-      fs.existsSync(path.join(path.dirname(reg.path), create.scriptPath)) ||
-        fs.existsSync(path.join(path.resolve("dev-examples"), create.scriptPath)),
-      `${create.scriptPath} 落盘存在`,
-    );
-    // 路由提示：description 含使用场景关键词
-    assert.match(create.description, /保存灵感/);
-    assert.match(search.description, /检索/);
-  }
+test("wx-article 包 registry：三个 obsidian 流程在册且契约正确（P1.5 拆分后唯一归属；loadFromFile 坏条目跳过 → 显式断言）", () => {
+  const reg = REGISTRIES[0]!;
+  const { registry, issues } = WorkflowRegistry.loadFromFile(reg.path);
+  assert.deepEqual(issues, [], `${reg.path}: 无坏条目`);
+  // 面收敛后 append 可能 enabled=false，契约断言用全量视图（all(false)）
+  const rows = registry.all(false);
+  const create = rows.find((r) => r.workflowId === "obsidian-note-create");
+  const append = rows.find((r) => r.workflowId === "obsidian-note-append");
+  const search = rows.find((r) => r.workflowId === "obsidian-note-search");
+  assert.ok(create, `${reg.path}: obsidian-note-create 在册`);
+  assert.ok(append, `${reg.path}: obsidian-note-append 在册`);
+  assert.ok(search, `${reg.path}: obsidian-note-search 在册`);
+  if (!create || !append || !search) return;
+  assert.equal(create.riskLevel, "write");
+  assert.deepEqual(create.capabilities, ["obsidian-write"]);
+  assert.equal(append.riskLevel, "write");
+  assert.deepEqual(append.capabilities, ["obsidian-write"]);
+  assert.equal(search.riskLevel, "read-only");
+  assert.equal(search.capabilities, undefined);
+  // required 参数：写流程 rel+content；检索 query
+  assert.deepEqual((create.argsSchema as { required?: string[] }).required, ["rel", "content"]);
+  assert.deepEqual((append.argsSchema as { required?: string[] }).required, ["rel", "content"]);
+  assert.deepEqual((search.argsSchema as { required?: string[] }).required, ["query"]);
+  // scriptPath 指向真实脚本（相对包根）
+  assert.ok(create.scriptPath.startsWith(reg.prefix), `${reg.path}: scriptPath 前缀 ${create.scriptPath}`);
+  assert.ok(
+    fs.existsSync(path.join(path.dirname(reg.path), create.scriptPath)),
+    `${create.scriptPath} 落盘存在`,
+  );
+  // 路由提示：description 含使用场景关键词
+  assert.match(create.description, /保存灵感/);
+  assert.match(search.description, /检索/);
 });
 
-test("registry 存量不回归：wx-article 19 条 / am-p0 24 条（github 线并入后基线 2026-10-27）", () => {
+test("registry 存量不回归：P1.5 拆分后基线 wx-article 22 条 / am-p0(sandbox) 4 条（2026-12-08）", () => {
   for (const [reg, expect] of [
-    [REGISTRIES[0], 19],
-    [REGISTRIES[1], 24],
+    [REGISTRIES[0], 22],
+    [REGISTRIES[1], 4],
   ] as const) {
     const { registry, issues } = WorkflowRegistry.loadFromFile(reg.path);
     assert.deepEqual(issues, [], `${reg.path}: 无坏条目`);
     assert.equal(registry.all(false).length, expect, `${reg.path}`);
   }
+  // 拆分后 am-p0（sandbox 源）只余 4 条 demo/沙盒条目，不再含 wx-article 生产流程
+  const { registry: sandbox } = WorkflowRegistry.loadFromFile(REGISTRIES[1]!.path);
+  assert.deepEqual(
+    sandbox.all(false).map((r) => r.workflowId).sort(),
+    ["long-demo", "translate", "videodigest-extract", "write-demo"],
+  );
 });
 
 test("端到端：registry 实条目 → facade 预检 → 审批卡渲染（操作/digest8/预览）", async () => {

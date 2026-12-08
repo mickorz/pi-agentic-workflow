@@ -9,7 +9,7 @@ export const meta = {
 //   title : 任务标题（可选；空=列表模式。仅标题字符串，绝不含路径）
 // 输出: { ok, mode, tasks|task, message }
 
-const IDEA_FILES = 'dev-examples/wx-article/scripts/draft_manager/idea_files.py'
+const IDEA_FILES = scriptDir + '/draft_manager/idea_files.py'
 
 let PY_CACHE = null
 async function resolvePy() {

@@ -15,6 +15,13 @@ const IDEA_FILES = path.join(repoRoot, 'dev-examples/wx-article/scripts/draft_ma
 const HANDOFF_SCRIPT = fs.readFileSync(path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_handoff.js'), 'utf-8')
 const WRITE_SCRIPT = fs.readFileSync(path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_write.js'), 'utf-8')
 
+// P2（2026-12-08）：脚本已改 scriptDir 自定位后端路径——runWorkflow 必须提供脚本身份；
+// 以内容为键映射路径，零调用点改动
+const SCRIPT_PATHS = new Map<string, string>([
+  [HANDOFF_SCRIPT, path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_handoff.js')],
+  [WRITE_SCRIPT, path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_write.js')],
+])
+
 const b64 = (s: string) => Buffer.from(s, 'utf-8').toString('base64')
 
 async function py(vault: string, args: string[]) {
@@ -67,7 +74,7 @@ async function runScript(script: string, args: Record<string, unknown>, impls: R
     return { type: 'structured' as const, value: fn() as object, sessionId: 'fake' }
   }).runner
   const { runWorkflow } = await import('@pi-agentic-workflow/core')
-  const result = await runWorkflow(script, { agent: runner, cwd: repoRoot, args, commandExecutor: nodeSpawnCommandExecutor })
+  const result = await runWorkflow(script, { agent: runner, cwd: repoRoot, args, commandExecutor: nodeSpawnCommandExecutor, scriptPath: SCRIPT_PATHS.get(script) })
   return JSON.parse(JSON.stringify(result.result))
 }
 
@@ -206,7 +213,8 @@ test('T20 不自动发布: 脚本无 publish 通道 / registry 无对应能力',
   for (const [name, src] of [['write', WRITE_SCRIPT], ['handoff', HANDOFF_SCRIPT]] as [string, string][]) {
     assert.ok(!/freepublish|draft_add|publish\.py|article-publish|发布草稿/i.test(src.replace(/meta = \{[\s\S]*?\}/, '')), `${name} 脚本不应含发布通道调用`)
   }
-  for (const reg of ['dev-examples/am-p0/registry.json', 'dev-examples/wx-article/registry.json']) {
+  // P1.5 拆分后 idea-article-* 唯一归属 wx-article 包 registry（sandbox 源不含生产流程）
+  for (const reg of ['dev-examples/wx-article/registry.json']) {
     const rows = JSON.parse(fs.readFileSync(path.join(repoRoot, reg), 'utf-8'))
     const idea = rows.filter((r: { workflowId: string }) => r.workflowId.startsWith('idea-article-'))
     assert.equal(idea.length, 5, reg + ' idea-article-* 应为 5 个（start/turn/write/status/handoff）')

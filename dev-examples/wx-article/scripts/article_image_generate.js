@@ -30,7 +30,7 @@ export const meta = {
 // 输出: { ok, mode, article_dir, total, succeeded, failed, pending, unknown?, manifest_path,
 //         generated_paths, failed_ids, pending_ids, plan, verify, style_approval?, locked? }
 
-const GEN = 'dev-examples/wx-article/scripts/image_gen/generate.mjs'
+const GEN = scriptDir + '/image_gen/generate.mjs'
 
 const genArgs = () => {
   const a = ['--article-dir', String(args.article_dir), '--provider', String(args.provider || 'pi-image-gen')]

@@ -330,7 +330,7 @@ test("facade vaultRef 通道：目录定位失败 → error 不建 pending", asy
   assert.equal(f.pending.pendingFor("u1").length, 0);
 });
 
-test("registry JSON：两份文件可加载，VR 条目 required=[]+anyOfArgs+vault 通道字段齐备（S4.1）", () => {
+test("registry JSON：VR 条目 required=[]+anyOfArgs+vault 通道字段齐备（S4.1；P1.5 拆分后唯一归属 wx-article 包 registry）", () => {
   const expectations: Record<string, { anyOf: string[]; channel: "vault_ref" | "vaultRef" }> = {
     "obsidian-outline": { anyOf: ["vaultDir", "vaultRef"], channel: "vaultRef" },
     "wechat-md-to-draft": { anyOf: ["article_dir", "vault_ref"], channel: "vault_ref" },
@@ -338,7 +338,7 @@ test("registry JSON：两份文件可加载，VR 条目 required=[]+anyOfArgs+va
     "article-prepare": { anyOf: ["article_dir", "vault_ref", "article_name"], channel: "vault_ref" },
     "article-publish": { anyOf: ["article_dir", "vault_ref", "article_name"], channel: "vault_ref" },
   };
-  for (const file of ["dev-examples/wx-article/registry.json", "dev-examples/am-p0/registry.json"]) {
+  for (const file of ["dev-examples/wx-article/registry.json"]) {
     const { registry, issues } = WorkflowRegistry.loadFromFile(path.resolve(file));
     assert.deepEqual(issues, [], `${file} 全部条目可注册（anyOfArgs 合法）`);
     const rows = registry.all(false); // 面收敛后部分条目 enabled=false，契约断言用全量视图

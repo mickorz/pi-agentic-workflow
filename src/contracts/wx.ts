@@ -76,6 +76,11 @@ export interface WorkflowRegistration {
   prefixTriggers?: string[];
   /** 前缀路由注入的参数名（缺省 "topic"；必须存在于 argsSchema.properties） */
   prefixArg?: string;
+  /** P1.5（2026-12-08 多来源）：来源脚本根（loadFromSources 注入的绝对路径，scriptPath 相对它解析）。
+   *  只能由宿主注入——registry JSON 文件内出现的同名字段一律被覆盖（白名单根归宿主管，防 JSON 自声明目录） */
+  sourceRoot?: string;
+  /** P1.5：来源标识（日志/横幅展示） */
+  sourceId?: string;
 }
 
 // ── 意图路由结果 ──

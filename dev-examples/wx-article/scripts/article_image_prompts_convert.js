@@ -8,7 +8,7 @@ export const meta = {
 //   force       : true 时覆盖已存在的 image-prompts.json
 // 输出: { ok, mode: 'deterministic'|'agent', prompts_path, items? }
 
-const CVT = 'dev-examples/wx-article/scripts/image_gen/convert.mjs'
+const CVT = scriptDir + '/image_gen/convert.mjs'
 
 // ---------- 1. 确定性解析（零 LLM；已存在则幂等退出） ----------
 phase('确定性解析')

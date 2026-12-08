@@ -22,8 +22,8 @@ export const meta = {
 // 相对启动 cwd(约定从仓库根启动 wechat start / pi-workflow run);换布局时用 args.publish_script 覆盖。
 // 公众号配置根:凭证已集成到本仓库 wx-article 目录(.aws-article/config.json + aws.env,均已 gitignore),
 // 不再从文章目录向上找;换机器传 args.config_dir 覆盖。
-const PUBLISH_SCRIPT = args.publish_script || 'dev-examples/wx-article/scripts/draft_manager/publish.py'
-const CONFIG_ROOT = args.config_dir || 'dev-examples/wx-article'
+const PUBLISH_SCRIPT = args.publish_script || scriptDir + '/draft_manager/publish.py'
+const CONFIG_ROOT = args.config_dir || scriptDir + '/..'
 // 发布完成后在浏览器打开的草稿箱 URL。
 // token 是公众号后台网页登录态,会过期;失效时登录 mp.weixin.qq.com 后从浏览器地址栏复制最新 token 替换。
 const DRAFT_BOX_URL = 'https://mp.weixin.qq.com/cgi-bin/appmsg?begin=0&count=10&type=77&action=list_card&token=1269319492&lang=zh_CN'

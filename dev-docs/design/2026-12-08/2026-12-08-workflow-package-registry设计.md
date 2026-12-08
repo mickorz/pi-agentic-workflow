@@ -145,7 +145,7 @@ wechat.ts 启动逻辑：
 | 旧 ID `article-insert-images` | 丢弃（历史 disabled，无兼容代码）；唯一 ID = `article-insert-images-meta` |
 | journal 哈希 | registry 改动不影响（哈希只含脚本内容）；但 P2 同批改写其余 18 个脚本 → **P2 部署同样要求无 waiting/interrupted run 窗口**（与 P3 同纪律，评估文档 §九） |
 | 白名单安全 | 不放宽：每来源独立根；sourceRoot 只能由宿主注入，registry JSON 内同名字段被覆盖 |
-| 路由面 | sandbox 4 条 enabled 原样保留（含 demo），wx-article 22 条 enabled 与两侧现状一致 → 路由候选集不变 |
+| 路由面 | sandbox 4 条 enabled 原样保留；wx-article 22 条中唯一新增路由候选是 sticker-cards（keywords 特异：小绿书卡片/做成卡片，write 级必走审批）——有意纳入（小绿书线生产入口），其余 enabled 与两侧现状一致 |
 | 双机 | Windows/Mac 均 cwd=仓库根起（pm2 cwd 锚定），相对 root 解析一致 |
 
 ## 五、P2 实施清单（按序）

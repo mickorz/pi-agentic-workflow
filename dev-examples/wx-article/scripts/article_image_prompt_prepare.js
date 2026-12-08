@@ -11,9 +11,9 @@ export const meta = {
 //   max_images       : 图位上限(默认 12,含 cover;防费用失控)
 // 输出: { ok, article_dir, plan_path, profile, items, inherited, new_ids, conflicts }
 
-const VALIDATE = 'dev-examples/wx-article/scripts/image_gen/validate-plan.mjs'
-const STABLE_IDS = 'dev-examples/wx-article/scripts/image_gen/lib/stable-ids.mjs'
-const VISUAL_DIR = 'dev-examples/wx-article/visual'
+const VALIDATE = scriptDir + '/image_gen/validate-plan.mjs'
+const STABLE_IDS = scriptDir + '/image_gen/lib/stable-ids.mjs'
+const VISUAL_DIR = scriptDir + '/../visual'
 
 const AUX_MD_NAMES = new Set(['image-prompts.md', '配图建议.md', 'cover.md', 'README.md'])
 

@@ -25,6 +25,7 @@ import { readServiceLock } from "../../gateway/service-lock.js";
 import { readBotStatus, aggregateServiceStatus, type BotStatusFile } from "../../gateway/bot-status.js";
 import { readBotStats } from "../../gateway/bot-stats.js";
 import { listRuns } from "@pi-agentic-workflow/core";
+import { DEFAULT_WORKFLOW_SOURCES } from "../../dispatch/workflow-sources.js";
 
 const PM2_APP_NAME = "wechat-bot";
 
@@ -157,15 +158,16 @@ export function writeEcosystemConfig(
   if (!fs.existsSync(entry)) return { configPath: "", entryMissing: entry };
   if (!tsx) return { configPath: "", entryMissing: `tsx（仓库根 node_modules 内，先 npm install）` };
 
-  const registry = flagValue(flags, "--registry") ?? path.join(rootAbs, "dev-examples", "am-p0", "registry.json");
-  const scripts = flagValue(flags, "--scripts") ?? path.join(rootAbs, "dev-examples");
+  // P1.5（2026-12-08）：无显式 --registry/--scripts 时不再注入默认绝对路径——服务进程 cwd=仓库根，
+  // 进程内走 DEFAULT_WORKFLOW_SOURCES 多来源加载；显式传入则原样透传（legacy 单来源模式）。
+  // 注意：服务模式启动后改 registry 需 delete+start（restart 不刷新 args）
+  const registryFlag = flagValue(flags, "--registry");
+  const scriptsFlag = flagValue(flags, "--scripts");
   const args = [
     "wechat",
     "start",
-    "--registry",
-    path.resolve(registry),
-    "--scripts",
-    path.resolve(scripts),
+    ...(registryFlag ? ["--registry", path.resolve(registryFlag)] : []),
+    ...(scriptsFlag ? ["--scripts", path.resolve(scriptsFlag)] : []),
     "--data",
     dataAbs,
     ...flags.filter((f, i) => !isConsumedFlag(flags, i)),
@@ -387,8 +389,11 @@ async function serviceStatus(flags: string[], runner: Pm2Runner): Promise<number
     botStatus: bot as BotStatusFile | null,
   });
   const root = repoRoot();
-  const registryFile =
-    (app ? flagValue(app.args, "--registry") : undefined) ?? path.join(root, "dev-examples", "am-p0", "registry.json");
+  // P1.5：显式 --registry（legacy）显示单文件指纹；缺省显示多来源各文件指纹
+  const explicitReg = app ? flagValue(app.args, "--registry") : undefined;
+  const registryLine = explicitReg
+    ? `registry ${registryFingerprint(path.resolve(explicitReg))}`
+    : `registry ${DEFAULT_WORKFLOW_SOURCES.map((s) => registryFingerprint(path.resolve(s.root, s.registry))).join(" + ")}`;
   const lines: string[] = [
     `综合状态：${agg.overall}（${agg.detail}）`,
     app
@@ -399,7 +404,7 @@ async function serviceStatus(flags: string[], runner: Pm2Runner): Promise<number
     bot
       ? `Bot 连接：${agg.bot}（attempt=${bot.attempt}，updatedAt=${bot.updatedAt}，lastPollOkAt=${bot.lastPollOkAt || "无"}）`
       : `Bot 连接：无状态文件`,
-    `版本：git ${gitHead(root)}；registry ${registryFingerprint(path.resolve(registryFile))}`,
+    `版本：git ${gitHead(root)}；${registryLine}`,
     (() => {
       const s = readBotStats(dataDir);
       if (!s || s.pid !== holderPid) return `运营统计：无（本代未记录）`;

@@ -17,8 +17,8 @@ export const meta = {
 //   mock / mock_store / inject : 测试透传(生产不传)
 // 输出: { ok, article_dir, publish_id, status(published|publishing|unknown|failed|rejected), report, issues }
 
-const CHECK_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/check_state.py'
-const PUBLISH_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/publish.py'
+const CHECK_SCRIPT = scriptDir + '/draft_manager/check_state.py'
+const PUBLISH_SCRIPT = scriptDir + '/draft_manager/publish.py'
 
 // Python 解释器真探测(Store 占位符问题,见 experience/windows-python-subprocess-gbk-and-python3-alias.md)
 const PY_PROBE = 'PY=""; for c in python3 python py; do if "$c" -c "import sys" 2>/dev/null; then PY="$c"; break; fi; done; [ -n "$PY" ] || { echo "[FAIL] no usable python on PATH"; exit 49; }'

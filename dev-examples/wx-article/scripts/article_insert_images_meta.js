@@ -22,7 +22,7 @@ if (!args.article_dir) {
 }
 
 // 插入脚本路径:仓库相对路径(wechat start / pi-workflow run 均从仓库根启动,见 CLAUDE.md 手动测试约定);换布局时传 args.insert_script。
-const INSERT_SCRIPT = args.insert_script || 'dev-examples/wx-article/scripts/references/article_insert_images_meta/scripts/insert_images.py'
+const INSERT_SCRIPT = args.insert_script || scriptDir + '/references/article_insert_images_meta/scripts/insert_images.py'
 
 phase('扫描与匹配')
 const scan = await agent(

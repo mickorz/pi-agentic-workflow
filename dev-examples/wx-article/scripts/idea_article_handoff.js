@@ -9,7 +9,7 @@ export const meta = {
 //   title : 任务标题（仅标题字符串，locate 锚定；绝不含路径）
 // 全部交接逻辑在 idea_files.py handoff 子命令内（确定性、O_EXCL、handoffId 幂等、unknown 禁自动重试）。
 
-const IDEA_FILES = 'dev-examples/wx-article/scripts/draft_manager/idea_files.py'
+const IDEA_FILES = scriptDir + '/draft_manager/idea_files.py'
 
 let PY_CACHE = null
 async function resolvePy() {

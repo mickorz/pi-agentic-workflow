@@ -11,7 +11,7 @@ export const meta = {
 // 输出: { ok, branch, message, ... }
 // 意图判定: 决策词确定性优先（JS 正则），长尾一律按「修改/补充讨论」处理（LLM 自由回应，不改状态）——V1 偏差: 无独立意图分类 LLM 轮。
 
-const IDEA_FILES = 'dev-examples/wx-article/scripts/draft_manager/idea_files.py'
+const IDEA_FILES = scriptDir + '/draft_manager/idea_files.py'
 const MAX_B64 = 400_000
 
 function b64u(s) {

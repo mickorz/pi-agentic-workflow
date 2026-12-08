@@ -115,8 +115,8 @@ export class Dispatcher {
     // 重校验 4：启动前守卫（预算/频率等限额）
     this.deps.preStart?.(plan, origin);
 
-    // 唯一启动入口
-    const scriptPath = path.resolve(this.deps.scriptsRoot, reg.scriptPath);
+    // 唯一启动入口（P1.5：多来源条目相对各自 sourceRoot 解析；legacy 单来源条目退回 deps.scriptsRoot）
+    const scriptPath = path.resolve(reg.sourceRoot ?? this.deps.scriptsRoot, reg.scriptPath);
     let runId: string;
     try {
       const started = await this.deps.service.start({

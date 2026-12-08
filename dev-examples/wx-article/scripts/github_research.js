@@ -11,7 +11,7 @@ export const meta = {
 //   category : 预指定分类(可选; AI 不确定分类时不问直接用它, 不在词表会自动追加)
 // 输出: { ok, projectId, projectDir, reused, report, issues }
 
-const KB = 'dev-examples/wx-article/scripts/github_kb.py'
+const KB = scriptDir + '/github_kb.py'
 
 // Python 解释器真探测(Store 占位符问题, 见 experience/windows-python-subprocess-gbk-and-python3-alias.md)
 let PY_CACHE = ''
@@ -74,7 +74,7 @@ function b64u(s) {
 }
 
 // 微信配置缺失指引推送（尽力而为: 复用 notify_bot outbox; 无绑定用户自动 SKIP 不阻塞）
-const NOTIFY_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/notify_bot.py'
+const NOTIFY_SCRIPT = scriptDir + '/draft_manager/notify_bot.py'
 const notifyWechat = (kind, text) => {
   const clean = String(text).replace(/["%&|<>^]/g, ' ').replace(/\r?\n/g, ' ').slice(0, 1200)
   return commandSuccess('python "' + NOTIFY_SCRIPT + '" --kind ' + kind + ' --text "' + clean + '"' +
@@ -93,7 +93,7 @@ if (rr.ok !== true) {
   // 前置检查失败: 先推送可操作配置指引到微信, 再终止（本次零副作用）
   await notifyWechat('failed',
     '[GitHub 工作流配置缺失] 知识库根未配置, 本次未执行。请配置(三选一): ' +
-    '1) 在服务运行的工作树编辑 dev-examples/wx-article/.aws-article/config.json, 添加 "github_knowledge_root": "E:/Obsidian/newsky/70_KnowlegeBase/01_Github"; ' +
+    '1) 在服务运行的工作树编辑 ' + scriptDir + '/../.aws-article/config.json, 添加 "github_knowledge_root": "E:/Obsidian/newsky/70_KnowlegeBase/01_Github"; ' +
     '2) 或设环境变量 GITHUB_KB_ROOT 指向该目录; ' +
     '3) 或在同 config.json 配 "article_workspace"(自动回退 vault 级 70_KnowlegeBase/01_Github)。配置后重发消息即可, 无需重启。')
   ctx.notified = true

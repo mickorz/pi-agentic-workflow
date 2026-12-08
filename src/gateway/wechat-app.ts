@@ -29,6 +29,7 @@ import { BudgetTracker, RateLimiter } from "../dispatch/limits.js";
 import type { WorkflowRegistry } from "../dispatch/registry.js";
 import { RunMonitor } from "../dispatch/run-monitor.js";
 import { type TaskControlService, TaskController, parseVerb } from "../dispatch/task-control.js";
+import { WX_ARTICLE_ROOT } from "../dispatch/workflow-sources.js";
 import { TaskStore } from "../dispatch/task-store.js";
 import { ModelRoutingLog } from "../model-routing/model-router.js";
 import type { ModelRouter } from "../model-routing/model-router.js";
@@ -507,7 +508,7 @@ export class WechatApp {
       const maId = maCmd[2]!;
       const dirNo = maCmd[3];
       const storeRun = (sub: string, extra: string[] = []) =>
-        promisify(execFile)("python3", ["dev-examples/wx-article/scripts/market_analysis_store.py", sub, "--analysis-id", maId, ...extra], {
+        promisify(execFile)("python3", [path.join(WX_ARTICLE_ROOT, "scripts", "market_analysis_store.py"), sub, "--analysis-id", maId, ...extra], {
           cwd: process.cwd(), timeout: 15_000, maxBuffer: 1 << 20,
         }).then(({ stdout }) => {
           const line = stdout.split("\n").reverse().find((l) => l.trim().startsWith("{"));

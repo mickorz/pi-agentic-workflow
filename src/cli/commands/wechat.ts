@@ -21,6 +21,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 import { WorkflowRegistry } from "../../dispatch/registry.js";
+import { DEFAULT_WORKFLOW_SOURCES } from "../../dispatch/workflow-sources.js";
 import { WechatBotAdapter } from "../../gateway/wechat/bot-adapter.js";
 import { ChatLog } from "../../gateway/wechat/chat-log.js";
 import { MockWechatClient } from "../../gateway/wechat/mock-client.js";
@@ -107,11 +108,16 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
     }
     return rc;
   };
-  // 缺省场景 = 日常手动测试：am-p0 registry + dev-examples 脚本根（无副本，随仓库走，任何机器 clone 即用）；
-  // 显式 --registry 时 scriptsRoot 缺省仍为 registry 所在目录（白名单语义不变）
+  // 缺省场景（P1.5 定案，2026-12-08）= 多来源组合加载：wx-article 包 registry + sandbox（am-p0 瘦身后 4 条）。
+  // 显式 --registry 时走 legacy 单来源模式：scriptsRoot 缺省仍为 registry 所在目录（白名单语义不变；
+  // wechat-mock engine / 手动测试依赖此路径，不可破坏）
   const explicitRegistry = flag("--registry");
+  const explicitScripts = flag("--scripts");
   const registryFile = explicitRegistry ?? path.join("dev-examples", "am-p0", "registry.json");
-  const scriptsRoot = flag("--scripts") ?? (explicitRegistry ? path.dirname(path.resolve(registryFile)) : "dev-examples");
+  const legacyScriptsRoot = explicitScripts ?? (explicitRegistry ? path.dirname(path.resolve(registryFile)) : "dev-examples");
+  // 多来源模式：条目各自带 sourceRoot（dispatcher 优先用），legacy 兼容字段退回 cwd（仅作兜底展示）
+  const multiSource = !explicitRegistry && !explicitScripts;
+  const scriptsRoot = multiSource ? process.cwd() : legacyScriptsRoot;
   const model = flag("--model");
   const allowUser = flag("--allow-user");
   const dataDir = flag("--data") ?? path.join(".pi-wechat");
@@ -144,17 +150,25 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
     }
   }
 
-  const { registry, issues } = WorkflowRegistry.loadFromFile(registryFile);
+  const { registry, issues } = multiSource
+    ? WorkflowRegistry.loadFromSources(DEFAULT_WORKFLOW_SOURCES)
+    : WorkflowRegistry.loadFromFile(registryFile);
   if (issues.length > 0) console.warn(`registry 问题条目：${issues.join("; ")}`);
   if (registry.all().length === 0) {
     process.stderr.write(
       [
-        `注册表不存在或为空：${registryFile}`,
+        `注册表不存在或为空：${multiSource ? DEFAULT_WORKFLOW_SOURCES.map((s) => path.join(s.root, s.registry)).join(" + ") : registryFile}`,
         `需显式指定，如：pi-workflow wechat start --registry dev-examples/am-p0/registry.json --scripts dev-examples [--routing-mode agent]`,
       ].join("\n") + "\n",
     );
     return finish(2);
   }
+  // 多来源构成展示（运维可核对各源贡献与启用数；与 registry.all() 同为启用口径）
+  const sourceSummary = multiSource
+    ? DEFAULT_WORKFLOW_SOURCES.map(
+        (s) => `${s.id} ${registry.all().filter((r) => r.sourceId === s.id).length}`,
+      ).join(" + ")
+    : undefined;
   if (autoApprove) {
     const unknown = autoApprove.filter((id) => !registry.get(id));
     if (unknown.length > 0)
@@ -270,7 +284,7 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
   const serviceMode = process.env.PI_WECHAT_SERVICE === "1";
   process.stdout.write(
     [
-      `wechat-dispatch 已启动（routing-mode=${routingMode}，registry=${registry.all().length} 个流程，scripts=${scriptsRoot}，data=${dataDir}${mockClient ? "，client=MOCK" : ""}）`,
+      `wechat-dispatch 已启动（routing-mode=${routingMode}，registry=${registry.all().length} 个流程${sourceSummary ? `（${sourceSummary}）` : `，scripts=${scriptsRoot}`}，data=${dataDir}${mockClient ? "，client=MOCK" : ""}）`,
       ...(routingMode === "agent"
         ? [
             `agent 模式：Conversational Agent（持久会话+五工具；高风险需「批准」确认；同用户消息排队串行）`,

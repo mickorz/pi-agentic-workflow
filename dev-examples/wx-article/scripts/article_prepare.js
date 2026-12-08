@@ -16,16 +16,16 @@ export const meta = {
 //   mock / mock_store / inject : 测试透传(生产不传)
 // 输出: { ok, article_dir, inserted, media_id, draft_mode(add|update|reuse), reused, report, issues }
 
-const CHECK_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/check_state.py'
-const PUBLISH_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/publish.py'
-const NORMALIZE_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/normalize_manual_images.py'
+const CHECK_SCRIPT = scriptDir + '/draft_manager/check_state.py'
+const PUBLISH_SCRIPT = scriptDir + '/draft_manager/publish.py'
+const NORMALIZE_SCRIPT = scriptDir + '/draft_manager/normalize_manual_images.py'
 
 // Python 解释器真探测(Store 占位符问题,见 experience/windows-python-subprocess-gbk-and-python3-alias.md)
 const PY_PROBE = 'PY=""; for c in python3 python py; do if "$c" -c "import sys" 2>/dev/null; then PY="$c"; break; fi; done; [ -n "$PY" ] || { echo "[FAIL] no usable python on PATH"; exit 49; }'
 
 // 微信 Bot 步骤通知:向 .pi-wechat/outbox.jsonl 追加 pending,常驻服务 5s flush 投递。
 // 尽力而为:commandSuccess 直接执行(零 LLM),失败静默,绝不阻塞发布流程。
-const NOTIFY_SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/notify_bot.py'
+const NOTIFY_SCRIPT = scriptDir + '/draft_manager/notify_bot.py'
 const notify = (kind, text) => {
   const clean = String(text).replace(/["%&|<>^]/g, ' ').replace(/\r?\n/g, ' ').slice(0, 1200)
   return commandSuccess('python "' + NOTIFY_SCRIPT + '" --kind ' + kind + ' --text "' + clean + '"' +

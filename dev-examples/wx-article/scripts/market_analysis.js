@@ -18,7 +18,7 @@ export const meta = {
 // 输出: { ok, analysisId, topic, coverage, report_rel, receipt, samples }
 
 const PY = 'python3'
-const STORE = 'dev-examples/wx-article/scripts/market_analysis_store.py'
+const STORE = scriptDir + '/market_analysis_store.py'
 const COLLECTORS = 'dev-examples/content-intelligence/collectors'
 
 async function runJson(label, executable, argv, timeoutMs) {

@@ -31,8 +31,8 @@ if (!args.article_dir) {
 // 公众号配置根:凭证已集成到本仓库 wx-article 目录(.aws-article/config.json + aws.env,均已 gitignore),
 // 不再从文章目录向上找。换机器/换位置时传 args.config_dir 覆盖(指向含 .aws-article/ 与 aws.env 的目录)。
 // skill 资料目录:默认本仓库内绝对路径(相对启动 cwd 不可靠),换机器改这一行或传 args.skill_dir。
-const CONFIG_ROOT = args.config_dir || 'E:/WorkProjects/pi-agentic-workflow/dev-examples/wx-article'
-const SKILL = args.skill_dir || 'E:/WorkProjects/pi-agentic-workflow/dev-examples/wx-article/scripts/references/wechat_article_publish'
+const CONFIG_ROOT = args.config_dir || scriptDir + '/..'
+const SKILL = args.skill_dir || scriptDir + '/references/wechat_article_publish'
 
 // 发布完成后在浏览器打开的草稿箱 URL。
 // 注意: token 是公众号后台网页登录态,会过期;失效时登录 mp.weixin.qq.com 后从浏览器地址栏复制最新 token 替换。

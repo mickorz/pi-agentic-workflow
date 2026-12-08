@@ -15,7 +15,7 @@ export const meta = {
 //   account_slot   : 账号槽位(默认 1,仅影响状态摘要)
 // 输出: { ok, article_dir, report, issues[], raw }
 
-const SCRIPT = 'dev-examples/wx-article/scripts/draft_manager/check_state.py'
+const SCRIPT = scriptDir + '/draft_manager/check_state.py'
 
 // Python 解释器真探测:command -v 在 Windows 会命中 Store 占位符(存在但必败,见
 // experience/windows-python-subprocess-gbk-and-python3-alias.md),必须试运行验证

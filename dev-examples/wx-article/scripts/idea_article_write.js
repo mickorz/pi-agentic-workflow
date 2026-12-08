@@ -11,8 +11,8 @@ export const meta = {
 // 状态机入口: brief_confirmed→全链; outline_generated+outlineApproval→等确认大纲; drafting/reviewing→断点续写; 其他→引导。
 // 安全: 文件操作全走 command() argv 直调 idea_files.py; 内容 --content-b64; LLM 不接触文件系统。
 
-const IDEA_FILES = 'dev-examples/wx-article/scripts/draft_manager/idea_files.py'
-const TEMPLATE_STORE = 'dev-examples/wx-article/scripts/template_store.py'
+const IDEA_FILES = scriptDir + '/draft_manager/idea_files.py'
+const TEMPLATE_STORE = scriptDir + '/template_store.py'
 const MAX_B64 = 400_000
 
 function b64u(s) {
