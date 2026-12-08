@@ -10,7 +10,11 @@ export const meta = {
 //              publish_status ∈ NOT_STARTED|SKIPPED|DRAFTED|UNKNOWN|FAILED|LOCKED
 // 断点续跑：pages.json/aigen-state.json/publish-state.json 落盘，重跑跳过已完成步骤。
 
-const SC = 'dev-examples/wx-article/scripts/sticker_cards'
+// P1（2026-12-08 包化试点）：SC 经 scriptDir 自定位（canonicalPath 优先）——脚本位置无关，
+// git mv 到 packages/wx-article 后本文件零改动。
+// 边界（P1.5 决策项）：SKILL_GZ（thirdparties/guizang-social-card-skill）是仓库级第三方依赖而非本包资产，
+// 暂保持仓库根相对路径（生产 run cwd=仓库根）；是否随包化/独立成包待 Workflow Package Registry 设计定案。
+const SC = scriptDir + '/sticker_cards'
 const SKILL_GZ = 'thirdparties/guizang-social-card-skill'
 const RENDER_MJS = SKILL_GZ + '/scripts/render.mjs'
 
@@ -110,8 +114,8 @@ if (pagesExists) {
     '- GitHub README 案例章节截图：若 ' + CARD + '/assets/github-readme-cases.png 存在（README 案例章节首屏，同上预截），必须用作截图证据页且优先第 2~3 页：layout=screenshot-with-caption、well_ratio 1x1、image_fit contain、asset 指向该截图、copy.title 为**单行短标题**（≤7 汉字宽，禁 \n，案例主题词）、copy.caption=一句话说明；不允许 AI 重绘/替换；文件不存在则忽略本条\n' +
     '- 页数上限：' + (args.count || 6) + '（硬上限 9，含封面）\n' +
     '- 风格：' + (args.style_mode || 'editorial') + '\n\n' +
-    '必读规范（相对仓库根）：\n' +
-    '1. dev-examples/wx-article/scripts/sticker_cards/components.py —— 组件表与 schema v2（唯一事实来源）\n' +
+    '必读规范：\n' +
+    '1. ' + scriptDir + '/sticker_cards/components.py —— 组件表与 schema v2（唯一事实来源）\n' +
     '2. ' + SKILL_GZ + '/references/content-planning.md —— 压缩阶梯/页角色/封面钩子\n' +
     '3. ' + SKILL_GZ + '/references/platform-specs.md —— 3:4 尺寸/封面结构\n\n' +
     '硬性要求：\n' +

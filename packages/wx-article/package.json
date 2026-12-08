@@ -1,0 +1,7 @@
+{
+  "name": "@pi-agentic-workflow/wx-article",
+  "version": "0.1.0",
+  "description": "公众号文章/小绿书领域工作流包：workflow DSL 脚本、Python/Node 后端（draft_manager / sticker_cards / references / image_gen）、visual 与 fixtures 资产、registry.json。Core 只负责 VM 执行与调度（宿主注入执行环境），本包为无 build 的资产包；脚本内后端路径一律经 scriptDir 自定位。包化定案见 dev-docs/planning/2026-12-08/2026-12-08-wx-article包化可行性评估.md（v2）。",
+  "type": "module",
+  "private": true
+}

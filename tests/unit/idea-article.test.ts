@@ -65,6 +65,8 @@ describe("idea-article start/turn（Phase B e2e：T02–T05/T13/T17）", () => {
     const result = await runWorkflow(await import("node:fs").then((fs) => fs.readFileSync(path.join(repoRoot, START_SCRIPT), "utf8")), {
       agent: runner, commandExecutor: nodeSpawnCommandExecutor,
       cwd: repoRoot,
+      // P1（2026-12-08）：脚本已改 scriptDir 自定位后端路径，必须提供脚本身份（生产链 CLI/engine 均传 scriptPath）
+      scriptPath: path.join(repoRoot, START_SCRIPT),
       args,
     });
     return JSON.parse(JSON.stringify(result.result));
@@ -74,6 +76,7 @@ describe("idea-article start/turn（Phase B e2e：T02–T05/T13/T17）", () => {
     const result = await runWorkflow(readFileSync(path.join(repoRoot, TURN_SCRIPT), "utf8"), {
       agent: runner, commandExecutor: nodeSpawnCommandExecutor,
       cwd: repoRoot,
+      scriptPath: path.join(repoRoot, TURN_SCRIPT),
       args,
     });
     return JSON.parse(JSON.stringify(result.result));

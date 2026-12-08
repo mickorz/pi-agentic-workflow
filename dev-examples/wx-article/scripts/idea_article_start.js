@@ -13,7 +13,9 @@ export const meta = {
 // 安全: 全部文件操作经 idea_files.py（argv 直调零 shell 注入；内容走 --content-b64）；
 //       LLM 只做选题分析与播报，不接触文件系统。
 
-const IDEA_FILES = 'dev-examples/wx-article/scripts/draft_manager/idea_files.py'
+// P1（2026-12-08 包化试点）：后端路径经 scriptDir 自定位（canonicalPath 优先），
+// 脚本位置无关——git mv 到 packages/wx-article 后本文件零改动
+const IDEA_FILES = scriptDir + '/draft_manager/idea_files.py'
 const MAX_B64 = 400_000 // argv 安全上限（约 300KB 原文，微信文本远小于此）
 
 function b64u(s) {
