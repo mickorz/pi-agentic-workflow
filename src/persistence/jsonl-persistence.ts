@@ -1,0 +1,159 @@
+/**
+ * JsonlPersistence —— WorkflowPersistence 的 JSONL/JSON 文件实现（v3 9.2，Batch 0-B）
+ *
+ * 第一个 Adapter：原 engine.ts 直调的文件函数整体包装，落盘格式与字节级行为不变。
+ *
+ * CAS 语义落地：
+ *  - transitionRun：expectedStatus 不匹配抛 PersistenceConflictError（显式拒绝，取代静默丢弃）；
+ *    终态不可逆守卫仍由 updateManifest 内部执行（迟到写入静默丢 status，与原行为一致）。
+ *  - claimRun：JSONL 单机无真正的 Worker 租约，用 "pid 存活即不可认领" 表达存活 owner
+ *    （与原 engine.resume 的 isPidAlive 校验等价）；认领成功写入 ownerInstanceId / leaseUntil。
+ *  - appendEvents：expectedLastSequence 不匹配抛 SEQUENCE conflict。
+ *
+ * 依赖方向：本文件属实现层（可 import 现有文件函数）；core/engine 只认 persistence-contract。
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import {
+  createManifest,
+  isPidAlive,
+  listRuns as listRunsFiles,
+  readManifest,
+  runDir,
+  TERMINAL_STATUSES,
+  updateManifest,
+  writeResult,
+  type RunListItem,
+  type RunManifest,
+} from "../persistence/run-store.js";
+import { appendJournalEntry, loadJournal } from "../persistence/journal.js";
+import { appendEvent, lastEventSequence, readEvents } from "../events/jsonl-sink.js";
+import {
+  PersistenceConflictError,
+  type AppendEventsInput,
+  type ClaimRunInput,
+  type SaveDecisionInput,
+  type TransitionRunInput,
+  type WorkflowPersistence,
+} from "../runtime/persistence-contract.js";
+import type { JournalEntry } from "../runtime/types.js";
+import type { WorkflowEvent } from "../events/types.js";
+
+export interface JsonlPersistenceOptions {
+  baseDir: string;
+}
+
+export class JsonlPersistence implements WorkflowPersistence {
+  private readonly baseDir: string;
+
+  constructor(options: JsonlPersistenceOptions) {
+    this.baseDir = options.baseDir;
+  }
+
+  createRun(manifest: RunManifest): Promise<void> {
+    createManifest(this.baseDir, manifest);
+    return Promise.resolve();
+  }
+
+  getRun(runId: string): Promise<RunManifest | null> {
+    return Promise.resolve(readManifest(this.baseDir, runId));
+  }
+
+  transitionRun(input: TransitionRunInput): Promise<RunManifest> {
+    // async 包装：CAS 冲突必须以 rejected Promise 暴露（同步 throw 会绕过调用方的 await/assert.rejects）
+    return Promise.resolve().then(() => this.transitionRunSync(input));
+  }
+
+  private transitionRunSync(input: TransitionRunInput): RunManifest {
+    const current = readManifest(this.baseDir, input.runId);
+    if (!current) throw new Error(`manifest 不存在：${input.runId}`);
+    if (input.expectedStatus !== undefined && current.status !== input.expectedStatus) {
+      throw new PersistenceConflictError(
+        "STATUS",
+        `run ${input.runId} 状态冲突：期望 ${input.expectedStatus}，实际 ${current.status}`,
+      );
+    }
+    if (input.expectedNotTerminal && TERMINAL_STATUSES.has(current.status)) {
+      throw new PersistenceConflictError(
+        "STATUS",
+        `run ${input.runId} 已是终态 ${current.status}，拒绝再次迁移（终态不可逆）`,
+      );
+    }
+    return updateManifest(this.baseDir, input.runId, input.patch, input.force ? { force: true } : undefined);
+  }
+
+  claimRun(input: ClaimRunInput): Promise<boolean> {
+    const current = readManifest(this.baseDir, input.runId);
+    if (!current) return Promise.resolve(false);
+    // owner 占用判定 = “status 仍是 running 且进程存活”（与原 engine.resume 的 active 校验同一条件）。
+    // 不能只看 pid：in-process 引擎下 pid 就是本进程，waiting_checkpoint/interrupted 时进程存活不代表 run 被占用。
+    // ponytail: 不按 leaseUntil 判占用——JSONL 单机没有独立 Worker 来抢租约，
+    // 真正的多 Worker 租约竞争留给 SQLite Adapter（那里才有并发认领者）。
+    if (current.status === "running" && isPidAlive(current.pid)) return Promise.resolve(false);
+    updateManifest(this.baseDir, input.runId, {
+      ownerInstanceId: input.ownerInstanceId,
+      leaseUntil: input.leaseUntil,
+    });
+    return Promise.resolve(true);
+  }
+
+  appendJournal(runId: string, entry: JournalEntry & { key: string }): Promise<void> {
+    appendJournalEntry(runDir(this.baseDir, runId), entry);
+    return Promise.resolve();
+  }
+
+  loadJournal(runId: string): Promise<Map<string, JournalEntry & { key: string }>> {
+    return Promise.resolve(loadJournal(runDir(this.baseDir, runId)).journal);
+  }
+
+  appendEvents(input: AppendEventsInput): Promise<WorkflowEvent[]> {
+    return Promise.resolve().then(() => this.appendEventsSync(input));
+  }
+
+  private appendEventsSync(input: AppendEventsInput): WorkflowEvent[] {
+    const dir = runDir(this.baseDir, input.runId);
+    if (input.expectedLastSequence !== undefined) {
+      const actual = lastEventSequence(dir);
+      if (actual !== input.expectedLastSequence) {
+        throw new PersistenceConflictError(
+          "SEQUENCE",
+          `run ${input.runId} 事件序号冲突：期望末序号 ${input.expectedLastSequence}，实际 ${actual}`,
+        );
+      }
+    }
+    for (const event of input.events) appendEvent(dir, event);
+    return input.events;
+  }
+
+  readEvents(runId: string, afterSequence = 0): Promise<WorkflowEvent[]> {
+    return Promise.resolve(readEvents(runDir(this.baseDir, runId), afterSequence).events);
+  }
+
+  lastEventSequence(runId: string): Promise<number> {
+    return Promise.resolve(lastEventSequence(runDir(this.baseDir, runId)));
+  }
+
+  saveResult(runId: string, result: unknown): Promise<void> {
+    writeResult(this.baseDir, runId, result);
+    return Promise.resolve();
+  }
+
+  listRuns(): Promise<RunListItem[]> {
+    return Promise.resolve(listRunsFiles(this.baseDir));
+  }
+
+  readResult(runId: string): Promise<unknown | null> {
+    const file = path.join(runDir(this.baseDir, runId), "result.json");
+    if (!fs.existsSync(file)) return Promise.resolve(null);
+    return Promise.resolve(JSON.parse(fs.readFileSync(file, "utf-8")) as unknown);
+  }
+
+  saveDecision(input: SaveDecisionInput): Promise<void> {
+    // 与 CheckpointService 的 decision 行同文件同格式（checkpoints.jsonl，事件流驱动 + 单写者串行一致）
+    const file = path.join(runDir(this.baseDir, input.runId), "checkpoints.jsonl");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, `${JSON.stringify(input.record)}\n`, "utf-8");
+    return Promise.resolve();
+  }
+}

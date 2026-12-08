@@ -11,10 +11,16 @@ const PAYLOAD_LIMIT_BYTES = 4096;
 
 export interface EventEmitter {
   emit(type: WorkflowEventType, options?: { nodeId?: string; attempt?: number; payload?: unknown }): void;
+  /** v3 9.2：等待已 emit 事件的异步 sink 全部落定（耐久点用；同步 sink 恒立即 resolve）。
+   *  某个 sink 拒绝时 reject（落盘失败不得静默——事件流是 SSE/CLI 的真源） */
+  flush(): Promise<void>;
 }
 
 export function createEventEmitter(runId: string, sink?: WorkflowEventSink, startSequence = 0): EventEmitter {
   let sequence = startSequence;
+  // 串行写队列：保证 events.jsonl 的行序 == sequence 序（并行 agent 完成乱序 emit 时尤其关键）
+  let writeQueue: Promise<void> = Promise.resolve();
+  let writeError: unknown;
   return {
     emit(type, options = {}) {
       sequence += 1;
@@ -29,7 +35,20 @@ export function createEventEmitter(runId: string, sink?: WorkflowEventSink, star
         ...(options.attempt !== undefined ? { attempt: options.attempt } : {}),
         ...(options.payload !== undefined ? { payload: sanitizePayload(options.payload) } : {}),
       };
-      sink?.(event);
+      if (!sink) return;
+      // 同步 sink（原行为）：直接调用，异常照常抛出
+      const returned = sink(event);
+      if (returned === undefined) return;
+      // 异步 sink：排队串行，首个错误被记住并由 flush() 抛出（避免 unhandledRejection）
+      writeQueue = writeQueue
+        .then(() => returned)
+        .catch((error: unknown) => {
+          if (writeError === undefined) writeError = error;
+        });
+    },
+    async flush() {
+      await writeQueue;
+      if (writeError !== undefined) throw writeError;
     },
   };
 }

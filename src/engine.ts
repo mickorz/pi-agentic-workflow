@@ -24,22 +24,17 @@ export class WorkflowScriptError extends Error {
 }
 import type { AgentSessionRunner } from "./agent/session-runner.js";
 import type { CommandExecutor } from "./runtime/command-executor.js";
-import { appendJournalEntry, loadJournal } from "./persistence/journal.js";
+import { JsonlPersistence } from "./persistence/jsonl-persistence.js";
+import type { WorkflowPersistence } from "./runtime/persistence-contract.js";
 import {
-  createManifest,
   hashArgs,
   hashContent,
   isPidAlive,
-  listRuns,
-  readManifest,
-  runDir,
   runsRoot,
-  updateManifest,
-  writeResult,
   type RunListItem,
   type RunManifest,
 } from "./persistence/run-store.js";
-import { appendEvent, lastEventSequence, readEvents, validateEventSequence } from "./events/jsonl-sink.js";
+import { validateEventSequence } from "./events/jsonl-sink.js";
 import type { WorkflowEvent } from "./events/types.js";
 import type { WorkflowRunResult } from "./runtime/types.js";
 import { WorkflowError, WorkflowErrorCode } from "./runtime/errors.js";
@@ -108,6 +103,8 @@ export interface EngineConfig {
   runnerFactory?: RunnerFactory;
   /** v3 9.1（Batch 0-A）：宿主命令执行器；core 不提供默认实现，脚本调 command() 时缺注入即抛 COMMAND_EXECUTOR_MISSING */
   commandExecutor?: CommandExecutor;
+  /** v3 9.2（Batch 0-B）：持久化实现；缺省 JsonlPersistence（本仓文件实现，行为不变）。注入后 engine 全部读写走契约 */
+  persistence?: WorkflowPersistence;
   /** 持久化根目录（缺省 process.cwd()） */
   baseDir?: string;
   /** 运行级默认模型 */
@@ -123,10 +120,13 @@ interface ActiveRun {
   buffer: WorkflowEvent[];
   waiters: Array<(event: WorkflowEvent) => void>;
   done: boolean;
+  /** v3 9.2：终态落盘失败（原实现同步写抛错被 void 链吞掉；现显式保留供诊断） */
+  persistError?: Error;
 }
 
 export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine {
   const baseDir = config.baseDir ?? process.cwd();
+  const persistence = config.persistence ?? new JsonlPersistence({ baseDir });
   const active = new Map<string, ActiveRun>();
 
   const attach = (runId: string): ActiveRun => {
@@ -163,10 +163,8 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
 
   const execute = (manifest: RunManifest, input: WorkflowInput, resumeJournal?: Map<string, unknown>): WorkflowHandle => {
     const state = attach(manifest.runId);
-    const dir = runDir(baseDir, manifest.runId);
+    const runId = manifest.runId;
     const script = fs.readFileSync(manifest.scriptPath, "utf-8");
-    // 事件序号续接（同 runId 连续，V2 SSE 游标不回绕）
-    const eventSequenceStart = lastEventSequence(dir);
     const adapter =
       config.runner ??
       config.runnerFactory?.({ cwd: manifest.cwd, ...(input.model ? { model: input.model } : {}) });
@@ -176,12 +174,37 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         "必须注入 AgentSessionRunner（config.runner 或 config.runnerFactory；core 不提供默认实现，根层用 createPiWorkflowEngine 自动注入 Pi）",
       );
     }
+    // Worker 模式（eventsToDisk:false）：Server 是 events.jsonl 单写者，Worker 只转发不落盘——开关原样透传
+    const eventsToDisk = config.eventsToDisk !== false;
+
+    // v3 9.2：终态落盘（result.json + manifest 状态）。
+    // 终态写入的 CAS 语义 = “当前不是终态”（expectedNotTerminal）：中间态在执行期间会变
+    // （running → waiting_checkpoint → 回 running），用入口快照做 expectedStatus 会与之冲突，
+    // 导致 run 已发 run.failed 事件但 manifest 卡死在 waiting_checkpoint（实踩）。
+    // 终态不可逆由此显式保证：已是终态则拒绝再次迁移。
+    // 落盘失败不得吞：显式 reject，调用方必须知道“run 结束了但终态没记上”。
+    const finalize = async (result: WorkflowRunResult | undefined, failure?: { status: string; message: string }): Promise<void> => {
+      if (result) {
+        await persistence.saveResult(runId, result);
+        await persistence.transitionRun({ runId, expectedNotTerminal: true, patch: { status: "completed" } });
+      } else if (failure) {
+        const { status, message } = failure;
+        await persistence.transitionRun({
+          runId,
+          expectedNotTerminal: true,
+          patch: { status: status as RunManifest["status"], ...(status === "failed" ? { error: message } : {}) },
+        });
+      }
+    };
 
     const handle: WorkflowHandle = {
-      runId: manifest.runId,
-      events: makeEventsIterable(manifest.runId),
-      result: runWorkflow(script, {
-        runId: manifest.runId,
+      runId,
+      events: makeEventsIterable(runId),
+      // 异步启动：先 await 事件序号续接（原同步读在 execute 内联），再进 runWorkflow
+      result: (async () => {
+        const eventSequenceStart = await persistence.lastEventSequence(runId);
+        const result = await runWorkflow(script, {
+        runId,
         cwd: manifest.cwd,
         scriptPath: manifest.scriptPath,
         ...(manifest.args !== undefined ? { args: manifest.args } : {}),
@@ -196,7 +219,8 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         ...(input.authorized !== undefined ? { authorized: input.authorized } : {}),
         eventSequenceStart,
         ...(resumeJournal ? { resumeJournal: resumeJournal as never } : {}),
-        onAgentJournal: (entry) => appendJournalEntry(dir, entry),
+        // v3 9.2 异步化纪律：节点成功的耐久点——await 落盘确认后才继续后续执行
+        onAgentJournal: (entry) => persistence.appendJournal(runId, entry),
         confirm: async (promptText: string) => {
           // engine 级审批通道：挂起等待 respondToCheckpoint；拒绝 = false
           const reply = await new Promise<unknown>((resolve) => {
@@ -206,20 +230,22 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
           return reply;
         },
         onEvent: (event) => {
-          if (config.eventsToDisk !== false) appendEvent(dir, event);
           if (state.buffer.length >= EVENT_BUFFER_LIMIT) state.buffer.shift();
           state.buffer.push(event);
           for (const waiter of state.waiters.splice(0)) waiter(event);
+          // 返回 Promise 由 emitter 写队列串行 await（落盘失败经 flush 抛出，不得静默）
+          return eventsToDisk
+            ? persistence.appendEvents({ runId, events: [event] }).then(() => undefined)
+            : undefined;
         },
-      }),
-    };
+        });
 
-    void handle.result
-      .then((result) => {
-        updateManifest(baseDir, manifest.runId, { status: "completed" });
-        writeResult(baseDir, manifest.runId, result);
-      })
-      .catch((error: unknown) => {
+        // v3 9.2 耐久点：终态落盘纳入 result 本身——handle.result resolve 时磁盘已是终态。
+        // （不能挂在后续 .then 副链上：await 拉宽了窗口，调用方 await result 后读快照会读到 running）
+        await finalize(result);
+        return result;
+      })().catch(async (error: unknown) => {
+        // 业务失败也要先落终态再对外 reject（原因分类与原实现一致）
         const message = error instanceof Error ? error.message : String(error);
         const status =
           error instanceof WorkflowError && error.code === WorkflowErrorCode.WORKFLOW_ABORTED
@@ -227,13 +253,20 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
             : error instanceof WorkflowError && error.code === WorkflowErrorCode.CHECKPOINT_WAITING
               ? "waiting_checkpoint"
               : "failed";
-        updateManifest(baseDir, manifest.runId, { status, ...(status === "failed" ? { error: message } : {}) });
+        await finalize(undefined, { status, message });
+        throw error;
+      }),
+    };
+
+    void handle.result
+      .catch(() => {
+        // 业务错误已在上方落终态后 rethrow；此处仅避免 unhandledRejection（调用方仍拿到原始 reject）
       })
       .finally(() => {
         state.done = true;
         for (const waiter of state.waiters.splice(0)) {
           // 唤醒剩余消费者结束迭代
-          waiter({ schemaVersion: 1, eventId: "end", runId: manifest.runId, sequence: -1, timestamp: new Date().toISOString(), type: "log.appended" });
+          waiter({ schemaVersion: 1, eventId: "end", runId, sequence: -1, timestamp: new Date().toISOString(), type: "log.appended" });
         }
         // 运行结束后保留缓冲供 getRun 前读取；活跃表在进程生命周期内不删除（避免 GC 后 cancel 失效）
       });
@@ -278,16 +311,16 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         },
       };
       // V2-P1 Worker 模式：Server 预写 manifest（所有权先于进程存在）——采纳并覆盖 pid，不重建
-      const existing = readManifest(baseDir, runId);
+      const existing = await persistence.getRun(runId);
       if (existing) {
-        return execute(updateManifest(baseDir, runId, { status: "running", pid: process.pid }), input);
+        return execute(await persistence.transitionRun({ runId, expectedStatus: "running", patch: { pid: process.pid } }), input);
       }
-      createManifest(baseDir, manifest);
+      await persistence.createRun(manifest);
       return execute(manifest, input);
     },
 
     async resume(runId) {
-      const manifest = readManifest(baseDir, runId);
+      const manifest = await persistence.getRun(runId);
       if (!manifest) throw new Error(`run not found: ${runId}`);
       if (manifest.status === "running" && isPidAlive(manifest.pid)) {
         throw new Error(`run ${runId} still active (pid=${manifest.pid})`);
@@ -300,12 +333,24 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
           recoverable: false,
         });
       }
-      const { journal } = loadJournal(runDir(baseDir, runId));
+      const journal = await persistence.loadJournal(runId);
       // 同进程恢复：丢弃旧执行态（cancel/中断后 controller 已 abort、事件缓冲已消费），
       // 否则 attach 复用旧 state，新执行拿到已 aborted 的 signal 直接变 cancelled（V2 长驻服务场景）
       active.delete(runId);
-      // 显式恢复：interrupted/cancelled → running 是合法迁移，需 force 绕过终态不可逆守卫
-      const updated = updateManifest(baseDir, runId, { status: "running", pid: process.pid }, { force: true });
+      // 显式恢复是终态不可逆守卫的合法例外：CAS 以当前实际状态为期望值（已过上方存活校验）。
+      // v3 9.2：claimRun 作租约闸（JSONL 实现 = isPidAlive 同一语义，此处恒可认领）
+      const claimed = await persistence.claimRun({
+        runId,
+        ownerInstanceId: `engine-${process.pid}`,
+        leaseUntil: new Date(Date.now() + 24 * 3600_000).toISOString(),
+      });
+      if (!claimed) throw new Error(`run ${runId} 仍被存活 owner 持有，拒绝恢复`);
+      const updated = await persistence.transitionRun({
+        runId,
+        expectedStatus: manifest.status,
+        patch: { status: "running", pid: process.pid },
+        force: true,
+      });
       const opts = manifest.options ?? {};
       return execute(updated, {
         scriptPath: manifest.scriptPath,
@@ -322,16 +367,12 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     },
 
     async getRun(runId) {
-      const manifest = readManifest(baseDir, runId);
+      const manifest = await persistence.getRun(runId);
       if (!manifest) return null;
-      const dir = runDir(baseDir, runId);
-      const { entries } = loadJournal(dir);
-      const { events } = readEvents(dir);
+      const journal = await persistence.loadJournal(runId);
+      const events = await persistence.readEvents(runId);
       const validation = validateEventSequence(events);
-      const resultFile = path.join(dir, "result.json");
-      const result = fs.existsSync(resultFile)
-        ? (JSON.parse(fs.readFileSync(resultFile, "utf-8")) as unknown)
-        : null;
+      const result = await persistence.readResult(runId);
       const effectiveStatus =
         manifest.status === "running" && !isPidAlive(manifest.pid) ? "interrupted" : manifest.status;
       return {
@@ -339,7 +380,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         status: manifest.status,
         effectiveStatus,
         manifest,
-        journalEntries: entries,
+        journalEntries: journal.size,
         events: {
           count: events.length,
           lastSequence: events.length > 0 ? (events[events.length - 1]?.sequence ?? 0) : 0,
@@ -351,7 +392,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     },
 
     async listRuns() {
-      return listRuns(baseDir);
+      return persistence.listRuns();
     },
 
     async cancel(runId) {
@@ -368,7 +409,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     },
 
     async readEventsSince(runId, afterSequence) {
-      return readEvents(runDir(baseDir, runId), afterSequence).events;
+      return persistence.readEvents(runId, afterSequence);
     },
   };
 }

@@ -22,6 +22,17 @@ export {
   COMMAND_KILL_GRACE_MS,
 } from "./runtime/command-executor.js";
 
+// 持久化契约（v3 9.2，Batch 0-B：engine 读写全走契约；实现由宿主注入）
+export type {
+  WorkflowPersistence,
+  TransitionRunInput,
+  ClaimRunInput,
+  AppendEventsInput,
+  SaveDecisionInput,
+} from "./runtime/persistence-contract.js";
+export { PersistenceConflictError } from "./runtime/persistence-contract.js";
+export { JsonlPersistence } from "./persistence/jsonl-persistence.js";
+
 // 根聚合层兼容入口（core 去默认后的宿主默认注入）
 export { createPiWorkflowEngine, piRunnerFactory } from "./pi-engine.js";
 export { NodeSpawnCommandExecutor, nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";

@@ -43,6 +43,10 @@ export interface RunManifest {
   ownerInstanceId?: string;
   /** V2-P1：Worker 启动时间（与 ownerInstanceId 共同校验身份） */
   startedAt?: string;
+  /** v3 9.2（Batch 0-B）：CAS 锚点——每次写递增；旧 manifest 无此字段（兼容读，JSONL 实现按需补） */
+  version?: number;
+  /** v3 9.2：Worker 租约截止（claimRun 写入；过期后可被再认领） */
+  leaseUntil?: string;
   meta: { name: string; description?: string };
   createdAt: string;
   updatedAt: string;

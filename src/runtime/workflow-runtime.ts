@@ -98,7 +98,7 @@ export interface WorkflowRunOptions {
   /** resume：上一轮的 journal（root key 为 runId:callIndex，child 为 runId:wfK:callIndex） */
   resumeJournal?: Map<string, JournalEntry>;
   /** 每个成功 live agent/checkpoint 完成后回调，调用方负责持久化 */
-  onAgentJournal?: (entry: JournalEntry & { key: string }) => void;
+  onAgentJournal?: (entry: JournalEntry & { key: string }) => void | Promise<void>;
   /** checkpoint() 的人工确认通道（CLI 接 readline；缺省走等待态策略） */
   confirm?: (promptText: string) => Promise<unknown>;
   /** 事件消费方（CLI 展示 / JSONL 持久化 / V2 SSE 同源） */
@@ -172,7 +172,7 @@ interface SharedRunContext {
   /** command() 调用次数（独立于 agentCount：不占 LLM 配额/并发） */
   commandCount: number;
   resumeJournal?: Map<string, JournalEntry>;
-  onAgentJournal?: (entry: JournalEntry & { key: string }) => void;
+  onAgentJournal?: (entry: JournalEntry & { key: string }) => void | Promise<void>;
   confirm?: (promptText: string) => Promise<unknown>;
   /** vaultResolve() 运行配置（透传 WorkflowRunOptions.vaultResolver） */
   vaultResolver?: { scriptPath?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number };
@@ -298,6 +298,8 @@ export async function runWorkflow<T = unknown>(
       );
     }
     shared.events.emit("run.completed", { payload: { agentCount: shared.agentCount } });
+    // v3 9.2 耐久点：终态事件落盘后才返回（engine 随后才写 manifest 终态）
+    await shared.events.flush();
   } catch (error) {
     // 仅真取消（信号中止/WORKFLOW_ABORTED）发 run.cancelled；脚本异常（含人工拒绝 CHECKPOINT_REJECTED）发 run.failed。
     // 注意：shared.aborted 在任何根脚本异常都会置位（用于中止后续调度），不能作为「取消」证据——
@@ -308,6 +310,12 @@ export async function runWorkflow<T = unknown>(
     shared.events.emit(cancelled ? "run.cancelled" : "run.failed", {
       payload: { error: error instanceof Error ? error.message : String(error) },
     });
+    // 终态事件尽量落盘；flush 自身失败不得覆盖原始 error（原始 error 才是 run 失败的真因）
+    try {
+      await shared.events.flush();
+    } catch {
+      // 保留原始 error
+    }
     throw error;
   }
 
@@ -510,7 +518,8 @@ async function executeWorkflow(
             shared.events.emit("node.completed", { nodeId: record.id, attempt, payload: { label } });
             // 成功且非空结果写入 journal 回放缓存；失败/null/空文本不进
             if (!isEmptyTextResult(value, scriptOptions.schema)) {
-              shared.onAgentJournal?.({
+              // v3 9.2 异步化纪律：await 落盘确认后才返回——否则 resume 语义被破坏
+              await shared.onAgentJournal?.({
                 key: deltaKey,
                 hash: callHash,
                 result: value,
@@ -528,6 +537,8 @@ async function executeWorkflow(
                 durationMs: Date.now() - attemptStarted,
               });
             }
+            // 耐久点：节点已成功的全部事件（node.started/completed/session.created）落盘后才继续
+            await shared.events.flush();
             return value;
           } catch (error) {
             if (isAborted()) {
@@ -1103,7 +1114,8 @@ async function executeWorkflow(
       record.status = "ok";
       shared.events.emit("node.completed", { nodeId: record.id, payload: { label, exitCode: result.exitCode } });
       // 成功结果写 journal（resume 免重执行副作用）；失败不写 → 重跑符合重试语义
-      shared.onAgentJournal?.({
+      // v3 9.2 异步化纪律：await 落盘确认后才返回
+      await shared.onAgentJournal?.({
         key: deltaKey,
         hash: callHash,
         result,
@@ -1120,6 +1132,7 @@ async function executeWorkflow(
       record.error = `exit ${result.exitCode}${result.signal ? ` (${result.signal})` : ""}`;
       shared.events.emit("node.completed", { nodeId: record.id, payload: { label, exitCode: result.exitCode } });
     }
+    await shared.events.flush();
     return result;
   };
 
@@ -1272,7 +1285,8 @@ async function executeWorkflow(
     }
     throwIfAborted();
     log(`checkpoint："${promptText}" -> ${JSON.stringify(reply)}`);
-    shared.onAgentJournal?.({ key: journalKey, hash: callHash, result: reply });
+    // v3 9.2 异步化纪律：审批决定是副作用耐久点——落盘确认后才继续
+    await shared.onAgentJournal?.({ key: journalKey, hash: callHash, result: reply });
     shared.events.emit("checkpoint.resolved", {
       nodeId: journalKey,
       payload: { prompt: promptText, approved: reply !== false },

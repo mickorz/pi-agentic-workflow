@@ -40,7 +40,8 @@ export interface WorkflowEvent<T = unknown> {
 }
 
 /** 事件消费方（runtime → engine/CLI/持久化） */
-export type WorkflowEventSink = (event: WorkflowEvent) => void;
+/** 事件 sink：可同步可异步。返回 Promise 时 emitter 串行排队并保证落盘顺序（v3 9.2 异步化纪律） */
+export type WorkflowEventSink = (event: WorkflowEvent) => void | Promise<void>;
 
 export function isWorkflowEvent(value: unknown): value is WorkflowEvent {
   if (!value || typeof value !== "object") return false;
