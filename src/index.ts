@@ -14,6 +14,19 @@ export type { AgentRecord, AgentUsage, WorkflowMeta, WorkflowRunResult } from ".
 // 注入缝
 export type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "./agent/session-runner.js";
 
+// Command 执行缝（v3 9.1，Batch 0-A：core 零默认实现，宿主必注入）
+export type { CommandExecutor, CommandContext } from "./runtime/command-executor.js";
+export {
+  DEFAULT_COMMAND_TIMEOUT_MS,
+  DEFAULT_COMMAND_OUTPUT_BYTES,
+  COMMAND_KILL_GRACE_MS,
+} from "./runtime/command-executor.js";
+
+// 根聚合层兼容入口（core 去默认后的宿主默认注入）
+export { createPiWorkflowEngine, piRunnerFactory } from "./pi-engine.js";
+export { NodeSpawnCommandExecutor, nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
+export type { RunnerFactory } from "./engine.js";
+
 // Pi Adapter（可选依赖；runtime 不 import 它）
 export { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
 export type { PiAdapterOptions } from "./adapters/pi/pi-agent-adapter.js";

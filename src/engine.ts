@@ -22,8 +22,8 @@ export class WorkflowScriptError extends Error {
     this.name = "WorkflowScriptError";
   }
 }
-import { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
 import type { AgentSessionRunner } from "./agent/session-runner.js";
+import type { CommandExecutor } from "./runtime/command-executor.js";
 import { appendJournalEntry, loadJournal } from "./persistence/journal.js";
 import {
   createManifest,
@@ -98,9 +98,16 @@ export interface WorkflowEngine {
   readEventsSince(runId: string, afterSequence: number): Promise<WorkflowEvent[]>;
 }
 
+/** v3 9.1：runner 工厂类型（根层提供实现；core 只定义形状） */
+export type RunnerFactory = (ctx: { cwd: string; model?: string }) => AgentSessionRunner;
+
 export interface EngineConfig {
-  /** 注入 runner（测试用 fake）；缺省 PiAgentAdapter */
+  /** 注入 runner（测试用 fake；显式实例优先于 runnerFactory） */
   runner?: AgentSessionRunner;
+  /** v3 9.1（Batch 0-A）：runner 工厂——engine 每次执行按 manifest.cwd / input.model 构造；根层提供 Pi 实现（createPiWorkflowEngine），core 无默认 */
+  runnerFactory?: RunnerFactory;
+  /** v3 9.1（Batch 0-A）：宿主命令执行器；core 不提供默认实现，脚本调 command() 时缺注入即抛 COMMAND_EXECUTOR_MISSING */
+  commandExecutor?: CommandExecutor;
   /** 持久化根目录（缺省 process.cwd()） */
   baseDir?: string;
   /** 运行级默认模型 */
@@ -162,7 +169,13 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     const eventSequenceStart = lastEventSequence(dir);
     const adapter =
       config.runner ??
-      new PiAgentAdapter({ cwd: manifest.cwd, ...(input.model ? { defaultModel: input.model } : {}) });
+      config.runnerFactory?.({ cwd: manifest.cwd, ...(input.model ? { model: input.model } : {}) });
+    if (!adapter) {
+      // v3 Batch 0-A：core 不再兑底 PiAgentAdapter——缺注入即显式报错，兼容入口见根层 createPiWorkflowEngine
+      throw new WorkflowScriptError(
+        "必须注入 AgentSessionRunner（config.runner 或 config.runnerFactory；core 不提供默认实现，根层用 createPiWorkflowEngine 自动注入 Pi）",
+      );
+    }
 
     const handle: WorkflowHandle = {
       runId: manifest.runId,
@@ -173,6 +186,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         scriptPath: manifest.scriptPath,
         ...(manifest.args !== undefined ? { args: manifest.args } : {}),
         agent: adapter,
+        ...(config.commandExecutor ? { commandExecutor: config.commandExecutor } : {}),
         ...(input.concurrency ? { concurrency: input.concurrency } : {}),
         ...(input.maxAgents ? { maxAgents: input.maxAgents } : {}),
         ...(input.timeoutMs !== undefined ? { agentTimeoutMs: input.timeoutMs } : {}),

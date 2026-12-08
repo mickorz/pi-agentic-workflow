@@ -7,6 +7,7 @@ import test from 'node:test'
 import { promisify } from 'node:util'
 
 import { makeRunner } from '../helpers/fake-runner.js'
+import { nodeSpawnCommandExecutor } from '../../src/adapters/node/node-spawn-command-executor.js'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 const execFileP = promisify(execFile)
@@ -94,7 +95,7 @@ async function runWorkflowScript(script: string, args: Record<string, unknown>, 
     return { type: 'structured' as const, value: v as object, sessionId: 'fake' }
   }).runner
   const { runWorkflow } = await import('../../src/runtime/workflow-runtime.js')
-  const result = await runWorkflow(script, { agent: runner, cwd: repoRoot, args })
+  const result = await runWorkflow(script, { agent: runner, cwd: repoRoot, args, commandExecutor: nodeSpawnCommandExecutor })
   return { result: JSON.parse(JSON.stringify(result.result)), counts }
 }
 

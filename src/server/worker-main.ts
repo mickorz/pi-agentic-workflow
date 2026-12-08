@@ -15,7 +15,8 @@
  * 无需独立 checkpoint 消息。
  */
 import readline from "node:readline";
-import { createWorkflowEngine, type WorkflowHandle, type CheckpointDecision } from "../engine.js";
+import { type WorkflowHandle, type CheckpointDecision } from "../engine.js";
+import { createPiWorkflowEngine } from "../pi-engine.js";
 import type { AgentSessionRunner } from "../agent/session-runner.js";
 import { WorkflowError, WorkflowErrorCode } from "../runtime/errors.js";
 
@@ -57,7 +58,7 @@ function sendFlushed(msg: unknown): Promise<void> {
 
 const baseDir = process.env.PI_WORKFLOW_BASE_DIR ?? process.cwd();
 const runner = process.env.PI_WORKFLOW_TEST_RUNNER === "fake" ? createFakeRunner() : undefined;
-const engine = createWorkflowEngine({ baseDir, eventsToDisk: false, ...(runner ? { runner } : {}) });
+const engine = createPiWorkflowEngine({ baseDir, eventsToDisk: false, ...(runner ? { runner } : {}) });
 
 send({ type: "ready", pid: process.pid });
 

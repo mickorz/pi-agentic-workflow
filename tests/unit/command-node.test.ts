@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { nodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-command-executor.js";
 import { makeRunner } from "../helpers/fake-runner.js";
 import { WorkflowError, WorkflowErrorCode } from "../../src/runtime/errors.js";
 import type { JournalEntry } from "../../src/runtime/types.js";
@@ -22,7 +23,7 @@ test("基本执行：stdout 回传 + exitCode 0 + 记录 kind=command", async ()
     `${META}
 const r = await command({ executable: "node", args: ["-e", "console.log(JSON.stringify({ok:true}))"] })
 return { parsed: JSON.parse(r.stdout), exitCode: r.exitCode }`,
-    { agent: runner },
+    { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
   );
   assert.equal((result.result as { parsed: { ok?: boolean } }).parsed.ok, true);
   assert.equal((result.result as { exitCode: number }).exitCode, 0);
@@ -37,7 +38,7 @@ test("纯 command 脚本合法（无需 agent）", async () => {
     `${META}
 const r = await command({ executable: "node", args: ["-e", "process.stdout.write('hi')"] })
 return r.stdout`,
-    { agent: undefined as never },
+    { agent: undefined as never, commandExecutor: nodeSpawnCommandExecutor },
   );
   assert.equal(result.result, "hi");
 });
@@ -48,7 +49,7 @@ test("exitCode 非零正常 resolve（不抛错，脚本自行 check）", async 
     `${META}
 const r = await command({ executable: "node", args: ["-e", "console.error('boom'); process.exit(3)"] })
 return { exitCode: r.exitCode, stderr: r.stderr.trim() }`,
-    { agent: runner },
+    { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
   );
   assert.equal((result.result as { exitCode: number }).exitCode, 3);
   assert.equal((result.result as { stderr: string }).stderr, "boom");
@@ -62,7 +63,7 @@ test("超时：SIGTERM 终止并抛 COMMAND_TIMEOUT（可恢复）", async () =>
     runWorkflow(
       `${META}
 await command({ executable: "node", args: ["-e", "setInterval(()=>{},1000)"], timeoutMs: 500, label: "hang" })`,
-      { agent: runner },
+      { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
     ),
     (e: unknown) =>
       e instanceof WorkflowError && e.code === WorkflowErrorCode.COMMAND_TIMEOUT && e.recoverable === true,
@@ -75,7 +76,7 @@ test("无法启动：COMMAND_SPAWN_FAILED（确定性错误）", async () => {
     runWorkflow(
       `${META}
 await command({ executable: "definitely-not-exists-xyz", args: [] })`,
-      { agent: runner },
+      { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
     ),
     (e: unknown) =>
       e instanceof WorkflowError && e.code === WorkflowErrorCode.COMMAND_SPAWN_FAILED && e.recoverable === false,
@@ -89,7 +90,7 @@ test("参数校验：非对象 / 缺 executable / args 非字符串数组 → SC
       runWorkflow(
         `${META}
 await command(${JSON.stringify(spec)})`,
-        { agent: runner },
+        { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
       ),
       (e: unknown) => e instanceof WorkflowError && e.code === WorkflowErrorCode.SCRIPT_VALIDATION_ERROR,
     );
@@ -102,7 +103,7 @@ test("无 shell 注入面：args 中的元字符逐字传递", async () => {
     `${META}
 const r = await command({ executable: "node", args: ["-e", "process.stdout.write(process.argv[1])", "a;rm -rf / && echo pwned"] })
 return r.stdout`,
-    { agent: runner },
+    { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
   );
   assert.equal(result.result, "a;rm -rf / && echo pwned");
 });
@@ -117,7 +118,7 @@ return r.stdout.trim()`;
 
   const journal = new Map<string, JournalEntry & { key: string }>();
   const first = await runWorkflow(script, {
-    agent: runner,
+    agent: runner, commandExecutor: nodeSpawnCommandExecutor,
     runId: "replay-run",
     onAgentJournal: (e) => journal.set(e.key, e),
   });
@@ -126,7 +127,7 @@ return r.stdout.trim()`;
 
   // 第二次：同 runId + resumeJournal → 命中回放，子进程不再执行（marker 仍只有一次）
   const second = await runWorkflow(script, {
-    agent: runner,
+    agent: runner, commandExecutor: nodeSpawnCommandExecutor,
     runId: "replay-run",
     resumeJournal: journal,
   });
@@ -146,8 +147,8 @@ const r = await command({ executable: "node", args: ["-e", "require('fs').append
 return r.stdout.trim()`;
 
   const journal = new Map<string, JournalEntry & { key: string }>();
-  await runWorkflow(mkScript("one"), { agent: runner, runId: "rerun", onAgentJournal: (e) => journal.set(e.key, e) });
-  const second = await runWorkflow(mkScript("two"), { agent: runner, runId: "rerun", resumeJournal: journal });
+  await runWorkflow(mkScript("one"), { agent: runner, commandExecutor: nodeSpawnCommandExecutor, runId: "rerun", onAgentJournal: (e) => journal.set(e.key, e) });
+  const second = await runWorkflow(mkScript("two"), { agent: runner, commandExecutor: nodeSpawnCommandExecutor, runId: "rerun", resumeJournal: journal });
   assert.equal(second.result, "two", "env 变更参与哈希身份，应重新执行");
   assert.equal(fs.readFileSync(marker, "utf8"), "xx");
   fs.rmSync(dir, { recursive: true, force: true });
@@ -162,11 +163,11 @@ const r = await command({ executable: "node", args: ["-e", "require('fs').append
 return r.exitCode`;
 
   const journal = new Map<string, JournalEntry & { key: string }>();
-  const first = await runWorkflow(script, { agent: runner, runId: "fail-rerun", onAgentJournal: (e) => journal.set(e.key, e) });
+  const first = await runWorkflow(script, { agent: runner, commandExecutor: nodeSpawnCommandExecutor, runId: "fail-rerun", onAgentJournal: (e) => journal.set(e.key, e) });
   assert.equal(first.result, 2);
   assert.equal(journal.size, 0, "失败结果不进 journal");
 
-  const second = await runWorkflow(script, { agent: runner, runId: "fail-rerun", resumeJournal: journal });
+  const second = await runWorkflow(script, { agent: runner, commandExecutor: nodeSpawnCommandExecutor, runId: "fail-rerun", resumeJournal: journal });
   assert.equal(second.result, 2);
   assert.equal(fs.readFileSync(marker, "utf8"), "xx", "resume 后重跑（副作用发生两次）");
   fs.rmSync(dir, { recursive: true, force: true });
@@ -178,7 +179,7 @@ test("run 级中止：AbortController → 子进程被杀 + WORKFLOW_ABORTED", a
   const pending = runWorkflow(
     `${META}
 await command({ executable: "node", args: ["-e", "setInterval(()=>{},1000)"], timeoutMs: 60_000, label: "target" })`,
-    { agent: runner, signal: controller.signal },
+    { agent: runner, commandExecutor: nodeSpawnCommandExecutor, signal: controller.signal },
   );
   setTimeout(() => controller.abort(), 300);
   await assert.rejects(
@@ -193,7 +194,7 @@ test("输出截断：maxOutputBytes 超限置 truncated", async () => {
     `${META}
 const r = await command({ executable: "node", args: ["-e", "process.stdout.write('a'.repeat(10000))"], maxOutputBytes: 100 })
 return { len: r.stdout.length, truncated: r.truncated }`,
-    { agent: runner },
+    { agent: runner, commandExecutor: nodeSpawnCommandExecutor },
   );
   assert.equal((result.result as { len: number }).len, 100);
   assert.equal((result.result as { truncated: boolean }).truncated, true);
@@ -206,7 +207,7 @@ test("cwd 选项：相对 shared.cwd 解析", async () => {
     `${META}
 const r = await command({ executable: "node", args: ["-e", "process.stdout.write(process.cwd())"] })
 return r.stdout`,
-    { agent: runner, cwd: dir },
+    { agent: runner, commandExecutor: nodeSpawnCommandExecutor, cwd: dir },
   );
   // macOS /var → /private/var 符号链接：子进程 cwd 为真实路径
   assert.equal(result.result, fs.realpathSync(dir));

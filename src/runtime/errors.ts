@@ -22,6 +22,8 @@ export enum WorkflowErrorCode {
   COMMAND_TIMEOUT = "COMMAND_TIMEOUT",
   /** command() 子进程无法启动（可执行文件不存在等，确定性配置错误） */
   COMMAND_SPAWN_FAILED = "COMMAND_SPAWN_FAILED",
+  /** command() 未注入 CommandExecutor（v3 定案：core 不提供默认实现，宿主必须注入） */
+  COMMAND_EXECUTOR_MISSING = "COMMAND_EXECUTOR_MISSING",
 }
 
 export class WorkflowError extends Error {

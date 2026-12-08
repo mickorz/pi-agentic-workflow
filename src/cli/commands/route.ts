@@ -18,6 +18,8 @@
 import path from "node:path";
 import { PiAgentAdapter } from "../../adapters/pi/pi-agent-adapter.js";
 import { createRunApplicationService } from "../../application/run-service.js";
+import { piRunnerFactory } from "../../pi-engine.js";
+import { nodeSpawnCommandExecutor } from "../../adapters/node/node-spawn-command-executor.js";
 import { DispatchError, type RoutePlan } from "../../contracts/wx.js";
 import { Dispatcher } from "../../dispatch/dispatcher.js";
 import { IntentRouter, type RoutingLLM } from "../../dispatch/intent-router.js";
@@ -92,7 +94,11 @@ export async function executeRoute(
     registry,
     router,
     tasks: new TaskStore(options.dataDir),
-    service: createRunApplicationService({ baseDir: process.cwd() }),
+    service: createRunApplicationService({
+      baseDir: process.cwd(),
+      runnerFactory: piRunnerFactory,
+      commandExecutor: nodeSpawnCommandExecutor,
+    }),
     scriptsRoot: options.scriptsRoot,
   });
   const result = await dispatcher.execute(

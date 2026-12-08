@@ -343,8 +343,8 @@ test("跨进程决策恢复：决策固化但 run 未推进 → decideCheckpoint
     while (!(await p())) { if (Date.now() - t0 > ms) throw new Error(`timeout: ${what}`); await new Promise((r) => setTimeout(r, 200)); }
   };
   await wait(async () => (await svcA.get(runId))?.snapshot.status === "waiting_checkpoint", "waiting");
-  // 进程 B：全新 service（engine active 表为空，等价跨进程/重启后）
-  const svcB = createRunApplicationService({ baseDir: base });
+  // 进程 B：全新 service（engine active 表为空，等价跨进程/重启后）；宿主必须自带 runner（v3 起 core 不再兑底）
+  const svcB = createRunApplicationService({ baseDir: base, runner: fakeRunner });
   const cp = (await svcB.get(runId))!.checkpoints[0]!;
   await svcB.decideCheckpoint(runId, cp.checkpointId, { decision: "approve", expectedVersion: cp.version });
   await wait(async () => (await svcB.get(runId))?.snapshot.status === "completed", "completed");

@@ -5,6 +5,7 @@ import path from "node:path";
 import { after, before, describe, it } from "node:test";
 
 import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { nodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-command-executor.js";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
@@ -62,7 +63,7 @@ describe("idea-article start/turn（Phase B e2e：T02–T05/T13/T17）", () => {
 
   async function runStart(runner: Parameters<typeof runWorkflow>[1]["agent"], args: Record<string, unknown> = startArgs) {
     const result = await runWorkflow(await import("node:fs").then((fs) => fs.readFileSync(path.join(repoRoot, START_SCRIPT), "utf8")), {
-      agent: runner,
+      agent: runner, commandExecutor: nodeSpawnCommandExecutor,
       cwd: repoRoot,
       args,
     });
@@ -71,7 +72,7 @@ describe("idea-article start/turn（Phase B e2e：T02–T05/T13/T17）", () => {
 
   async function runTurn(runner: Parameters<typeof runWorkflow>[1]["agent"], args: Record<string, unknown>) {
     const result = await runWorkflow(readFileSync(path.join(repoRoot, TURN_SCRIPT), "utf8"), {
-      agent: runner,
+      agent: runner, commandExecutor: nodeSpawnCommandExecutor,
       cwd: repoRoot,
       args,
     });

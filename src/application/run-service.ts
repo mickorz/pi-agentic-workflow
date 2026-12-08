@@ -14,7 +14,8 @@
 
 import path from "node:path";
 import fs from "node:fs";
-import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError } from "../engine.js";
+import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory } from "../engine.js";
+import type { CommandExecutor } from "../runtime/command-executor.js";
 import type { WorkflowEvent } from "../events/types.js";
 import { CheckpointService } from "./checkpoint-service.js";
 import { loadJournal } from "../persistence/journal.js";
@@ -64,8 +65,12 @@ export interface ResumeOptions {
 
 export interface ServiceConfig {
   baseDir?: string;
-  /** 注入 runner（测试）；缺省 PiAgentAdapter */
+  /** 注入 runner（测试）；生产由宿主传 runnerFactory（v3 起 core 不再兑底 Pi） */
   runner?: AgentSessionRunner;
+  /** v3 9.1（Batch 0-A）：runner 工厂——宿主注入（根层用 piRunnerFactory） */
+  runnerFactory?: RunnerFactory;
+  /** v3 9.1（Batch 0-A）：宿主命令执行器（command() 原语；根层用 nodeSpawnCommandExecutor） */
+  commandExecutor?: CommandExecutor;
   /** 最大并行 Run 数（缺省 2） */
   maxConcurrentRuns?: number;
   /** V2-P1：注入 Worker Supervisor（进程隔离执行）；缺省 in-process engine */
@@ -87,7 +92,12 @@ export class RunApplicationService {
 
   constructor(config: ServiceConfig = {}) {
     this.baseDir = config.baseDir ?? process.cwd();
-    this.engine = createWorkflowEngine({ baseDir: this.baseDir, ...(config.runner ? { runner: config.runner } : {}) });
+    this.engine = createWorkflowEngine({
+      baseDir: this.baseDir,
+      ...(config.runner ? { runner: config.runner } : {}),
+      ...(config.runnerFactory ? { runnerFactory: config.runnerFactory } : {}),
+      ...(config.commandExecutor ? { commandExecutor: config.commandExecutor } : {}),
+    });
     this.executor = config.supervisor ?? this.engine;
     this.checkpoints = new CheckpointService(this.baseDir);
     this.maxConcurrentRuns = config.maxConcurrentRuns ?? 2;

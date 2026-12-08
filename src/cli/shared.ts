@@ -7,6 +7,7 @@ import { runWorkflow } from "../runtime/workflow-runtime.js";
 import { parseWorkflowScript } from "../runtime/vm.js";
 import { WorkflowError, WorkflowErrorCode } from "../runtime/errors.js";
 import { PiAgentAdapter } from "../adapters/pi/pi-agent-adapter.js";
+import { nodeSpawnCommandExecutor } from "../adapters/node/node-spawn-command-executor.js";
 import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "../persistence/journal.js";
 import { appendEvent, lastEventSequence } from "../events/jsonl-sink.js";
 import {
@@ -121,6 +122,7 @@ export async function executeWorkflowRun(options: ExecuteOptions): Promise<numbe
       scriptPath: manifest.scriptPath,
       ...(options.args !== undefined ? { args: options.args } : {}),
       agent: adapter,
+      commandExecutor: nodeSpawnCommandExecutor,
       ...(options.concurrency ? { concurrency: options.concurrency } : {}),
       ...(options.maxAgents ? { maxAgents: options.maxAgents } : {}),
       ...(options.timeoutMs !== undefined ? { agentTimeoutMs: options.timeoutMs } : {}),

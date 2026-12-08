@@ -1,0 +1,32 @@
+/**
+ * pi-engine —— 根聚合层兼容入口（v3 9.1，Batch 0-A）
+ *
+ * core（engine.ts）不再兜底 PiAgentAdapter / spawn 之后，本文件是 pi-agentic-workflow
+ * 宿主的默认注入点：
+ *  - piRunnerFactory：按 run 的 cwd / model 构造 PiAgentAdapter（原 engine 兜底语义等价迁移）
+ *  - NodeSpawnCommandExecutor：原 workflow-runtime 的 spawn 语义（行为不变）
+ *
+ * 依赖方向：本文件属于根聚合层（可 import adapters）；core/engine 反向零依赖。
+ * pi-code-mode 等其他宿主不使用本文件（自带 runner 与沙盒 commandExecutor）。
+ */
+
+import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "./engine.js";
+import { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
+import { nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
+
+/** 根层 runner 工厂：等价迁移原 engine 兜底行为（cwd + defaultModel 按 run 构造） */
+export function piRunnerFactory(ctx: { cwd: string; model?: string }): PiAgentAdapter {
+  return new PiAgentAdapter({
+    cwd: ctx.cwd,
+    ...(ctx.model ? { defaultModel: ctx.model } : {}),
+  });
+}
+
+/** 兼容 wrapper：缺省自动注入 Pi runner 工厂与 Node spawn 命令执行器（对外行为与 v2 前一致） */
+export function createPiWorkflowEngine(config: EngineConfig = {}): WorkflowEngine {
+  return createWorkflowEngine({
+    ...config,
+    ...(config.runner || config.runnerFactory ? {} : { runnerFactory: piRunnerFactory }),
+    ...(config.commandExecutor ? {} : { commandExecutor: nodeSpawnCommandExecutor }),
+  });
+}

@@ -18,8 +18,12 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { exec, spawn } from "node:child_process";
+import { exec } from "node:child_process";
 import { createLimiter } from "./semaphore.js";
+import {
+  DEFAULT_COMMAND_TIMEOUT_MS,
+  type CommandExecutor,
+} from "./command-executor.js";
 import { parseWorkflowScript, runScriptInVm } from "./vm.js";
 import { WorkflowError, WorkflowErrorCode, wrapError } from "./errors.js";
 import { createNodeExecutor, compositeScopeStorage, type WorkflowNode } from "./node-contract.js";
@@ -41,12 +45,12 @@ export const MAX_AGENTS_PER_RUN = 1000;
 export const MAX_AGENT_RETRIES = 3;
 /** 子 workflow 嵌套深度上限 */
 export const MAX_WORKFLOW_DEPTH = 3;
-/** command() 缺省超时（毫秒） */
-export const DEFAULT_COMMAND_TIMEOUT_MS = 60_000;
-/** command() stdout/stderr 各自捕获上限（字节） */
-export const DEFAULT_COMMAND_OUTPUT_BYTES = 256 * 1024;
-/** command() 超时/中止后 SIGTERM→SIGKILL 宽限期（毫秒） */
-export const COMMAND_KILL_GRACE_MS = 3_000;
+// command 语义常量已移至 command-executor.ts（v3 9.1）；此处 re-export 保持既有导出面不变
+export {
+  DEFAULT_COMMAND_TIMEOUT_MS,
+  DEFAULT_COMMAND_OUTPUT_BYTES,
+  COMMAND_KILL_GRACE_MS,
+} from "./command-executor.js";
 
 /** 脚本内 agent() 的可选项 */
 export interface ScriptAgentOptions {
@@ -72,6 +76,8 @@ export interface WorkflowRunOptions {
   args?: unknown;
   /** 注入缝：真实实现为 PiAgentAdapter；测试注入 fake runner */
   agent: AgentSessionRunner;
+  /** 注入缝（v3 9.1）：宿主命令执行器；core 不提供默认实现，脚本调 command() 时缺注入即抛 COMMAND_EXECUTOR_MISSING */
+  commandExecutor?: CommandExecutor;
   concurrency?: number;
   maxAgents?: number;
   /** 整个 run 的外部中断信号（CLI SIGINT / 调用方） */
@@ -152,6 +158,8 @@ interface SharedRunContext {
   aborted: boolean;
   signal?: AbortSignal;
   agentRunner: AgentSessionRunner;
+  /** 宿主命令执行器（v3 9.1；缺注入时 command() 显式报错，不退回 spawn） */
+  commandExecutor?: CommandExecutor;
   agents: AgentRecord[];
   logs: string[];
   phases: string[];
@@ -185,6 +193,7 @@ function createSharedRunContext(options: WorkflowRunOptions, runId: string): Sha
     aborted: false,
     signal: options.signal,
     agentRunner: options.agent,
+    commandExecutor: options.commandExecutor,
     agents: [],
     logs: [],
     phases: [],
@@ -1024,6 +1033,14 @@ async function executeWorkflow(
 
   const commandImpl = async (spec: CommandSpec): Promise<CommandResult> => {
     throwIfAborted();
+    // v3 9.1：core 不提供命令执行默认值——缺注入即结构性报错，绝不退回宿主 spawn
+    if (!shared.commandExecutor) {
+      throw new WorkflowError(
+        "command() 需要 CommandExecutor（core 不提供默认实现，宿主必须注入；pi-agentic-workflow 根层自动注入）",
+        WorkflowErrorCode.COMMAND_EXECUTOR_MISSING,
+        { recoverable: false },
+      );
+    }
     const assignedPhase = scope.currentPhase;
     const displayPhase = scope.phasePrefix ? scope.phasePrefix + (assignedPhase ?? "") : assignedPhase;
     const label = spec.label?.trim() || `${spec.executable} ${(spec.args ?? []).join(" ")}`.trim().slice(0, 60);
@@ -1070,7 +1087,17 @@ async function executeWorkflow(
       },
     });
 
-    const result = await runCommandProcess(spec, timeoutMs, label, record);
+    let result: CommandResult;
+    try {
+      result = await executeCommandViaExecutor(spec, timeoutMs, label);
+      // 等价迁移：原实现在子进程 close 时检查 isAborted，abort 后不 resolve 而是拒绝
+      throwIfAborted();
+    } catch (error) {
+      // 与原 runCommandProcess 行为一致：abort→aborted；超时/spawn 失败→failed（durationMs/error 同旧实现不落）
+      record.status =
+        error instanceof WorkflowError && error.code === WorkflowErrorCode.WORKFLOW_ABORTED ? "aborted" : "failed";
+      throw error;
+    }
     record.durationMs = Date.now() - (record.startedAt ?? Date.now());
     if (result.exitCode === 0) {
       record.status = "ok";
@@ -1096,132 +1123,22 @@ async function executeWorkflow(
     return result;
   };
 
-  /** 子进程执行体：spawn(shell:false) + 输出捕获上限 + 超时/中止双 kill（SIGTERM→3s→SIGKILL） */
-  const runCommandProcess = (
-    spec: CommandSpec,
-    timeoutMs: number,
-    label: string,
-    record: AgentRecord,
-  ): Promise<CommandResult> =>
-    new Promise<CommandResult>((resolve, reject) => {
-      const cwd = spec.cwd ? path.resolve(shared.cwd, spec.cwd) : shared.cwd;
-      const cap = spec.maxOutputBytes ?? DEFAULT_COMMAND_OUTPUT_BYTES;
-      let child: ReturnType<typeof spawn>;
-      try {
-        child = spawn(spec.executable, spec.args ?? [], {
-          cwd,
-          env: spec.env ? { ...process.env, ...spec.env } : process.env,
-          windowsHide: true,
-          shell: false,
-        });
-      } catch (error) {
-        reject(
-          new WorkflowError(
-            `command "${label}" 无法启动: ${error instanceof Error ? error.message : String(error)}`,
-            WorkflowErrorCode.COMMAND_SPAWN_FAILED,
-            { recoverable: false },
-          ),
-        );
-        return;
-      }
-      let stdout = "";
-      let stderr = "";
-      let truncated = false;
-      child.stdout?.setEncoding("utf8");
-      child.stdout?.on("data", (chunk: string) => {
-        if (stdout.length >= cap) {
-          truncated = true;
-          return;
-        }
-        stdout += chunk;
-        if (stdout.length > cap) {
-          stdout = stdout.slice(0, cap);
-          truncated = true;
-        }
-      });
-      child.stderr?.setEncoding("utf8");
-      child.stderr?.on("data", (chunk: string) => {
-        if (stderr.length >= cap) {
-          truncated = true;
-          return;
-        }
-        stderr += chunk;
-        if (stderr.length > cap) {
-          stderr = stderr.slice(0, cap);
-          truncated = true;
-        }
-      });
-
-      let timedOut = false;
-      let abortedByRun = false;
-      let killTimer: NodeJS.Timeout | undefined;
-      const started = Date.now();
-      const kill = (signal: NodeJS.Signals) => {
-        try {
-          child.kill(signal);
-        } catch {
-          // 已退出
-        }
-      };
-      const timeoutTimer = setTimeout(() => {
-        timedOut = true;
-        kill("SIGTERM");
-        killTimer = setTimeout(() => kill("SIGKILL"), COMMAND_KILL_GRACE_MS);
-      }, timeoutMs);
-      const onAbort = () => {
-        abortedByRun = true;
-        kill("SIGTERM");
-        killTimer = setTimeout(() => kill("SIGKILL"), COMMAND_KILL_GRACE_MS);
-      };
-      shared.signal?.addEventListener("abort", onAbort);
-      const compositeSignal = compositeScopeStorage.getStore()?.signal;
-      compositeSignal?.addEventListener("abort", onAbort);
-      const cleanup = () => {
-        clearTimeout(timeoutTimer);
-        if (killTimer) clearTimeout(killTimer);
+  /** 经注入的 CommandExecutor 执行（v3 9.1，Batch 0-A）：core 聚合 run 级与 composite 局部中止面后交给宿主实现；
+   *  spawn 语义本身下沉到根聚合层 NodeSpawnCommandExecutor（adapters/node） */
+  const executeCommandViaExecutor = (spec: CommandSpec, timeoutMs: number, label: string): Promise<CommandResult> => {
+    const controller = new AbortController();
+    const onAbort = () => controller.abort();
+    shared.signal?.addEventListener("abort", onAbort);
+    const compositeSignal = compositeScopeStorage.getStore()?.signal;
+    compositeSignal?.addEventListener("abort", onAbort);
+    const executorSpec: CommandSpec = { ...spec, timeoutMs, label };
+    return shared.commandExecutor!
+      .execute(executorSpec, { signal: controller.signal, baseCwd: shared.cwd })
+      .finally(() => {
         shared.signal?.removeEventListener("abort", onAbort);
         compositeSignal?.removeEventListener("abort", onAbort);
-      };
-      child.on("error", (error) => {
-        cleanup();
-        record.status = "failed";
-        reject(
-          new WorkflowError(
-            `command "${label}" 无法启动: ${error.message}`,
-            WorkflowErrorCode.COMMAND_SPAWN_FAILED,
-            { recoverable: false },
-          ),
-        );
       });
-      child.on("close", (code, signal) => {
-        cleanup();
-        if (abortedByRun || isAborted()) {
-          record.status = "aborted";
-          reject(new WorkflowError("workflow aborted", WorkflowErrorCode.WORKFLOW_ABORTED, { recoverable: true }));
-          return;
-        }
-        if (timedOut) {
-          record.status = "failed";
-          const partial = (stderr.slice(0, 200) || stdout.slice(0, 200)).replace(/\s+/g, " ").trim();
-          reject(
-            new WorkflowError(
-              `command "${label}" 超时 (${timeoutMs}ms)，已 SIGTERM/SIGKILL 终止${partial ? `；partial: ${partial}` : ""}`,
-              WorkflowErrorCode.COMMAND_TIMEOUT,
-              { recoverable: true },
-            ),
-          );
-          return;
-        }
-        resolve({
-          exitCode: code ?? -1,
-          stdout,
-          stderr,
-          truncated,
-          durationMs: Date.now() - started,
-          ...(signal ? { signal } : {}),
-        });
-      });
-    });
+  };
 
   // ── verify / retry（P1） ──
 
