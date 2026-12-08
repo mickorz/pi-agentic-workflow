@@ -31,8 +31,8 @@ import {
   type RunListItem,
   type RunManifestOnDisk,
 } from "@pi-agentic-workflow/core";
-import { appendEvent } from "../events/jsonl-sink.js";
-import { JsonlPersistence } from "../persistence/jsonl-persistence.js";
+import { appendEvent } from "@pi-agentic-workflow/storage-jsonl";
+import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 import { WorkflowScriptError } from "@pi-agentic-workflow/core";

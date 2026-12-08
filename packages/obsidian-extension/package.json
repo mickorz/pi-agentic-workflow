@@ -1,0 +1,28 @@
+{
+  "name": "@pi-agentic-workflow/obsidian-extension",
+  "version": "0.1.0",
+  "description": "Obsidian domain capabilities (vaultResolve / obsidian reader / obsidianWrite) for @pi-agentic-workflow/core's WorkflowCapabilityRegistry",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@pi-agentic-workflow/core": "^0.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc"
+  }
+}

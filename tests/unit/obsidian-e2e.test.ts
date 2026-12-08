@@ -20,15 +20,15 @@ import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import { Dispatcher } from "../../src/dispatch/dispatcher.js";
 import { IntentRouter } from "../../src/dispatch/intent-router.js";
 import { TaskStore } from "../../src/dispatch/task-store.js";
-import { createRunApplicationService } from "../../src/application/run-service.js";
+import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
 import { LaunchCoordinator } from "../../src/agent-host/launch-flow.js";
 import { RunLaunchStore, RunLinkStore } from "../../src/agent-host/run-launch.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
 import { PendingActionService, renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade } from "../../src/agent-host/task-control-facade.js";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { createObsidianWriter } from "../../src/runtime/obsidian-writer.js";
-import { createObsidianReader } from "../../src/runtime/obsidian-reader.js";
+import { createObsidianWriter } from "@pi-agentic-workflow/obsidian-extension";
+import { createObsidianReader } from "@pi-agentic-workflow/obsidian-extension";
 
 const execFileAsync = promisify(execFile);
 

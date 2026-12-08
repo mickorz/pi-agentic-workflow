@@ -29,8 +29,8 @@ import {
   type RunListItem,
   type RunManifestOnDisk,
 } from "@pi-agentic-workflow/core";
-import { appendJournalEntry, loadJournal } from "../persistence/journal.js";
-import { appendEvent, lastEventSequence, readEvents } from "../events/jsonl-sink.js";
+import { appendJournalEntry, loadJournal } from "./journal.js";
+import { appendEvent, lastEventSequence, readEvents } from "./jsonl-sink.js";
 import {
   PersistenceConflictError,
   type AppendEventsInput,

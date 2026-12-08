@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { resolveToolProfile, EXPLORE_TOOLS, GENERAL_TOOLS } from "../../src/adapters/pi/tool-profiles.js";
+import { resolveToolProfile, EXPLORE_TOOLS, GENERAL_TOOLS } from "@pi-agentic-workflow/pi-adapter";
 
 test("explore profile：只读工具，无 bash/edit/write", () => {
   const tools = resolveToolProfile("explore");

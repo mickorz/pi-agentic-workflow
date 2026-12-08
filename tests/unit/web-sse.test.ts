@@ -7,11 +7,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWebApp } from "../../src/server/app.js";
-import { ProjectRegistry } from "../../src/server/projects.js";
-import { createRunApplicationService } from "../../src/application/run-service.js";
+import { createWebApp } from "@pi-agentic-workflow/web-server";
+import { ProjectRegistry } from "@pi-agentic-workflow/web-server";
+import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
 import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
-import { resolveWebConfig } from "../../src/server/config.js";
+import { resolveWebConfig } from "@pi-agentic-workflow/web-server";
 
 interface SseEvent {
   id: number;

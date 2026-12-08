@@ -9,8 +9,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWebApp } from "../../src/server/app.js";
-import { resolveWebConfig, generateWebToken, DEFAULT_WEB_CONFIG } from "../../src/server/config.js";
+import { createWebApp } from "@pi-agentic-workflow/web-server";
+import { resolveWebConfig, generateWebToken, DEFAULT_WEB_CONFIG } from "@pi-agentic-workflow/web-server";
 
 function tmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "v2p1-"));

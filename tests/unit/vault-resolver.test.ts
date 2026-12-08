@@ -6,7 +6,7 @@
  */
 
 import { test } from "node:test";
-import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
+import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -16,7 +16,7 @@ import {
   resolveVaultResolverScript,
   detectPython,
   vaultResolve,
-} from "../../src/runtime/vault-resolver.js";
+} from "@pi-agentic-workflow/obsidian-extension";
 import { runWorkflow } from "@pi-agentic-workflow/core";
 import { makeRunner } from "../helpers/fake-runner.js";
 import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";

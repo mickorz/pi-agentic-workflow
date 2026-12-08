@@ -10,8 +10,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { RunSupervisor } from "../../src/server/worker-supervisor.js";
-import { createRunApplicationService } from "../../src/application/run-service.js";
+import { RunSupervisor } from "@pi-agentic-workflow/web-server";
+import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
 import { readManifest } from "@pi-agentic-workflow/core";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");

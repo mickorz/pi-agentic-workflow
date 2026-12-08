@@ -19,10 +19,10 @@ import type { CommandExecutor } from "@pi-agentic-workflow/core";
 import type { WorkflowPersistence } from "@pi-agentic-workflow/core";
 import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 import { CheckpointService } from "./checkpoint-service.js";
-import { loadJournal } from "../persistence/journal.js";
-import { JsonlPersistence } from "../persistence/jsonl-persistence.js";
+import { loadJournal } from "@pi-agentic-workflow/storage-jsonl";
+import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 import { readManifest, updateManifest, isPidAlive, runDir, type RunListItem } from "@pi-agentic-workflow/core";
-import type { CheckpointRecordV2, RunDecision } from "../contracts/web.js";
+import type { CheckpointRecordV2, RunDecision } from "../web.js";
 import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
 
 export type ServiceErrorCode =

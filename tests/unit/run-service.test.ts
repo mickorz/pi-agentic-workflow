@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createRunApplicationService, ServiceError } from "../../src/application/run-service.js";
+import { createRunApplicationService, ServiceError } from "@pi-agentic-workflow/web-server";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const CP_SCRIPT = `export const meta = { name: "svc_cp" }

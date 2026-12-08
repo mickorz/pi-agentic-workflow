@@ -16,9 +16,9 @@ import { PendingActionStore } from "./pending-action.js";
 import { RunLinkStore } from "./run-launch.js";
 import { LaunchCoordinator } from "./launch-flow.js";
 import { computeArgsDigest, computeRegistryDigest, sha256Hex } from "./digest.js";
-import { vaultResolve } from "../runtime/vault-resolver.js";
-import { vaultQueryRead, vaultQueryCanonicalize } from "../capabilities/obsidian.js";
-import { MAX_CONTENT_BYTES, validWriteRel } from "../runtime/obsidian-writer.js";
+import { vaultResolve } from "@pi-agentic-workflow/obsidian-extension";
+import { vaultQueryRead, vaultQueryCanonicalize } from "@pi-agentic-workflow/obsidian-extension";
+import { MAX_CONTENT_BYTES, validWriteRel } from "@pi-agentic-workflow/obsidian-extension";
 import type { PendingAction } from "./types.js";
 import type {
   AgentToolFacade,

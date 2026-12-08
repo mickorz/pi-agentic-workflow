@@ -15,7 +15,7 @@ import {
   updateManifest,
   writeResult,
 } from "@pi-agentic-workflow/core";
-import { appendJournalEntry, loadJournal } from "../../src/persistence/journal.js";
+import { appendJournalEntry, loadJournal } from "@pi-agentic-workflow/storage-jsonl";
 
 function withDir(fn: (dir: string) => Promise<void> | void) {
   return async () => {

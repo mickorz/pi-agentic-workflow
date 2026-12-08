@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { JsonlPersistence } from "../../src/persistence/jsonl-persistence.js";
+import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 import { runPersistenceContractSuite } from "../helpers/persistence-contract-suite.js";
 
 runPersistenceContractSuite({

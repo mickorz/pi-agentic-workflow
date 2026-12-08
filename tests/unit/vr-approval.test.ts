@@ -23,7 +23,7 @@ import path from "node:path";
 import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import type { WorkflowRegistration } from "../../src/contracts/wx.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
-import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
+import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
 import { renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade } from "../../src/agent-host/task-control-facade.js";
 import { computeArgsDigest, computeRegistryDigest } from "../../src/agent-host/digest.js";

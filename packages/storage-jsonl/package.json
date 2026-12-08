@@ -1,0 +1,28 @@
+{
+  "name": "@pi-agentic-workflow/storage-jsonl",
+  "version": "0.1.0",
+  "description": "JSONL file storage implementation for @pi-agentic-workflow/core (WorkflowPersistence contract, journal, events sink). Copy-as-reference for other media (SQLite etc.) — implement the contract instead of depending on this if you use a different medium.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@pi-agentic-workflow/core": "^0.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc"
+  }
+}

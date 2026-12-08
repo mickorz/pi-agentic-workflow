@@ -11,10 +11,10 @@
  */
 
 import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "@pi-agentic-workflow/core";
-import { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
+import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
 import { nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
-import { createObsidianCapabilityRegistry } from "./capabilities/obsidian.js";
-import { JsonlPersistence } from "./persistence/jsonl-persistence.js";
+import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
+import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 
 /** 根层 runner 工厂：等价迁移原 engine 兜底行为（cwd + defaultModel 按 run 构造） */
 export function piRunnerFactory(ctx: { cwd: string; model?: string }): PiAgentAdapter {

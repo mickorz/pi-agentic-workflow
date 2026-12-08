@@ -1,0 +1,30 @@
+{
+  "name": "@pi-agentic-workflow/web-server",
+  "version": "0.1.0",
+  "description": "Web host for @pi-agentic-workflow/core: Fastify REST/SSE, run application service, checkpoint service, worker supervisor. Domain routes (gzh etc.) injected via domainRoutes plugin — not included.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@pi-agentic-workflow/core": "^0.1.0",
+    "@pi-agentic-workflow/storage-jsonl": "^0.1.0",
+    "fastify": "^5.12.7"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc"
+  }
+}

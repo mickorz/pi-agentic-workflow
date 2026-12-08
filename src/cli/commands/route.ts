@@ -16,8 +16,8 @@
  */
 
 import path from "node:path";
-import { PiAgentAdapter } from "../../adapters/pi/pi-agent-adapter.js";
-import { createRunApplicationService } from "../../application/run-service.js";
+import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
+import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
 import { piRunnerFactory } from "../../pi-engine.js";
 import { nodeSpawnCommandExecutor } from "../../adapters/node/node-spawn-command-executor.js";
 import { DispatchError, type RoutePlan } from "../../contracts/wx.js";

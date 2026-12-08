@@ -6,10 +6,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWebApp } from "../../src/server/app.js";
-import { ProjectRegistry } from "../../src/server/projects.js";
-import { createRunApplicationService } from "../../src/application/run-service.js";
-import { resolveWebConfig } from "../../src/server/config.js";
+import { createWebApp } from "@pi-agentic-workflow/web-server";
+import { ProjectRegistry } from "@pi-agentic-workflow/web-server";
+import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
+import { resolveWebConfig } from "@pi-agentic-workflow/web-server";
 
 const OK_SCRIPT = `export const meta = { name: "ok" }\nconst a = await agent("hi")\nreturn { a }`;
 const LONG_SCRIPT = `export const meta = { name: "long_run" }\nconst out = []\nfor (let i = 0; i < 40; i++) out.push(await agent("s" + i))\nreturn out.length`;

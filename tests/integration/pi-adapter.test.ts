@@ -13,8 +13,8 @@ import { existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { ModelRuntime } from "@earendil-works/pi-coding-agent";
-import { PiAgentAdapter } from "../../src/adapters/pi/pi-agent-adapter.js";
-import { ModelResolver } from "../../src/adapters/pi/model-resolver.js";
+import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
+import { ModelResolver } from "@pi-agentic-workflow/pi-adapter";
 import { runWorkflow } from "@pi-agentic-workflow/core";
 
 const explicit = process.env.PI_WORKFLOW_INTEGRATION === "1";

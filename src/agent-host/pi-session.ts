@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createAgentSession, SessionManager } from "@earendil-works/pi-coding-agent";
 import type { ToolDefinition } from "@earendil-works/pi-coding-agent";
-import { ModelResolver } from "../adapters/pi/model-resolver.js";
+import { ModelResolver } from "@pi-agentic-workflow/pi-adapter";
 import type { HostedAgentSession, TurnContextRef, TurnEvent } from "./types.js";
 
 export interface PiSessionOpenerOptions {

@@ -39,7 +39,11 @@
     "@earendil-works/pi-ai": "^1.4.0",
     "@earendil-works/pi-coding-agent": "^1.2.0",
     "acorn": "^8.14.0",
-    "fastify": "^5.12.7"
+    "fastify": "^5.12.7",
+    "@pi-agentic-workflow/storage-jsonl": "file:packages/storage-jsonl",
+    "@pi-agentic-workflow/obsidian-extension": "file:packages/obsidian-extension",
+    "@pi-agentic-workflow/pi-adapter": "file:packages/pi-adapter",
+    "@pi-agentic-workflow/web-server": "file:packages/web-server"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

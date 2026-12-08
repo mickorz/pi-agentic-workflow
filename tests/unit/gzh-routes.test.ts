@@ -10,9 +10,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { createWebApp } from "../../src/server/app.js";
-import { resolveWebConfig } from "../../src/server/config.js";
-import { deriveImgSecret } from "../../src/server/gzh-routes.js";
+import { createWebApp } from "@pi-agentic-workflow/web-server";
+import { resolveWebConfig } from "@pi-agentic-workflow/web-server";
+import { registerGzhRoutes, deriveImgSecret, GZH_ERROR_STATUS } from "../../src/server/gzh-routes.js";
+import type { FastifyInstance } from "fastify";
 
 const SECRET = "test-secret";
 
@@ -53,8 +54,14 @@ function makeApp(vault: string) {
   const app = createWebApp({
     config,
     version: "test",
-    gzhVaultRoot: vault,
     rateLimit: { windowMs: 60_000, max: 10_000 },
+    domainRoutes: {
+      // 错误映射表（原 app.ts 内联的 GZH_ERROR_STATUS）随插件一起注入
+      errorStatusMap: GZH_ERROR_STATUS,
+      register: (instance: FastifyInstance) => {
+        registerGzhRoutes(instance, { vaultRoot: vault, imgSecret: deriveImgSecret(config.token) });
+      },
+    },
   });
   // 测试注入固定密钥:重新注册会冲突,改为直接用同一派生函数计算预期签名
   const auth = { authorization: `Bearer ${config.token}` };

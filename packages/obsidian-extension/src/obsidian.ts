@@ -11,10 +11,10 @@
  */
 
 import { WorkflowCapabilityRegistry } from "@pi-agentic-workflow/core";
-import { createObsidianReader, vaultQueryRead, vaultQueryCanonicalize } from "../runtime/obsidian-reader.js";
-import { createObsidianWriter } from "../runtime/obsidian-writer.js";
-import { vaultResolve as callVaultResolver } from "../runtime/vault-resolver.js";
-import type { VaultResolveResult } from "../runtime/vault-resolver.js";
+import { createObsidianReader, vaultQueryRead, vaultQueryCanonicalize } from "./obsidian-reader.js";
+import { createObsidianWriter } from "./obsidian-writer.js";
+import { vaultResolve as callVaultResolver } from "./vault-resolver.js";
+import type { VaultResolveResult } from "./vault-resolver.js";
 
 export interface ObsidianCapabilityOptions {
   /** run 的 cwd（原语内部用它解析 vault 引用链） */

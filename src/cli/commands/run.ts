@@ -3,7 +3,7 @@
  */
 
 import path from "node:path";
-import { createTerminalCheckpointProvider } from "../../checkpoint/terminal-provider.js";
+import { createTerminalCheckpointProvider } from "@pi-agentic-workflow/web-server";
 import { EXIT, executeWorkflowRun } from "../shared.js";
 
 interface RunFlags {

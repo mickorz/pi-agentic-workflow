@@ -6,10 +6,10 @@ import path from "node:path";
 import { runWorkflow } from "@pi-agentic-workflow/core";
 import { parseWorkflowScript } from "@pi-agentic-workflow/core";
 import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
-import { PiAgentAdapter } from "../adapters/pi/pi-agent-adapter.js";
+import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
 import { nodeSpawnCommandExecutor } from "../adapters/node/node-spawn-command-executor.js";
-import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "../persistence/journal.js";
-import { appendEvent, lastEventSequence } from "../events/jsonl-sink.js";
+import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "@pi-agentic-workflow/storage-jsonl";
+import { appendEvent, lastEventSequence } from "@pi-agentic-workflow/storage-jsonl";
 import {
   createManifest,
   hashArgs,
@@ -19,7 +19,7 @@ import {
   writeResult,
   type RunManifestOnDisk,
 } from "@pi-agentic-workflow/core";
-import type { ConfirmChannel } from "../checkpoint/terminal-provider.js";
+import type { ConfirmChannel } from "@pi-agentic-workflow/web-server";
 import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 
 export interface ExecuteOptions {

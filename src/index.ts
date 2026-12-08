@@ -31,7 +31,7 @@ export type {
   SaveDecisionInput,
 } from "@pi-agentic-workflow/core";
 export { PersistenceConflictError } from "@pi-agentic-workflow/core";
-export { JsonlPersistence } from "./persistence/jsonl-persistence.js";
+export { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 
 // 根聚合层兼容入口（core 去默认后的宿主默认注入）
 export { createPiWorkflowEngine, piRunnerFactory } from "./pi-engine.js";
@@ -39,14 +39,14 @@ export { NodeSpawnCommandExecutor, nodeSpawnCommandExecutor } from "./adapters/n
 export type { RunnerFactory } from "@pi-agentic-workflow/core";
 
 // Pi Adapter（可选依赖；runtime 不 import 它）
-export { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
-export type { PiAdapterOptions } from "./adapters/pi/pi-agent-adapter.js";
-export { resolveToolProfile, EXPLORE_TOOLS, GENERAL_TOOLS, KNOWN_AGENT_TYPES } from "./adapters/pi/tool-profiles.js";
+export { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
+export type { PiAdapterOptions } from "@pi-agentic-workflow/pi-adapter";
+export { resolveToolProfile, EXPLORE_TOOLS, GENERAL_TOOLS, KNOWN_AGENT_TYPES } from "@pi-agentic-workflow/pi-adapter";
 export { validateJsonSchema, SchemaValidationError } from "@pi-agentic-workflow/core";
 export type { SchemaIssue } from "@pi-agentic-workflow/core";
 
 // 持久化（P2）
-export { loadJournal, appendJournalEntry } from "./persistence/journal.js";
+export { loadJournal, appendJournalEntry } from "@pi-agentic-workflow/storage-jsonl";
 export {
   listRuns,
   readManifest,
@@ -62,7 +62,7 @@ export type { RunManifest, RunStatus, RunListItem } from "@pi-agentic-workflow/c
 export { WORKFLOW_EVENT_SCHEMA_VERSION, isWorkflowEvent } from "@pi-agentic-workflow/core";
 export type { WorkflowEvent, WorkflowEventType, WorkflowEventSink } from "@pi-agentic-workflow/core";
 export { createEventEmitter } from "@pi-agentic-workflow/core";
-export { appendEvent, readEvents, validateEventSequence, eventsPath } from "./events/jsonl-sink.js";
+export { appendEvent, readEvents, validateEventSequence, eventsPath } from "@pi-agentic-workflow/storage-jsonl";
 
 // 引擎公共 API（P3）
 export { createWorkflowEngine } from "@pi-agentic-workflow/core";
@@ -76,20 +76,20 @@ export type {
 } from "@pi-agentic-workflow/core";
 
 // checkpoint 通道
-export { createTerminalCheckpointProvider } from "./checkpoint/terminal-provider.js";
+export { createTerminalCheckpointProvider } from "@pi-agentic-workflow/web-server";
 
 // V2 应用服务层（Web 与 CLI 共用入口）
-export { RunApplicationService, ServiceError, createRunApplicationService } from "./application/run-service.js";
-export type { StartRunOptions, ResumeOptions, ServiceConfig, ServiceErrorCode, RunDetail } from "./application/run-service.js";
-export { CheckpointService } from "./application/checkpoint-service.js";
+export { RunApplicationService, ServiceError, createRunApplicationService } from "@pi-agentic-workflow/web-server";
+export type { StartRunOptions, ResumeOptions, ServiceConfig, ServiceErrorCode, RunDetail } from "@pi-agentic-workflow/web-server";
+export { CheckpointService } from "@pi-agentic-workflow/web-server";
 export type {
   RunStatusV2,
   RunDecision,
   CheckpointRecordV2,
   StartRunInputV2,
   WorkflowEventV1,
-} from "./contracts/web.js";
-export { toV2Event } from "./contracts/web.js";
+} from "@pi-agentic-workflow/web-server";
+export { toV2Event } from "@pi-agentic-workflow/web-server";
 
 // wechat-dispatch（WX-P1）
 export { WorkflowRegistry } from "./dispatch/registry.js";

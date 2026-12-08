@@ -6,11 +6,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWebApp } from "../../src/server/app.js";
-import { ProjectRegistry } from "../../src/server/projects.js";
-import { createRunApplicationService } from "../../src/application/run-service.js";
-import { resolveWebConfig } from "../../src/server/config.js";
-import { API_ROUTES, buildOpenApiDocument } from "../../src/server/contract.js";
+import { createWebApp } from "@pi-agentic-workflow/web-server";
+import { ProjectRegistry } from "@pi-agentic-workflow/web-server";
+import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
+import { resolveWebConfig } from "@pi-agentic-workflow/web-server";
+import { API_ROUTES, buildOpenApiDocument } from "@pi-agentic-workflow/web-server";
 
 const fakeRunner = { async run(p: string) { return { type: "text" as const, value: p, sessionId: "s" }; } };
 
@@ -49,7 +49,7 @@ test("openapi：无 token 401（与其它 /api 同规）", async () => {
 test("契约：buildOpenApiDocument 可独立构建；ApiError/SSE 帧类型形状稳定", () => {
   const doc = buildOpenApiDocument("http://127.0.0.1:9999") as { servers: Array<{ url: string }> };
   assert.equal(doc.servers[0].url, "http://127.0.0.1:9999");
-  const err: import("../../src/server/contract.js").ApiError = {
+  const err: import("@pi-agentic-workflow/web-server").ApiError = {
     code: "RUN_NOT_FOUND",
     message: "x",
     requestId: "r-1",

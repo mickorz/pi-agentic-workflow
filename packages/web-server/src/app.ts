@@ -32,11 +32,10 @@ import Fastify, { type FastifyInstance, type FastifyReply } from "fastify";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { buildOpenApiDocument } from "./contract.js";
 import type { WebServerConfig } from "./config.js";
-import type { RunApplicationService } from "../application/run-service.js";
-import { ServiceError, type StartRunOptions } from "../application/run-service.js";
+import type { RunApplicationService } from "./application/run-service.js";
+import { ServiceError, type StartRunOptions } from "./application/run-service.js";
 import { ProjectError, type ProjectRegistry } from "./projects.js";
 import type { WorkflowEvent } from "@pi-agentic-workflow/core";
-import { registerGzhRoutes, GZH_ERROR_STATUS, deriveImgSecret } from "./gzh-routes.js";
 import { registerStaticRoutes } from "./static-routes.js";
 
 export interface WebAppDeps {
@@ -48,8 +47,12 @@ export interface WebAppDeps {
   startedAt?: number;
   /** 每 IP 滑动窗口限流(缺省 60s / 600 次) */
   rateLimit?: { windowMs: number; max: number };
-  /** GZH 排版工作台 vault 根(缺省不注册 gzh 路由;生产由 web CLI 解析注入) */
-  gzhVaultRoot?: string;
+  /** 领域路由插件（v3 第十一章 Batch 2：gzh 等根特化路由经此注入，web-server 包不感知具体领域）。
+   *  register 在 onRequest 钩子定义之后调用（路由自带钩子豁免由插件自管）；errorStatusMap 参与错误映射 */
+  domainRoutes?: {
+    errorStatusMap?: Record<string, number>
+    register?: (app: FastifyInstance) => void
+  }
   /** React SPA 构建产物目录(存在则注册静态路由,/gzh-preview 可直开) */
   webDist?: string;
   /** huasheng 编辑器静态站目录(/huasheng/* 同源加载) */
@@ -180,10 +183,11 @@ export function createWebApp(deps: WebAppDeps): FastifyInstance {
       });
       return;
     }
-    // gzh 路由错误:带 code 属性的普通 Error(gzh-routes.ts 的 err() 工厂)
+    // 领域路由错误:带 code 属性的普通 Error（映射表来自领域插件注入）
     const gzCode = (error as { code?: string }).code;
-    if (typeof gzCode === "string" && GZH_ERROR_STATUS[gzCode] !== undefined) {
-      void reply.code(GZH_ERROR_STATUS[gzCode] ?? 500).send({
+    const domainMap = deps.domainRoutes?.errorStatusMap;
+    if (typeof gzCode === "string" && domainMap && domainMap[gzCode] !== undefined) {
+      void reply.code(domainMap[gzCode] ?? 500).send({
         code: gzCode,
         message: error instanceof Error ? error.message : String(error),
         ...(error as { details?: unknown }).details !== undefined
@@ -221,14 +225,8 @@ export function createWebApp(deps: WebAppDeps): FastifyInstance {
 
   app.get("/api/openapi.json", async () => buildOpenApiDocument(`http://${deps.config.host}:${deps.config.port}`));
 
-  // GZH 排版工作台路由(T0.2):vault root 就绪才注册;图片路由 /gzh-img 自带 HMAC 校验,
-  // 必须在 onRequest 钩子(Bearer)之前豁免——改钩子太重,改为在钩子内跳过该路径(见下)
-  if (deps.gzhVaultRoot) {
-    registerGzhRoutes(app, {
-      vaultRoot: deps.gzhVaultRoot,
-      imgSecret: deriveImgSecret(deps.config.token),
-    });
-  }
+  // 领域路由插件注册点（gzh / huasheng 等由根项目注入；包内零领域感知）
+  deps.domainRoutes?.register?.(app);
 
   app.get("/api/health", async () => {
     return {

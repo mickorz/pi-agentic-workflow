@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ProjectRegistry, ProjectError } from "../../src/server/projects.js";
+import { ProjectRegistry, ProjectError } from "@pi-agentic-workflow/web-server";
 
 function tmpRoot(name: string): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), `v2-proj-${name}-`));

@@ -7,12 +7,13 @@
  * Ctrl-C：优雅关停（停接新请求并等待在途完成；不触碰任何 Run——WG-007 同语义）。
  */
 
-import { resolveWebConfig } from "../../server/config.js";
-import { createWebApp } from "../../server/app.js";
-import { ProjectRegistry } from "../../server/projects.js";
-import { RunSupervisor } from "../../server/worker-supervisor.js";
-import { RunApplicationService } from "../../application/run-service.js";
-import { resolveVaultRoot } from "../../server/gzh-routes.js";
+import { resolveWebConfig } from "@pi-agentic-workflow/web-server";
+import { createWebApp } from "@pi-agentic-workflow/web-server";
+import { ProjectRegistry } from "@pi-agentic-workflow/web-server";
+import { RunSupervisor } from "@pi-agentic-workflow/web-server";
+import { RunApplicationService } from "@pi-agentic-workflow/web-server";
+import type { FastifyInstance } from "fastify";
+import { resolveVaultRoot, registerGzhRoutes, deriveImgSecret, GZH_ERROR_STATUS } from "../../server/gzh-routes.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -66,7 +67,17 @@ export async function web(argv: string[]): Promise<number> {
     service,
     registry,
     version: process.env.npm_package_version ?? "0.1.0",
-    ...(gzhVaultRoot ? { gzhVaultRoot } : {}),
+    // 领域路由插件注入（gzh 留根；web-server 包零领域感知）
+    ...(gzhVaultRoot
+      ? {
+          domainRoutes: {
+            errorStatusMap: GZH_ERROR_STATUS,
+            register: (app: FastifyInstance) => {
+              registerGzhRoutes(app, { vaultRoot: gzhVaultRoot, imgSecret: deriveImgSecret(config.token) });
+            },
+          },
+        }
+      : {}),
     ...(fs.existsSync(webDist) ? { webDist } : {}),
     ...(fs.existsSync(huashengDir) ? { huashengDir } : {}),
   });

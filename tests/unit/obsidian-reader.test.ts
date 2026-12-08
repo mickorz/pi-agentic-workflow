@@ -19,10 +19,10 @@ import {
   vaultQueryRead,
   vaultQuerySearch,
   vaultQueryCanonicalize,
-} from "../../src/runtime/obsidian-reader.js";
-import { detectPython } from "../../src/runtime/vault-resolver.js";
+} from "@pi-agentic-workflow/obsidian-extension";
+import { detectPython } from "@pi-agentic-workflow/obsidian-extension";
 import { runWorkflow } from "@pi-agentic-workflow/core";
-import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
+import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const dmDir = path.resolve("dev-examples/wx-article/scripts/draft_manager");

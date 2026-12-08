@@ -9,7 +9,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { runWorkflow } from "@pi-agentic-workflow/core"
-import { JsonlPersistence } from "../../src/persistence/jsonl-persistence.js"
+import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl"
 import { NodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-command-executor.js"
 
 export const PARITY_SCRIPT = `export const meta = { name: "parity", description: "双宿主一致性对比" }
