@@ -47,7 +47,7 @@
 
 ## 工程与架构
 
-- **2026-12-08** workflow 引擎拆包 v2 定案（用户评审后修正）：① core 只含编排语义与契约，业务能力（Obsidian/gzh）与实现（JSONL 存储、spawn 命令）一律出 core——"有无第三方依赖"不是 Core 归属判据；② 新增 CommandExecutor + WorkflowPersistence 两个注入抽象，与 AgentSessionRunner 并列为宿主适配缝；③ 发布策略先只发 core 包，不为拆包而拆包；④ 执行顺序 Batch 0-4：先冻结边界不搬代码，pi-code-mode 作为第二宿主验证先于 npm 发布；⑤ 本轮只更新调研文档，暂缓大规模代码迁移。文档 dev-docs/research/2026-12-08-工作流执行架构与移植性评估.md（第九至十三章）。
+- **2026-12-08** workflow 引擎拆包 v2 定案（用户评审后修正）：① core 只含编排语义与契约，业务能力（Obsidian/gzh）与实现（JSONL 存储、spawn 命令）一律出 core——"有无第三方依赖"不是 Core 归属判据；② 新增 CommandExecutor + WorkflowPersistence 两个注入抽象，与 AgentSessionRunner 并列为宿主适配缝；③ 发布策略先只发 core 包，不为拆包而拆包；④ 执行顺序 Batch 0-4：先冻结边界不搬代码，pi-code-mode 作为第二宿主验证先于 npm 发布；⑤ 本轮只更新调研文档，暂缓大规模代码迁移。文档 dev-docs/research/2026-12-08-工作流执行架构与移植性评估.md（第八至十二章）。
 
 ## 工具与流程（发表时间戳）
 
