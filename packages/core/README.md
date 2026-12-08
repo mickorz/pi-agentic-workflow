@@ -42,9 +42,8 @@ const agent: AgentSessionRunner = {
 }
 
 // 2) Persistence 注入：实现 WorkflowPersistence 契约 12 方法（CAS / 租约 / 序列前置）
-//    参考实现：pi-agentic-workflow 仓库 src/persistence/jsonl-persistence.ts（JSONL 文件介质，
-//    随宿主仓库复制使用——core 包只含契约不含实现介质）
-//    或直接接你自己的 DB / SQLite；契约测试套件见下方"注入实现参考"
+//    参考实现包：@pi-agentic-workflow/storage-jsonl（JSONL 文件介质，独立可装）
+//    或直接接你自己的 DB / SQLite；契约测试套件见下方“注入实现参考”
 const persistence: WorkflowPersistence = myPersistence
 // 3) CommandExecutor 注入：脚本用到 command() 时必须提供（无默认值，防权限绕过）
 //    参考实现：同仓库 src/adapters/node/node-spawn-command-executor.ts
@@ -86,12 +85,14 @@ return { cleaned, ok }
 
 ## 注入实现参考
 
-| 缝 | 参考实现（pi-agentic-workflow 仓库） | 说明 |
+| 缝 | 参考实现 | 说明 |
 |---|---|---|
-| AgentSessionRunner | `src/adapters/pi/pi-agent-adapter.ts` | 会话隔离 / 用量统计 / 结构化输出校验 / 取消 |
-| CommandExecutor | `src/adapters/node/node-spawn-command-executor.ts` | spawn 逐参数（无 shell）/ 输出上限 / 超时双杀 |
-| WorkflowPersistence | `src/persistence/jsonl-persistence.ts` | CAS / 租约 / 序列前置条件完整语义 |
-| 契约测试 | `tests/helpers/persistence-contract-suite.ts` | **任何 Persistence 实现跑同一套 11 条断言**（含多写者场景）验证语义一致 |
+| AgentSessionRunner | `@pi-agentic-workflow/pi-adapter`（`src/pi-agent-adapter.ts`） | Pi Agent 实现：会话隔离 / 工具 profile / 用量统计 / 结构化输出校验 / 取消 |
+| CommandExecutor | pi-agentic-workflow 仓库 `src/adapters/node/node-spawn-command-executor.ts` | spawn 逐参数（无 shell）/ 输出上限 / 超时双杀 |
+| WorkflowPersistence | `@pi-agentic-workflow/storage-jsonl`（`src/jsonl-persistence.ts`） | JSONL 介质：CAS / 租约 / 序列前置条件完整语义 |
+| 领域能力注册 | `@pi-agentic-workflow/obsidian-extension` | obsidian 三原语 + 注册表工厂（能力声明串与原语名分离） |
+| 契约测试 | pi-agentic-workflow 仓库 `tests/helpers/persistence-contract-suite.ts` | **任何 Persistence 实现跑同一套 11 条断言**（含多写者场景）验证语义一致 |
+| 宿主组合形态 | pi-agentic-workflow 仓库 `src/pi-engine.ts` | 根层全套缺省注入工厂（engine / run-service 两形态） |
 
 第二宿主完整实例见 pi-code-mode 仓库 `packages/workflow-core-bridge/`（Windows 沙盒 CommandExecutor 适配、Agent 同形透传、契约 suite 11/11 通过）。
 
