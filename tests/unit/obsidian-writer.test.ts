@@ -29,6 +29,7 @@ import type { WorkflowRegistration } from "../../src/contracts/wx.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
 import { renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade, OBSIDIAN_OP_KIND } from "../../src/agent-host/task-control-facade.js";
+import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
 import { computeRegistryDigest } from "../../src/agent-host/digest.js";
 import { createObsidianWriter, validWriteRel, MAX_CONTENT_BYTES } from "../../src/runtime/obsidian-writer.js";
 import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
@@ -45,6 +46,9 @@ const QUERY_SCRIPT = path.join(dmDir, "vault_query.py");
 function mkEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
   return { PATH: process.env.PATH ?? "/usr/bin:/bin", HOME: process.env.HOME ?? os.homedir(), ...extra };
 }
+
+const obsCaps = (scriptPath: string, env: NodeJS.ProcessEnv, cwd = process.cwd()) =>
+  createObsidianCapabilityRegistry({ cwd, obsidianScriptPath: scriptPath, env });
 
 async function pythonOk(): Promise<boolean> {
   try {
@@ -290,7 +294,7 @@ return { ok: r.ok, status: r.ok ? r.status : r.code };
       agent: okRunner(),
       cwd: f.root,
       authorized: true,
-      obsidian: { scriptPath: WRITER_SCRIPT, env: mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault, PI_OBSIDIAN_LEDGER_ROOT: f.ledger }) },
+      capabilities: obsCaps(WRITER_SCRIPT, mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault, PI_OBSIDIAN_LEDGER_ROOT: f.ledger }), f.root),
     });
     assert.deepEqual(JSON.parse(JSON.stringify(result.result)), { ok: true, status: "created" });
     assert.equal(fs.readFileSync(path.join(f.vault, "灵感/DSL创建.md"), "utf-8"), "来自 DSL");
@@ -313,7 +317,7 @@ return { ok: r.ok };
         agent: okRunner(),
         cwd: f.root,
         // 不传 authorized
-        obsidian: { env: mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }) },
+        capabilities: obsCaps(QUERY_SCRIPT, mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }), f.root),
       }),
       (e: unknown) => String(e).includes("obsidianWrite"),
     );
@@ -337,7 +341,7 @@ return { ok: r.ok };
         agent: okRunner(),
         cwd: f.root,
         authorized: true, // 有授权但脚本未声明能力 → 仍不注入
-        obsidian: { env: mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }) },
+        capabilities: obsCaps(QUERY_SCRIPT, mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }), f.root),
       }),
       (e: unknown) => String(e).includes("obsidianWrite"),
     );
@@ -359,7 +363,7 @@ return { ok: r.ok, size: r.ok ? r.size : -1 };
     const result = await runWorkflow(script, {
       agent: okRunner(),
       cwd: f.root,
-      obsidian: { scriptPath: QUERY_SCRIPT, env: mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }) },
+      capabilities: obsCaps(QUERY_SCRIPT, mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }), f.root),
     });
     const r = JSON.parse(JSON.stringify(result.result));
     assert.equal(r.ok, true);

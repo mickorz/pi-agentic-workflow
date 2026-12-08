@@ -22,6 +22,7 @@ import {
 } from "../../src/runtime/obsidian-reader.js";
 import { detectPython } from "../../src/runtime/vault-resolver.js";
 import { runWorkflow } from "../../src/runtime/workflow-runtime.js";
+import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const dmDir = path.resolve("dev-examples/wx-article/scripts/draft_manager");
@@ -34,6 +35,8 @@ const mkEnv = (overrides: Record<string, string> = {}): NodeJS.ProcessEnv => {
   if (process.env.HOME) env.HOME = process.env.HOME;
   return { ...env, ...overrides };
 };
+const obsCaps = (scriptPath: string, env: NodeJS.ProcessEnv, cwd = process.cwd()) =>
+  createObsidianCapabilityRegistry({ cwd, obsidianScriptPath: scriptPath, env });
 
 // python 可用性探测：无 python 的环境跳过执行类用例（不做假 PASS）
 let pythonAvailable = true;
@@ -393,10 +396,7 @@ return { listTotal: list.total, listFirst: list.items[0].path, searchTotal: sear
     const result = await runWorkflow(script, {
       agent: okRunner(),
       cwd: f.root,
-      obsidian: {
-        scriptPath: queryScript,
-        env: mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }),
-      },
+      capabilities: obsCaps(queryScript, mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }), f.root),
     });
     // vm 跨 realm 对象：JSON 往返拉回主 realm 再比对
     assert.deepEqual(JSON.parse(JSON.stringify(result.result)), {
@@ -421,10 +421,7 @@ return r;
     const result = await runWorkflow(script, {
       agent: okRunner(),
       cwd: f.root,
-      obsidian: {
-        scriptPath: queryScript,
-        env: mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }),
-      },
+      capabilities: obsCaps(queryScript, mkEnv({ OBSIDIAN_VAULT_ROOT: f.vault }), f.root),
     });
     const r = result.result as { ok: boolean; issues?: string[] };
     assert.equal(r.ok, false);

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["index.ts", "../src/**/*.ts"],
+  "exclude": ["../src/cli", "../src/server", "../src/dispatch", "../src/gateway", "../src/notify", "../src/agent-host", "../src/model-routing", "../src/adapters/pi/pi-agent-adapter.ts", "../src/adapters/node", "../src/capabilities", "../src/application", "../src/checkpoint"]
+}

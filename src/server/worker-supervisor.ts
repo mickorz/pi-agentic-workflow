@@ -29,7 +29,7 @@ import {
   TERMINAL_STATUSES,
   updateManifest,
   type RunListItem,
-  type RunManifest,
+  type RunManifestOnDisk,
 } from "../persistence/run-store.js";
 import { appendEvent } from "../events/jsonl-sink.js";
 import type { WorkflowEvent } from "../events/types.js";
@@ -144,7 +144,7 @@ export class RunSupervisor implements Pick<WorkflowEngine, "start" | "resume" | 
     const runId = `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
     const now = new Date().toISOString();
     // 预写 manifest：所有权先于进程存在；pid 暂为 Server 占位，Worker ready 后覆盖
-    const manifest: RunManifest = {
+    const manifest: RunManifestOnDisk = {
       runId,
       scriptPath,
       scriptHash: hashContent(script),

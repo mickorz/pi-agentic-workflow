@@ -6,6 +6,7 @@
  */
 
 import { test } from "node:test";
+import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -201,11 +202,13 @@ test("非法入参确定性返回 ok:false（不抛错）：空 ref / 非法 wan
 
 // ── runtime DSL 接线（#11：await check 模式 + 失败态下游零执行 + S4.3 锚点） ──
 
+// v3 Batch 1：vaultResolver 旧选项退役 → obsidian 能力注册表
 const vrOptions = {
-  vaultResolver: {
-    scriptPath: resolverScript,
+  capabilities: createObsidianCapabilityRegistry({
+    cwd: process.cwd(),
+    vaultResolverScriptPath: resolverScript,
     env: mkEnv({ OBSIDIAN_VAULT_ROOT: fixtureVault }),
-  },
+  }),
 };
 
 itPy("DSL：vaultResolve + await check 通过 → 下游 agent 执行", async () => {
@@ -293,7 +296,7 @@ return r`;
       runWorkflow(script, {
         agent: runner,
         cwd: tmp,
-        vaultResolver: { env: mkEnv({ OBSIDIAN_VAULT_ROOT: fixtureVault }) },
+        capabilities: createObsidianCapabilityRegistry({ cwd: tmp, env: mkEnv({ OBSIDIAN_VAULT_ROOT: fixtureVault }) }),
       }),
       (e: unknown) => e instanceof Error && e.message.includes(VAULT_RESOLVER_ENV),
     );

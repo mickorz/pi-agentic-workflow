@@ -13,6 +13,7 @@
 import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "./engine.js";
 import { PiAgentAdapter } from "./adapters/pi/pi-agent-adapter.js";
 import { nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
+import { createObsidianCapabilityRegistry } from "./capabilities/obsidian.js";
 
 /** 根层 runner 工厂：等价迁移原 engine 兜底行为（cwd + defaultModel 按 run 构造） */
 export function piRunnerFactory(ctx: { cwd: string; model?: string }): PiAgentAdapter {
@@ -22,11 +23,14 @@ export function piRunnerFactory(ctx: { cwd: string; model?: string }): PiAgentAd
   });
 }
 
-/** 兼容 wrapper：缺省自动注入 Pi runner 工厂与 Node spawn 命令执行器（对外行为与 v2 前一致） */
+/** 兼容 wrapper：缺省自动注入 Pi runner 工厂、Node spawn 命令执行器与 obsidian 能力注册表（对外行为与拆包前一致） */
 export function createPiWorkflowEngine(config: EngineConfig = {}): WorkflowEngine {
+  const cwd = config.baseDir ?? process.cwd();
   return createWorkflowEngine({
     ...config,
     ...(config.runner || config.runnerFactory ? {} : { runnerFactory: piRunnerFactory }),
     ...(config.commandExecutor ? {} : { commandExecutor: nodeSpawnCommandExecutor }),
+    // 领域能力（obsidian 三原语）由根层注册：core 不内置；行为与拆包前一致
+    ...(config.capabilities ? {} : { capabilities: createObsidianCapabilityRegistry({ cwd }) }),
   });
 }

@@ -4,6 +4,9 @@
   "description": "Dynamic agentic workflow CLI runtime for the Pi coding agent: orchestrate isolated subagent sessions from a JS workflow script",
   "type": "module",
   "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
   "bin": {
     "pi-workflow": "dist/cli/index.js"
   },

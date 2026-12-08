@@ -16,7 +16,7 @@
  */
 
 import type { JournalEntry } from "./types.js";
-import type { RunManifest, RunListItem } from "../persistence/run-store.js";
+import type { RunManifest, RunManifestOnDisk, RunListItem } from "../persistence/run-store.js";
 import type { WorkflowEvent } from "../events/types.js";
 
 /** CAS/租约/序列前置条件不满足（调用方据此判定并发写者或状态竞争） */
@@ -37,7 +37,7 @@ export interface TransitionRunInput {
   expectedNotTerminal?: boolean;
   /** 期望当前版本（JSONL 实现 = updatedAt）；不匹配抛 VERSION conflict。缺省不校验 */
   expectedVersion?: string;
-  patch: Partial<RunManifest>;
+  patch: Partial<RunManifestOnDisk>;
   /** 显式恢复（终态 → running 的合法迁移）：绕过实现的终态不可逆守卫。仅 resume 路径使用 */
   force?: boolean;
 }
@@ -70,8 +70,8 @@ export interface SaveDecisionInput {
 }
 
 export interface WorkflowPersistence {
-  createRun(manifest: RunManifest): Promise<void>;
-  getRun(runId: string): Promise<RunManifest | null>;
+  createRun(manifest: RunManifestOnDisk): Promise<void>;
+  getRun(runId: string): Promise<RunManifestOnDisk | null>;
   /** 条件状态迁移（CAS）；patch 可含宿主元数据（pid/ownerInstanceId/leaseUntil） */
   transitionRun(input: TransitionRunInput): Promise<RunManifest>;
   /** Worker 租约认领；false = 已被存活 owner 持有 */

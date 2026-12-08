@@ -1,0 +1,21 @@
+{
+  "name": "@pi-agentic-workflow/core",
+  "version": "0.1.0",
+  "description": "Workflow execution kernel: DSL primitives, scheduler, injection seams (AgentSessionRunner / CommandExecutor / WorkflowPersistence), checkpoint, events. Host-agnostic — no Pi SDK, no command-execution default, no persistence implementation.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "default": "./index.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0"
+  }
+}

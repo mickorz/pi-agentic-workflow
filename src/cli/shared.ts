@@ -17,7 +17,7 @@ import {
   runDir,
   updateManifest,
   writeResult,
-  type RunManifest,
+  type RunManifestOnDisk,
 } from "../persistence/run-store.js";
 import type { ConfirmChannel } from "../checkpoint/terminal-provider.js";
 import type { WorkflowEvent } from "../events/types.js";
@@ -35,7 +35,7 @@ export interface ExecuteOptions {
   continueOnFailure: boolean;
   json: boolean;
   /** 已有 run（resume）；缺省新建 */
-  existing?: RunManifest;
+  existing?: RunManifestOnDisk;
   /** resume 的旧 journal */
   resumeJournal?: Journal;
   /** checkpoint 通道；undefined = 无通道（等待态语义） */
@@ -55,7 +55,7 @@ export async function executeWorkflowRun(options: ExecuteOptions): Promise<numbe
   const meta = parseWorkflowScript(script).meta;
   const now = new Date().toISOString();
 
-  let manifest: RunManifest;
+  let manifest: RunManifestOnDisk;
   if (options.existing) {
     // CLI resume：显式恢复路径，允许终态→running（需 force 绕过终态不可逆守卫）
     manifest = updateManifest(options.baseDir, options.existing.runId, {

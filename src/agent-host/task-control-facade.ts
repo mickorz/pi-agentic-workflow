@@ -17,7 +17,7 @@ import { RunLinkStore } from "./run-launch.js";
 import { LaunchCoordinator } from "./launch-flow.js";
 import { computeArgsDigest, computeRegistryDigest, sha256Hex } from "./digest.js";
 import { vaultResolve } from "../runtime/vault-resolver.js";
-import { vaultQueryRead, vaultQueryCanonicalize } from "../runtime/obsidian-reader.js";
+import { vaultQueryRead, vaultQueryCanonicalize } from "../capabilities/obsidian.js";
 import { MAX_CONTENT_BYTES, validWriteRel } from "../runtime/obsidian-writer.js";
 import type { PendingAction } from "./types.js";
 import type {

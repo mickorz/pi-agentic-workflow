@@ -35,6 +35,10 @@ export async function stop(argv: string[]): Promise<number> {
     process.stderr.write("不能 stop 自身进程\n");
     return 2;
   }
+  if (manifest.pid === undefined) {
+    process.stdout.write("manifest 无 pid（宿主非进程模型），无法发送信号\n");
+    return 1;
+  }
 
   process.stdout.write(`向 pid=${manifest.pid} 发送 SIGINT（优雅取消）……\n`);
   process.kill(manifest.pid, "SIGINT");

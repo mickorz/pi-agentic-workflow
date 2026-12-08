@@ -27,7 +27,7 @@ import {
   updateManifest,
   writeResult,
   type RunListItem,
-  type RunManifest,
+  type RunManifestOnDisk,
 } from "../persistence/run-store.js";
 import { appendJournalEntry, loadJournal } from "../persistence/journal.js";
 import { appendEvent, lastEventSequence, readEvents } from "../events/jsonl-sink.js";
@@ -53,22 +53,22 @@ export class JsonlPersistence implements WorkflowPersistence {
     this.baseDir = options.baseDir;
   }
 
-  createRun(manifest: RunManifest): Promise<void> {
+  createRun(manifest: RunManifestOnDisk): Promise<void> {
     createManifest(this.baseDir, manifest);
     return Promise.resolve();
   }
 
-  getRun(runId: string): Promise<RunManifest | null> {
+  getRun(runId: string): Promise<RunManifestOnDisk | null> {
     return Promise.resolve(readManifest(this.baseDir, runId));
   }
 
-  transitionRun(input: TransitionRunInput): Promise<RunManifest> {
+  transitionRun(input: TransitionRunInput): Promise<RunManifestOnDisk> {
     // async 包装：CAS 冲突必须以 rejected Promise 暴露（同步 throw 会绕过调用方的 await/assert.rejects）；
     // 读-判-写整体进跨进程锁——CAS 判定与写入之间无窗口（与 claimRun 同款原子性）
     return Promise.resolve().then(() => withManifestLock(runDir(this.baseDir, input.runId), () => this.transitionRunSync(input)));
   }
 
-  private transitionRunSync(input: TransitionRunInput): RunManifest {
+  private transitionRunSync(input: TransitionRunInput): RunManifestOnDisk {
     const current = readManifest(this.baseDir, input.runId);
     if (!current) throw new Error(`manifest 不存在：${input.runId}`);
     if (input.expectedStatus !== undefined && current.status !== input.expectedStatus) {

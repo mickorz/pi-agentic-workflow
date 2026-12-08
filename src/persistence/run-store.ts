@@ -25,6 +25,27 @@ export type RunStatus =
   | "waiting_checkpoint"
   | "interrupted";
 
+/** 宿主执行元数据（v3 9.3 拆分）：core 关心任务执行状态，宿主关心任务跑在哪个进程/Worker */
+export interface HostExecutionMetadata {
+  /** 启动进程 pid（stop / 死进程检测；V2：Worker 子进程 pid，Server 预写时为占位 server pid） */
+  pid?: number;
+  /** V2-P1 写入所有权：启动服务实例标识，PID 复用误杀防护 */
+  ownerInstanceId?: string;
+  /** V2-P1：Worker 启动时间（与 ownerInstanceId 共同校验身份） */
+  startedAt?: string;
+  /** v3 9.2：Worker 租约截止（claimRun 写入；过期后可被再认领） */
+  leaseUntil?: string;
+  /** 执行位置描述（宿主自定义，如 "worker-process" / "in-process"） */
+  executionLocation?: string;
+}
+
+/** 磁盘形态：引擎域 + 宿主元数据平铺（既有 manifest.json 全平铺，读写兼容保留）。
+ *  v3 9.3：core 只认 RunManifest；宿主域字段经本扩展类型存在磁盘（新代码语义上属 host 域） */
+export interface RunManifestOnDisk extends RunManifest, HostExecutionMetadata {
+  /** v3 9.2：CAS 锚点——每次写递增（JSONL 实现） */
+  version?: number;
+}
+
 export interface RunManifest {
   runId: string;
   /** 脚本绝对路径 */
@@ -37,16 +58,6 @@ export interface RunManifest {
   args?: unknown;
   cwd: string;
   status: RunStatus;
-  /** 启动进程 pid（stop / 死进程检测；V2：Worker 子进程 pid，Server 预写时为占位 server pid） */
-  pid: number;
-  /** V2-P1 写入所有权（V2-runtime-server.md §3.1）：启动服务实例标识，PID 复用误杀防护 */
-  ownerInstanceId?: string;
-  /** V2-P1：Worker 启动时间（与 ownerInstanceId 共同校验身份） */
-  startedAt?: string;
-  /** v3 9.2（Batch 0-B）：CAS 锚点——每次写递增；旧 manifest 无此字段（兼容读，JSONL 实现按需补） */
-  version?: number;
-  /** v3 9.2：Worker 租约截止（claimRun 写入；过期后可被再认领） */
-  leaseUntil?: string;
   meta: { name: string; description?: string };
   createdAt: string;
   updatedAt: string;
@@ -101,7 +112,7 @@ export function atomicWriteJson(file: string, value: unknown): void {
   throw lastErr;
 }
 
-export function createManifest(baseDir: string, manifest: RunManifest): void {
+export function createManifest(baseDir: string, manifest: RunManifestOnDisk): void {
   atomicWriteJson(path.join(runDir(baseDir, manifest.runId), "manifest.json"), manifest);
 }
 
@@ -154,7 +165,7 @@ export function withManifestLock<T>(dir: string, fn: () => T): T {
 export function updateManifestLocked(
   baseDir: string,
   runId: string,
-  patch: Partial<RunManifest>,
+  patch: Partial<RunManifestOnDisk>,
   opts?: { force?: boolean },
 ): RunManifest {
   const dir = runDir(baseDir, runId);
@@ -172,7 +183,7 @@ export function updateManifestLocked(
     const { status: _dropped, ...rest } = patch;
     effectivePatch = rest as Partial<RunManifest>;
   }
-  const next: RunManifest = { ...current, ...effectivePatch, updatedAt: new Date().toISOString() };
+  const next: RunManifestOnDisk = { ...current, ...effectivePatch, updatedAt: new Date().toISOString() };
   atomicWriteJson(path.join(dir, "manifest.json"), next);
   return next;
 }
@@ -180,24 +191,25 @@ export function updateManifestLocked(
 export function updateManifest(
   baseDir: string,
   runId: string,
-  patch: Partial<RunManifest>,
+  patch: Partial<RunManifestOnDisk>,
   opts?: { force?: boolean },
 ): RunManifest {
   return withManifestLock(runDir(baseDir, runId), () => updateManifestLocked(baseDir, runId, patch, opts));
 }
 
-export function readManifest(baseDir: string, runId: string): RunManifest | null {
+export function readManifest(baseDir: string, runId: string): RunManifestOnDisk | null {
   const file = path.join(runDir(baseDir, runId), "manifest.json");
   if (!fs.existsSync(file)) return null;
   try {
-    return JSON.parse(fs.readFileSync(file, "utf-8")) as RunManifest;
+    return JSON.parse(fs.readFileSync(file, "utf-8")) as RunManifestOnDisk;
   } catch {
     return null;
   }
 }
 
-/** pid 是否存活 */
-export function isPidAlive(pid: number): boolean {
+/** pid 是否存活；pid 缺省（宿主非进程模型，如 worker 线程/容器）→ 视为不存活（effectiveStatus 补偿态由宿主另定） */
+export function isPidAlive(pid: number | undefined): boolean {
+  if (pid === undefined) return false;
   try {
     process.kill(pid, 0);
     return true;

@@ -27,9 +27,7 @@ import {
 import { parseWorkflowScript, runScriptInVm } from "./vm.js";
 import { WorkflowError, WorkflowErrorCode, wrapError } from "./errors.js";
 import { createNodeExecutor, compositeScopeStorage, type WorkflowNode } from "./node-contract.js";
-import { vaultResolve as callVaultResolver, type VaultResolveResult } from "./vault-resolver.js";
-import { createObsidianReader } from "./obsidian-reader.js";
-import { createObsidianWriter } from "./obsidian-writer.js";
+import type { WorkflowCapabilityRegistry } from "./capabilities.js";
 import type { AgentSessionRunner, AgentRunOptions } from "../agent/session-runner.js";
 import type { AgentRecord, AgentUsage, CommandResult, CommandSpec, JournalEntry, WorkflowMeta, WorkflowRunResult } from "./types.js";
 import { buildOutputPreview, truncatePromptForJournal } from "./agent-result.js";
@@ -105,9 +103,8 @@ export interface WorkflowRunOptions {
   onEvent?: WorkflowEventSink;
   /** resume 续接序号（同 runId 的事件序列连续；缺省 0） */
   eventSequenceStart?: number;
-  /** vaultResolve() 配置（VR 阶段 B，方案 S3.1/#14）：scriptPath 测试注入 / env 覆盖（缺省透传 process.env）/ timeoutMs。
-   *  正式部署通道是环境变量 PI_VAULT_RESOLVER_PATH，由 vault-resolver.ts 注入链统一处理 */
-  vaultResolver?: { scriptPath?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number };
+  /** 领域能力注册表（v3 第十一章 Batch 1）：obsidian/vaultResolve 等原语由宿主注册，core 不内置任何领域能力 */
+  capabilities?: WorkflowCapabilityRegistry;
   /** obsidian Reader 配置（P1a Phase R）：注入链 PI_VAULT_QUERY_PATH > dev 兜底，见 obsidian-reader.ts */
   obsidian?: { scriptPath?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number };
   /** P1a Phase W（方案 §3）：运行级授权信号（服务端传入，非 args）；true 才可能注入写能力门 */
@@ -174,10 +171,8 @@ interface SharedRunContext {
   resumeJournal?: Map<string, JournalEntry>;
   onAgentJournal?: (entry: JournalEntry & { key: string }) => void | Promise<void>;
   confirm?: (promptText: string) => Promise<unknown>;
-  /** vaultResolve() 运行配置（透传 WorkflowRunOptions.vaultResolver） */
-  vaultResolver?: { scriptPath?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number };
-  /** obsidian Reader 运行配置（透传 WorkflowRunOptions.obsidian；P1a Phase R） */
-  obsidian?: { scriptPath?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number };
+  /** 领域能力注册表（透传 WorkflowRunOptions.capabilities） */
+  capabilities?: WorkflowCapabilityRegistry;
   /** P1a Phase W（方案 §3）：运行级授权信号（审批链 authorized 启动才为 true；manifest 持久化供 resume） */
   authorized?: boolean;
   /** 事件发射器（per-run sequence 单调） */
@@ -207,8 +202,7 @@ function createSharedRunContext(options: WorkflowRunOptions, runId: string): Sha
     resumeJournal: options.resumeJournal,
     onAgentJournal: options.onAgentJournal,
     confirm: options.confirm,
-    vaultResolver: options.vaultResolver,
-    obsidian: options.obsidian,
+    capabilities: options.capabilities,
     authorized: options.authorized ?? false,
     events: createEventEmitter(runId, options.onEvent, options.eventSequenceStart ?? 0),
   };
@@ -939,41 +933,10 @@ async function executeWorkflow(
     });
   };
 
-  // ── vaultResolve：Obsidian vault 逻辑引用确定性解析（VR，方案 S3.1/#14）──
-  // execFile + argv 直调 vault_resolver.py（零 LLM / 零 shell 拼接）；语义失败返回 { ok:false, issues }
-  // 由脚本侧 await check(() => r.ok, ...) 转为可恢复 FAILURE（#11）；脚本路径注入链三级见 vault-resolver.ts
-  const vaultResolve = (
-    ref: string,
-    opts: { scope?: string; want?: "dir" | "file" | "article" | "any" } = {},
-  ): Promise<VaultResolveResult> => {
-    if (opts !== null && typeof opts !== "object") {
-      return Promise.resolve({ ok: false, issues: ["vaultResolve(ref, options?) 第二参需为对象 { scope?, want? }"] });
-    }
-    return callVaultResolver(ref, {
-      ...opts,
-      cwd: shared.cwd,
-      ...(shared.vaultResolver ?? {}),
-    });
-  };
-
-  // ── obsidian：ObsidianReader 只读面（P1a Phase R，方案 §1/§3）──
-  // 全 workflow 可用（读面无 capability 门）；语义失败返回 { ok:false, issues } 由脚本侧
-  // await check(() => r.ok, ...) 转为可恢复 FAILURE（与 vaultResolve 同款 #11 约定）
-  const obsidian = createObsidianReader({
-    ...(shared.obsidian ?? {}),
-    cwd: shared.cwd,
-  });
-
-  // ── obsidianWrite：写面能力门（P1a Phase W，方案 §3）──
-  // 两个条件同时满足才注入（缺一即不注入，脚本引用 obsidianWrite → ReferenceError）：
-  //  ① 脚本 meta.capabilities 声明 "obsidian-write"（能力白名单）
-  //  ② 运行经审批链 authorized 启动（SharedRunContext.authorized，服务端传入；禁 args 传参判权）
-  const wantsObsidianWrite =
-    Array.isArray(meta.capabilities) && meta.capabilities.includes("obsidian-write");
-  const obsidianWrite =
-    wantsObsidianWrite && shared.authorized === true
-      ? createObsidianWriter({ ...(shared.obsidian ?? {}), cwd: shared.cwd })
-      : undefined;
+  // ── 领域能力注入（v3 第十一章 Batch 1）──
+  // obsidian 三原语（vaultResolve / obsidian / obsidianWrite）已移出 core：宿主经
+  // WorkflowCapabilityRegistry 注册（含 cwd 绑定），runtime 按 meta.capabilities 声明 +
+  // write/always 描述符解析注入。core 不内置任何领域能力——未注册时脚本引用即 ReferenceError。
   // ── command（T1.0）：确定性子进程节点 ──
   // args 数组直传（spawn shell:false，无 shell 注入面）；stdout/stderr 捕获回传；
   // 与 agent() 共享 scope.callSeq（同一脚本调用序不变 → journal key 稳定）；
@@ -1327,9 +1290,8 @@ async function executeWorkflow(
     check,
     fileExists,
     commandSuccess,
-    vaultResolve,
-    obsidian,
-    ...(obsidianWrite ? { obsidianWrite } : {}),
+    // 领域能力（obsidian/vaultResolve 等）由注册表解析：声明 ∩ 注册 ∩（写面 → authorized）
+    ...shared.capabilities?.resolveForScript(meta.capabilities, shared.authorized === true),
     command,
     phase,
     log,

@@ -51,6 +51,32 @@ test("runWorkflow 缺 commandExecutor：脚本调 command() 抛 COMMAND_EXECUTOR
   );
 });
 
+test("core 包边界（Batch 1）：契约/编排模块零宿主层 import", () => {
+  const root = path.resolve(import.meta.dirname, "../../src");
+  const hostMarkers = ['"../server/', '"../cli/', '"../dispatch/', '"../gateway/', '"../../src/server', '@earendil-works'];
+  for (const rel of [
+    "runtime/persistence-contract.ts",
+    "runtime/command-executor.ts",
+    "runtime/capabilities.ts",
+    "runtime/workflow-runtime.ts",
+    "runtime/vm.ts",
+    "agent/session-runner.ts",
+    "events/types.ts",
+    "events/emitter.ts",
+  ]) {
+    const source = fs.readFileSync(path.join(root, rel), "utf8");
+    // 只查 import/from 语句（注释提及依赖方向不算违反红线）
+    const importLines = source.split("\n").filter((l) => l.includes("import") && l.includes("from"));
+    for (const marker of hostMarkers) {
+      assert.equal(
+        importLines.some((l) => l.includes(marker)),
+        false,
+        `${rel} 不得引用宿主层（${marker}）`,
+      );
+    }
+  }
+});
+
 test("core 源码零 Pi 依赖：engine/runtime 不 import adapters/pi", () => {
   // v3 验收：Pi 解耦 = core（engine + runtime）grep 零命中
   const root = path.resolve(import.meta.dirname, "../../src");

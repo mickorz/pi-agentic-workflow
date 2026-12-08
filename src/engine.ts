@@ -24,6 +24,7 @@ export class WorkflowScriptError extends Error {
 }
 import type { AgentSessionRunner } from "./agent/session-runner.js";
 import type { CommandExecutor } from "./runtime/command-executor.js";
+import type { WorkflowCapabilityRegistry } from "./runtime/capabilities.js";
 import { JsonlPersistence } from "./persistence/jsonl-persistence.js";
 import type { WorkflowPersistence } from "./runtime/persistence-contract.js";
 import {
@@ -32,7 +33,7 @@ import {
   isPidAlive,
   runsRoot,
   type RunListItem,
-  type RunManifest,
+  type RunManifestOnDisk,
 } from "./persistence/run-store.js";
 import { validateEventSequence } from "./events/jsonl-sink.js";
 import type { WorkflowEvent } from "./events/types.js";
@@ -69,7 +70,7 @@ export interface RunSnapshot {
   runId: string;
   status: string;
   effectiveStatus: string;
-  manifest: RunManifest | null;
+  manifest: RunManifestOnDisk | null;
   journalEntries: number;
   events: { count: number; lastSequence: number; sequenceValid: boolean; sequenceIssue?: string };
   result: unknown | null;
@@ -105,6 +106,8 @@ export interface EngineConfig {
   commandExecutor?: CommandExecutor;
   /** v3 9.2（Batch 0-B）：持久化实现；缺省 JsonlPersistence（本仓文件实现，行为不变）。注入后 engine 全部读写走契约 */
   persistence?: WorkflowPersistence;
+  /** v3 第十一章（Batch 1）：领域能力注册表（obsidian 等由宿主注册；core 不内置）。缺省不注入 → 脚本无领域能力 */
+  capabilities?: WorkflowCapabilityRegistry;
   /** 持久化根目录（缺省 process.cwd()） */
   baseDir?: string;
   /** 运行级默认模型 */
@@ -161,7 +164,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     };
   };
 
-  const execute = (manifest: RunManifest, input: WorkflowInput, resumeJournal?: Map<string, unknown>): WorkflowHandle => {
+  const execute = (manifest: RunManifestOnDisk, input: WorkflowInput, resumeJournal?: Map<string, unknown>): WorkflowHandle => {
     const state = attach(manifest.runId);
     const runId = manifest.runId;
     const script = fs.readFileSync(manifest.scriptPath, "utf-8");
@@ -192,7 +195,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         await persistence.transitionRun({
           runId,
           expectedNotTerminal: true,
-          patch: { status: status as RunManifest["status"], ...(status === "failed" ? { error: message } : {}) },
+          patch: { status: status as RunManifestOnDisk["status"], ...(status === "failed" ? { error: message } : {}) },
         });
       }
     };
@@ -210,6 +213,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         ...(manifest.args !== undefined ? { args: manifest.args } : {}),
         agent: adapter,
         ...(config.commandExecutor ? { commandExecutor: config.commandExecutor } : {}),
+        ...(config.capabilities ? { capabilities: config.capabilities } : {}),
         ...(input.concurrency ? { concurrency: input.concurrency } : {}),
         ...(input.maxAgents ? { maxAgents: input.maxAgents } : {}),
         ...(input.timeoutMs !== undefined ? { agentTimeoutMs: input.timeoutMs } : {}),
@@ -288,7 +292,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
       }
       const now = new Date().toISOString();
       const runId = input.runId ?? `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-      const manifest: RunManifest = {
+      const manifest: RunManifestOnDisk = {
         runId,
         scriptPath,
         scriptHash: hashContent(script),

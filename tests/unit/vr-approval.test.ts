@@ -23,6 +23,7 @@ import path from "node:path";
 import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import type { WorkflowRegistration } from "../../src/contracts/wx.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
+import { createObsidianCapabilityRegistry } from "../../src/capabilities/obsidian.js";
 import { renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade } from "../../src/agent-host/task-control-facade.js";
 import { computeArgsDigest, computeRegistryDigest } from "../../src/agent-host/digest.js";
@@ -207,7 +208,9 @@ const INSPECT_SCRIPT = fs.readFileSync(
   path.resolve("dev-examples/wx-article/scripts/article_inspect.js"),
   "utf8",
 );
+// v3 Batch 1：vaultResolver 旧选项退役，obsidian 原语经能力注册表注入
 const INSPECT_VR = { scriptPath: RESOLVER_SCRIPT, vaultRoot: FIXTURE_VAULT };
+const inspectCapabilities = () => createObsidianCapabilityRegistry({ cwd: process.cwd(), vaultRoot: FIXTURE_VAULT, vaultResolverScriptPath: RESOLVER_SCRIPT });
 const inspectRunner = {
   async run() {
     return {
@@ -233,7 +236,7 @@ test("article_inspect：vault_ref 三 vault 通道全链路（定位→锚点一
   const result = await runWorkflow(INSPECT_SCRIPT, {
     agent: inspectRunner,
     args: { vault_ref: "单篇", vault_ref_pinned_rel: "公众号/AI入门/单篇" },
-    vaultResolver: INSPECT_VR,
+    capabilities: inspectCapabilities(),
   });
   assert.equal(result.result.ok, true);
   // article_dir 取检查脚本返回值（workflow 契约）；vault 定位路径体现在定位日志与 --article-dir 传参
@@ -247,7 +250,7 @@ test("article_inspect：锚点漂移 → CHECK_FAILED 中止，检查 agent 零�
     runWorkflow(INSPECT_SCRIPT, {
       agent: inspectRunner,
       args: { vault_ref: "单篇", vault_ref_pinned_rel: "公众号/AI入门/其他目录" },
-      vaultResolver: INSPECT_VR,
+      capabilities: inspectCapabilities(),
     }),
     (e: unknown) =>
       e instanceof WorkflowError &&
@@ -369,7 +372,7 @@ test("wechat_md_to_draft：vault_ref 定位 → 前置检查未就绪 early-exit
       };
     },
   };
-  const result = await runWorkflow(script, { agent: runner, args: VR_ARGS, vaultResolver: INSPECT_VR });
+  const result = await runWorkflow(script, { agent: runner, args: VR_ARGS, capabilities: inspectCapabilities() });
   assert.equal(result.result.ok, false, "ready/cover 双门槛未过 → early-exit");
   assert.match(String(result.result.error ?? result.result.issues ?? ""), /封面/);
   assert.equal(result.agents.length, 1, "仅前置检查 agent 执行");
@@ -390,7 +393,7 @@ test("article_publish：vault_ref 定位 → 状态检查失败 early-exit（rej
       };
     },
   };
-  const result = await runWorkflow(script, { agent: runner, args: VR_ARGS, vaultResolver: INSPECT_VR });
+  const result = await runWorkflow(script, { agent: runner, args: VR_ARGS, capabilities: inspectCapabilities() });
   assert.equal(result.result.ok, false);
   assert.equal(result.result.status, "rejected");
   assert.equal(result.agents.length, 1, "仅状态检查 agent 执行（后续发表链零触达）");
