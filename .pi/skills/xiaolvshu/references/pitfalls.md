@@ -93,3 +93,14 @@
 - 症状：制作开篇用 chrome_devtools 打开 `_cards/diagrams/*.html`（或 README blob 页）出图，出完图页面经常留在浏览器里不关，多篇累积后一堆死标签页
 - 解法：出图流程加收尾动作——素材落 `_cards/assets/` 并经 zai 核验后，**立即 `chrome_devtools_close_page` 关掉本篇打开的所有页面**（graph HTML、blob 页、临时预览页）；browser 重启/reconnect 后 page id 会变，关之前先 `list_pages` 再按 id 关
 - 规矩：一篇一清，出图收尾和 track_time 记录一样是阶段完成的固定动作；发现遗留时逐个关闭，不批量杀浏览器进程
+
+## 27. 标题超 20 字：需显式 override，后台仍可能拦（2026-12-08 登记，game-anything / langbot 两例）
+
+- 背景：微信后台标题上限 20 字（#1），但用户有时明确要求更长的钩子标题（game-anything 29 字、langbot 28 字，均实测入箱成功）
+- 解法：两处护栏已支持环境变量放开，**默认仍是 20，不设变量时行为不变**：
+  ```bash
+  export STICKER_TITLE_MAX_OVERRIDE=40   # validate_pages.py / build_html.py / publish.py 都读
+  ```
+  三处必须同时带（build_html 内部也调校验，只给 validate 或只给 publish 会中途 FAIL）
+- **风险与处置**：draft/add 接口不拦（能入箱），但**后台编辑/发表时才拦**。被拦时就地在后台改短标题即可——图片和配文都已入箱，不需要重传图，也不用重跑 publish
+- 纪律：用 override 前必须向用户说清"超限 N 字 + 后台可能拦"，拿到明确同意再用；规划时也把主关键词保留的合规备选写进大纲标题候选，万一后台拦可直接切换
