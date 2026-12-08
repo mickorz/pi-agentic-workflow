@@ -115,7 +115,8 @@ export const TERMINAL_STATUSES: ReadonlySet<string> = new Set(["completed", "fai
  * effectiveStatus=interrupted）。锁文件 + 陈锁自愈（持锁者崩溃后 4s 强制重置）；
  * 持锁等待用 Atomics.wait（Node 允许主线程），避免忙转烧 CPU。
  */
-function withManifestLock<T>(dir: string, fn: () => T): T {
+/** v3 9.2（Batch 0-C）：读-判-写原子性所需——JsonlPersistence.claimRun 复用同一把跨进程锁 */
+export function withManifestLock<T>(dir: string, fn: () => T): T {
   const lockPath = path.join(dir, "manifest.lock");
   const sleeper = new Int32Array(new SharedArrayBuffer(4));
   for (;;) {
@@ -123,7 +124,10 @@ function withManifestLock<T>(dir: string, fn: () => T): T {
       const fd = fs.openSync(lockPath, "wx");
       fs.closeSync(fd);
       break; // 获锁
-    } catch {
+    } catch (err) {
+      // 目录不存在（ENOENT）：锁只能建在已存在的 run 目录上，等待无意义——直接抛给调用方
+      // （契约测试 claimRun("nope") 抓出的死循环：旧代码 statSync 双抛 → continue 无限重试）
+      if ((err as NodeJS.ErrnoException).code === "ENOENT") throw err;
       try {
         const st = fs.statSync(lockPath);
         if (Date.now() - st.mtimeMs > 4000) {
@@ -143,32 +147,43 @@ function withManifestLock<T>(dir: string, fn: () => T): T {
   }
 }
 
-export function updateManifest(
+/**
+ * 锁内内核（v3 9.2 Batch 0-C）：已持有 manifest 锁的调用方（JsonlPersistence.claimRun 等）用它完成
+ * 读-合-写，避免锁内再拿同锁死锁（Atomics.wait 自等待）。终态守卫与外层 updateManifest 一致。
+ */
+export function updateManifestLocked(
   baseDir: string,
   runId: string,
   patch: Partial<RunManifest>,
   opts?: { force?: boolean },
 ): RunManifest {
   const dir = runDir(baseDir, runId);
-  return withManifestLock(dir, () => {
-    const current = readManifest(baseDir, runId);
-    if (!current) throw new Error(`manifest 不存在：${runId}`);
-    // 终态不可逆守卫（锁内原子判定）：终态后被迟到写入回翻是双写竞态，静默丢弃 status（其余字段照常合并）。
-    // 显式恢复（engine/CLI resume）传 opts.force。
-    let effectivePatch = patch;
-    if (
-      patch.status !== undefined &&
-      patch.status !== current.status &&
-      TERMINAL_STATUSES.has(current.status) &&
-      !opts?.force
-    ) {
-      const { status: _dropped, ...rest } = patch;
-      effectivePatch = rest as Partial<RunManifest>;
-    }
-    const next: RunManifest = { ...current, ...effectivePatch, updatedAt: new Date().toISOString() };
-    atomicWriteJson(path.join(dir, "manifest.json"), next);
-    return next;
-  });
+  const current = readManifest(baseDir, runId);
+  if (!current) throw new Error(`manifest 不存在：${runId}`);
+  // 终态不可逆守卫：终态后被迟到写入回翻是双写竞态，静默丢弃 status（其余字段照常合并）。
+  // 显式恢复（engine/CLI resume）传 opts.force。
+  let effectivePatch = patch;
+  if (
+    patch.status !== undefined &&
+    patch.status !== current.status &&
+    TERMINAL_STATUSES.has(current.status) &&
+    !opts?.force
+  ) {
+    const { status: _dropped, ...rest } = patch;
+    effectivePatch = rest as Partial<RunManifest>;
+  }
+  const next: RunManifest = { ...current, ...effectivePatch, updatedAt: new Date().toISOString() };
+  atomicWriteJson(path.join(dir, "manifest.json"), next);
+  return next;
+}
+
+export function updateManifest(
+  baseDir: string,
+  runId: string,
+  patch: Partial<RunManifest>,
+  opts?: { force?: boolean },
+): RunManifest {
+  return withManifestLock(runDir(baseDir, runId), () => updateManifestLocked(baseDir, runId, patch, opts));
 }
 
 export function readManifest(baseDir: string, runId: string): RunManifest | null {

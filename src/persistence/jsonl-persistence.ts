@@ -18,6 +18,8 @@ import path from "node:path";
 import {
   createManifest,
   isPidAlive,
+  updateManifestLocked,
+  withManifestLock,
   listRuns as listRunsFiles,
   readManifest,
   runDir,
@@ -61,8 +63,9 @@ export class JsonlPersistence implements WorkflowPersistence {
   }
 
   transitionRun(input: TransitionRunInput): Promise<RunManifest> {
-    // async 包装：CAS 冲突必须以 rejected Promise 暴露（同步 throw 会绕过调用方的 await/assert.rejects）
-    return Promise.resolve().then(() => this.transitionRunSync(input));
+    // async 包装：CAS 冲突必须以 rejected Promise 暴露（同步 throw 会绕过调用方的 await/assert.rejects）；
+    // 读-判-写整体进跨进程锁——CAS 判定与写入之间无窗口（与 claimRun 同款原子性）
+    return Promise.resolve().then(() => withManifestLock(runDir(this.baseDir, input.runId), () => this.transitionRunSync(input)));
   }
 
   private transitionRunSync(input: TransitionRunInput): RunManifest {
@@ -80,22 +83,34 @@ export class JsonlPersistence implements WorkflowPersistence {
         `run ${input.runId} 已是终态 ${current.status}，拒绝再次迁移（终态不可逆）`,
       );
     }
-    return updateManifest(this.baseDir, input.runId, input.patch, input.force ? { force: true } : undefined);
+    return updateManifestLocked(this.baseDir, input.runId, input.patch, input.force ? { force: true } : undefined);
   }
 
   claimRun(input: ClaimRunInput): Promise<boolean> {
-    const current = readManifest(this.baseDir, input.runId);
-    if (!current) return Promise.resolve(false);
-    // owner 占用判定 = “status 仍是 running 且进程存活”（与原 engine.resume 的 active 校验同一条件）。
-    // 不能只看 pid：in-process 引擎下 pid 就是本进程，waiting_checkpoint/interrupted 时进程存活不代表 run 被占用。
-    // ponytail: 不按 leaseUntil 判占用——JSONL 单机没有独立 Worker 来抢租约，
-    // 真正的多 Worker 租约竞争留给 SQLite Adapter（那里才有并发认领者）。
-    if (current.status === "running" && isPidAlive(current.pid)) return Promise.resolve(false);
-    updateManifest(this.baseDir, input.runId, {
-      ownerInstanceId: input.ownerInstanceId,
-      leaseUntil: input.leaseUntil,
-    });
-    return Promise.resolve(true);
+    // 不存在的 run：查询性质返回 false（不进锁——withManifestLock 对不存在目录会 ENOENT，Batch 0-C 修死循环时的定案）
+    if (!readManifest(this.baseDir, input.runId)) return Promise.resolve(false);
+    // 读-判-写整体进跨进程锁（withManifestLock）：并发 Worker 竞争同一 run 时只有先获锁者成功
+    // （契约测试"claimRun 互斥"抓出的 TOCTOU：锁外判定时两个 Worker 都读到可认领）
+    return Promise.resolve().then(() =>
+      withManifestLock(runDir(this.baseDir, input.runId), () => {
+        const current = readManifest(this.baseDir, input.runId);
+        if (!current) return false;
+        // 占用判定三条件（任一命中即不可认领）：
+        //  ① status=running 且进程存活（与原 engine.resume 的 active 校验同一条件）；
+        //    不能只看 pid：in-process 引擎下 pid 就是本进程，waiting_checkpoint/interrupted 时进程存活不代表被占用
+        //  ② 已有 owner 且租约未过期（同进程顺序竞争 / 跨进程认领的互斥标记；上批删 leaseActive 是误删，
+        //    契约测试 claimRun 互斥场景抓出：认领不改 status，无此判定则第二个认领者总成功）
+        //  ③ 不存在（createRun 缺失由 !current 兜底）
+        const leaseOwned = current.ownerInstanceId !== undefined && current.leaseUntil !== undefined && Date.parse(current.leaseUntil) > Date.now();
+        if ((current.status === "running" && isPidAlive(current.pid)) || leaseOwned) return false;
+        // 锁内必须用无锁内核：updateManifest 自身会再拿同锁 → Atomics.wait 自等待死锁
+        updateManifestLocked(this.baseDir, input.runId, {
+          ownerInstanceId: input.ownerInstanceId,
+          leaseUntil: input.leaseUntil,
+        });
+        return true;
+      }),
+    );
   }
 
   appendJournal(runId: string, entry: JournalEntry & { key: string }): Promise<void> {

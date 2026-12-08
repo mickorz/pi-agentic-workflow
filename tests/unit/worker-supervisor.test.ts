@@ -101,7 +101,8 @@ test("E05：kill -9 Worker → interrupted 不假成功（manifest 补偿 + resu
   await waitFor(() => {
     const m = readManifest(base, handle.runId);
     return !!m && m.pid !== process.pid;
-  }, 5000, "Worker ready 覆盖 pid");
+  // tsx 冷启动实测 5.1-5.3s（见 experience/engine异步化落盘竞态与worker冷启动临界.md），5000ms 预算与之重合导致偶发超时
+  }, 30_000, "Worker ready 覆盖 pid");
   const m = readManifest(base, handle.runId);
   process.kill(m.pid!, "SIGKILL");
 
@@ -232,7 +233,7 @@ test("取消升级：cancel → Worker 优雅取消 → cancelled 终态", async
   );
   const sup = makeSupervisor(base, { fakeDelayMs: 8000 });
   const handle = await sup.start({ scriptPath: script });
-  await waitFor(() => readManifest(base, handle.runId)?.pid !== process.pid, 5000, "ready");
+  await waitFor(() => readManifest(base, handle.runId)?.pid !== process.pid, 30_000, "ready");
   await sup.cancel(handle.runId);
   await assert.rejects(handle.result, /cancel|终止|abort/i);
   const m = readManifest(base, handle.runId);
