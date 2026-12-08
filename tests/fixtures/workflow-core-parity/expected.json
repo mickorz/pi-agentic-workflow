@@ -1,0 +1,16 @@
+{
+  "result": {
+    "a": "v:collect",
+    "cmds": [
+      "c1",
+      "c2"
+    ],
+    "seq": "s2(s1(undefined))",
+    "picked": "fallback-win",
+    "winner": "fast"
+  },
+  "phases": [
+    "采集",
+    "加工"
+  ]
+}
