@@ -13,10 +13,13 @@
 
 /** 单个能力的注入描述符 */
 export interface WorkflowCapability {
-  /** 注入 VM 的原语名（脚本内可见的标识符） */
+  /** 注入 VM 的原语名（脚本内可见的标识符，如 obsidianWrite） */
   name: string;
   /** 注入的值（函数 / 对象）；执行时调用 */
   value: unknown;
+  /** meta.capabilities 里声明的能力串（kebab-case，如 "obsidian-write"）；缺省 = name。
+  原语名与能力串分属两个命名空间（camelCase 标识符 vs kebab 声明串），写面能力必填 */
+  capability?: string;
   /** 写面能力：额外要求 run authorized（审批链授权）才注入 */
   write?: boolean;
   /** 无需 meta.capabilities 声明即注入（读面原语，对齐原 obsidian "全 workflow 可用"行为） */
@@ -41,12 +44,14 @@ export class WorkflowCapabilityRegistry {
   }
 
   /** 解析某次 run 应注入的 VM globals：
-   *  always 原语直接注入；其余要求声明 ∩ 注册 ∩（写面 → authorized） */
+   *  always 原语直接注入；其余要求声明串 ∩ 注册 ∩（写面 → authorized）。
+   *  声明匹配用 capability 串（缺省 name）——与 meta.capabilities 的 kebab 声明串比对，
+   *  而非原语标识符名（obsidianWrite ≠ "obsidian-write"，2026-12-08 拆包回归修复） */
   resolveForScript(scriptCapabilities: readonly string[] | undefined, authorized: boolean): Record<string, unknown> {
     const declared = new Set(scriptCapabilities ?? []);
     const globals: Record<string, unknown> = {};
     for (const c of this.capabilities.values()) {
-      if (!c.always && !declared.has(c.name)) continue;
+      if (!c.always && !declared.has(c.capability ?? c.name)) continue;
       if (c.write && !authorized) continue;
       globals[c.name] = c.value;
     }

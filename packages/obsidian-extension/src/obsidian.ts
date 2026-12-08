@@ -66,6 +66,7 @@ export function createObsidianCapabilityRegistry(options: ObsidianCapabilityOpti
     },
     {
       name: "obsidianWrite",
+      capability: "obsidian-write",
       value: createObsidianWriter({ ...obsidianExtra, cwd: options.cwd }),
       write: true,
     },

@@ -14,7 +14,7 @@
 
 import path from "node:path";
 import fs from "node:fs";
-import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory } from "@pi-agentic-workflow/core";
+import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory, type WorkflowCapabilityRegistry } from "@pi-agentic-workflow/core";
 import type { CommandExecutor } from "@pi-agentic-workflow/core";
 import type { WorkflowPersistence } from "@pi-agentic-workflow/core";
 import type { WorkflowEvent } from "@pi-agentic-workflow/core";
@@ -73,6 +73,9 @@ export interface ServiceConfig {
   runnerFactory?: RunnerFactory;
   /** v3 9.1（Batch 0-A）：宿主命令执行器（command() 原语；根层用 nodeSpawnCommandExecutor） */
   commandExecutor?: CommandExecutor;
+  /** v3 第十一章（Batch 1）：领域能力注册表（obsidian 三原语等）；缺省不注入 → 脚本无领域能力。
+   * 根层 createPiRunApplicationService 自动注入 obsidian 注册表（对齐拆包前行为） */
+  capabilities?: WorkflowCapabilityRegistry;
   /** v3 9.2：持久化实现（缺省 JSONL 文件实现——根层应用服务提供介质默认；core 无默认） */
   persistence?: WorkflowPersistence;
   /** 最大并行 Run 数（缺省 2） */
@@ -101,6 +104,7 @@ export class RunApplicationService {
       ...(config.runner ? { runner: config.runner } : {}),
       ...(config.runnerFactory ? { runnerFactory: config.runnerFactory } : {}),
       ...(config.commandExecutor ? { commandExecutor: config.commandExecutor } : {}),
+      ...(config.capabilities ? { capabilities: config.capabilities } : {}),
       persistence: config.persistence ?? new JsonlPersistence({ baseDir: this.baseDir }),
     });
     this.executor = config.supervisor ?? this.engine;

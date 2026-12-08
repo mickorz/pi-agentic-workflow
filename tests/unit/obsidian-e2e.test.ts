@@ -20,7 +20,7 @@ import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import { Dispatcher } from "../../src/dispatch/dispatcher.js";
 import { IntentRouter } from "../../src/dispatch/intent-router.js";
 import { TaskStore } from "../../src/dispatch/task-store.js";
-import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
+import { createPiRunApplicationService } from "../../src/pi-engine.js";
 import { LaunchCoordinator } from "../../src/agent-host/launch-flow.js";
 import { RunLaunchStore, RunLinkStore } from "../../src/agent-host/run-launch.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
@@ -41,7 +41,7 @@ interface Assembled {
   root: string;
   vault: string;
   ledgerRoot: string;
-  service: ReturnType<typeof createRunApplicationService>;
+  service: ReturnType<typeof createPiRunApplicationService>;
   pendingStore: PendingActionStore;
   pendingFlow: PendingActionService;
   facade: TaskControlFacade;
@@ -80,7 +80,8 @@ async function assemble(opts?: { autoApprove?: readonly string[] }): Promise<Ass
     value: { message: "P1a 验收播报：已处理" },
     sessionId: "fake-e2e",
   }));
-  const service = createRunApplicationService({ baseDir, runner });
+  // 根层工厂（与 wechat.ts 生产链同构）：自动注入 obsidian 能力注册表（拆包回归修复后覆盖生产组合链）
+  const service = createPiRunApplicationService({ baseDir, runner });
 
   // e2e 验证的是链路能力而非生产路由面：不受 registry 面收敛（enabled=false）影响，全量启用
   const loaded = WorkflowRegistry.loadFromFile(REGISTRY_FILE);

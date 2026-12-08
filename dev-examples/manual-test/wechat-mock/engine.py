@@ -107,7 +107,10 @@ class MockService:
             if route_stub:
                 cmd += ["--route-stub", str(route_stub)]
         self.log_file.write_text("", encoding="utf-8")
-        self.proc = subprocess.Popen(cmd, cwd=str(REPO), stdout=open(self.log_file, "a", encoding="utf-8"),
+        # start_new_session：服务进程组与引擎隔离（POSIX）——否则 killpg 收尾会连坐引擎自身
+        # （2026-12-08 mac 实测：场景 PASS 但引擎 SIGTERM 自杀 exit 143，stdout 契约断裂）；Windows 忽略此参，走 taskkill 分支
+        self.proc = subprocess.Popen(cmd, cwd=str(REPO), start_new_session=True,
+                                     stdout=open(self.log_file, "a", encoding="utf-8"),
                                      stderr=subprocess.STDOUT, env=env)
 
     def ready(self, timeout_s: int = 30) -> tuple[bool, str]:

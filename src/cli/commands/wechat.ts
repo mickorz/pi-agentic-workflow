@@ -26,9 +26,7 @@ import { ChatLog } from "../../gateway/wechat/chat-log.js";
 import { MockWechatClient } from "../../gateway/wechat/mock-client.js";
 import { createRouteStubLlm } from "../../gateway/wechat/route-stub.js";
 import { WechatApp } from "../../gateway/wechat-app.js";
-import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
-import { piRunnerFactory } from "../../pi-engine.js";
-import { nodeSpawnCommandExecutor } from "../../adapters/node/node-spawn-command-executor.js";
+import { createPiRunApplicationService } from "../../pi-engine.js";
 import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
 import type { RoutingLLM } from "../../dispatch/intent-router.js";
 import { wechatLogin } from "./wechat-login.js";
@@ -203,10 +201,8 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
         };
       })();
 
-  const service = createRunApplicationService({
+  const service = createPiRunApplicationService({
     baseDir: process.cwd(),
-    runnerFactory: piRunnerFactory,
-    commandExecutor: nodeSpawnCommandExecutor,
   });
   // 用户绑定（免记 wxid）：--allow-user > 已绑定文件 > 首消息自动绑定；--allow-all 关闭过滤（危险）
   const boundFile = path.join(dataDir, "bound-user.json");

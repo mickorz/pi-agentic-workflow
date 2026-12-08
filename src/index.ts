@@ -34,7 +34,7 @@ export { PersistenceConflictError } from "@pi-agentic-workflow/core";
 export { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 
 // 根聚合层兼容入口（core 去默认后的宿主默认注入）
-export { createPiWorkflowEngine, piRunnerFactory } from "./pi-engine.js";
+export { createPiWorkflowEngine, createPiRunApplicationService, piRunnerFactory } from "./pi-engine.js";
 export { NodeSpawnCommandExecutor, nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
 export type { RunnerFactory } from "@pi-agentic-workflow/core";
 
