@@ -23,7 +23,7 @@
 ## 启动（从本目录启动，cwd 即数据目录）
 
 ```bash
-cd dev-examples/wx-article
+cd packages/wx-article
 pi-workflow wechat start --registry registry.json --scripts scripts \
   --allow-user <你的wxid> --rate-max 10
 ```
@@ -34,14 +34,14 @@ pi-workflow wechat start --registry registry.json --scripts scripts \
 ## CLI 直跑（发布类当前走这里）
 
 ```bash
-cd dev-examples/wx-article
+cd packages/wx-article
 pi-workflow run scripts/wechat_md_to_draft.js --args '{"article_dir":"E:/Obsidian/文章A","cover":"E:/Obsidian/文章A/cover.png"}'
 ```
 
 ## 依赖与注意
 
 - outline 类：无外部配置依赖（collect_images 自包含）。
-- 公众号凭证已集成到本仓：`dev-examples/wx-article/.aws-article/`（config.json + presets）+ `aws.env`（均已 .gitignore，换机器需手动同步两份）；两个发布类 workflow（wechat-md-to-draft / wechat-article-publish）默认读这里（`args.config_dir` 可覆盖），不再从文章目录向上找。publish.py 定位改为脚本位置优先、文章目录兼容回退。
+- 公众号凭证已集成到本仓：`packages/wx-article/.aws-article/`（config.json + presets）+ `aws.env`（均已 .gitignore，换机器需手动同步两份）；两个发布类 workflow（wechat-md-to-draft / wechat-article-publish）默认读这里（`args.config_dir` 可覆盖），不再从文章目录向上找。publish.py 定位改为脚本位置优先、文章目录兼容回退。
 - md_to_draft：发布脚本 publish.py 依赖上述凭证；草稿箱 URL token 会过期（见脚本注释）。
 - article_publish：草稿/群发模式由 config 的 publish_method 决定（当前 draft）；force_publish=true 才提交群发。
 - vaultDir 路径在微信消息里正反斜杠均可；含空格中文需完整传递（路由参数抽取依赖样例）。

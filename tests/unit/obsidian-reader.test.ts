@@ -25,7 +25,7 @@ import { runWorkflow } from "@pi-agentic-workflow/core";
 import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
 import { makeRunner } from "../helpers/fake-runner.js";
 
-const dmDir = path.resolve("dev-examples/wx-article/scripts/draft_manager");
+const dmDir = path.resolve("packages/wx-article/scripts/draft_manager");
 const queryScript = path.join(dmDir, "vault_query.py");
 
 /** 受控子进程环境：只保留 PATH/HOME，再叠加显式覆盖（可注入 PI_VAULT_QUERY_PATH / OBSIDIAN_VAULT_ROOT） */

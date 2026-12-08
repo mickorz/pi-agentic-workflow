@@ -97,7 +97,7 @@ test(
     // （921f930 工具面收敛所致）；本 e2e 验证两阶段链路，启用策略面由 registry 契约测试覆盖。
     const execEntries: WorkflowRegistration[] = [
       ...loadRegistryJson("dev-examples/am-p0/registry.json").map((e) => ({ ...e, enabled: true, scriptPath: `dev-examples/${e.scriptPath}` })),
-      ...loadRegistryJson("dev-examples/wx-article/registry.json").map((e) => ({ ...e, enabled: true, scriptPath: `dev-examples/wx-article/${e.scriptPath}` })),
+      ...loadRegistryJson("packages/wx-article/registry.json").map((e) => ({ ...e, enabled: true, scriptPath: `packages/wx-article/${e.scriptPath}` })),
     ];
     const registry = new WorkflowRegistry(execEntries);
     const base = fs.mkdtempSync(path.join(os.tmpdir(), "ig-wx-e2e-"));

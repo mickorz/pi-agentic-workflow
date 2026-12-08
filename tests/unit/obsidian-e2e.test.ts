@@ -32,10 +32,10 @@ import { createObsidianReader } from "@pi-agentic-workflow/obsidian-extension";
 
 const execFileAsync = promisify(execFile);
 
-const QUERY = path.resolve("dev-examples/wx-article/scripts/draft_manager/vault_query.py");
-const WRITER = path.resolve("dev-examples/wx-article/scripts/draft_manager/vault_writer.py");
-const REGISTRY_FILE = path.resolve("dev-examples/wx-article/registry.json");
-const SCRIPTS_ROOT = path.resolve("dev-examples/wx-article");
+const QUERY = path.resolve("packages/wx-article/scripts/draft_manager/vault_query.py");
+const WRITER = path.resolve("packages/wx-article/scripts/draft_manager/vault_writer.py");
+const REGISTRY_FILE = path.resolve("packages/wx-article/registry.json");
+const SCRIPTS_ROOT = path.resolve("packages/wx-article");
 
 interface Assembled {
   root: string;

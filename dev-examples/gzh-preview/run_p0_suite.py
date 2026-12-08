@@ -205,7 +205,7 @@ def main() -> int:
 
         # 9. 保存后 check_state.py 仍可运行(style 新字段不破坏判定)
         r = subprocess.run(
-            [sys.executable, str(REPO / "dev-examples/wx-article/scripts/draft_manager/check_state.py"), "--article-dir", str(FIXTURE)],
+            [sys.executable, str(REPO / "packages/wx-article/scripts/draft_manager/check_state.py"), "--article-dir", str(FIXTURE)],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
         )
         out = r.stdout + r.stderr

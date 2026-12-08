@@ -24,7 +24,7 @@ VALID_KINDS = ("info", "completed", "failed", "interrupted", "receipt", "cancell
 
 
 def default_data_dir() -> Path:
-    # notify_bot.py 位于 <repo>/dev-examples/wx-article/scripts/draft_manager/，
+    # notify_bot.py 位于 <repo>/packages/wx-article/scripts/draft_manager/，
     # 服务数据目录为 <repo>/.pi-wechat
     return Path(__file__).resolve().parents[4] / ".pi-wechat"
 

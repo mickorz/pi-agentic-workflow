@@ -153,7 +153,7 @@ node image_gen/generate.mjs --article-dir <dir> --resolve-unknown <id> --from <t
 ## 测试
 
 ```bash
-cd dev-examples/wx-article/scripts/image_gen
+cd packages/wx-article/scripts/image_gen
 node --test test/executor.test.mjs        # 43 用例（A01–A15 + P15 系列 + IU 系列，~2min Windows；IU-7c 真进程 SIGINT 用例 POSIX only，Windows 显式 SKIP）
 python3 test/test_a09_recovery.py         # SIGKILL/SIGINT 恢复（~2min；Windows SKIP）
 PI_WORKFLOW_INTEGRATION=1 npx tsx --test tests/integration/article-image-wechat-e2e.test.ts  # 微信链路两阶段仿真（仓根执行）

@@ -27,7 +27,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]  # dev-examples/wx-article/scripts -> 仓库根
+REPO = Path(__file__).resolve().parents[3]  # packages/wx-article/scripts -> 仓库根
 WF = REPO / "dev-examples" / "wx-article" / "scripts" / "idea_article_write.js"
 IDEA_FILES = REPO / "dev-examples" / "wx-article" / "scripts" / "draft_manager" / "idea_files.py"
 TSTORE = REPO / "dev-examples" / "wx-article" / "scripts" / "template_store.py"

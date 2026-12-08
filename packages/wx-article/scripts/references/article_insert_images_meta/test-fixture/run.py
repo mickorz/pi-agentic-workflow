@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """insert_images.py 自检：双分支插入（一句话记住前 / 章节末尾）+ 未匹配章节 FAIL 路径。
 
-用法：python3 dev-examples/wx-article/scripts/references/article_insert_images_meta/test-fixture/run.py
+用法：python3 packages/wx-article/scripts/references/article_insert_images_meta/test-fixture/run.py
 """
 import re
 import subprocess

@@ -13,7 +13,7 @@
  * 注入链（与 obsidian-reader / vault-resolver 同款三级）：
  *  1. opts.scriptPath          —— 测试注入专用
  *  2. 环境变量 PI_VAULT_WRITER_PATH —— 唯一正式部署通道
- *  3. dev 兜底 <cwd>/dev-examples/wx-article/scripts/draft_manager/vault_writer.py
+ *  3. dev 兜底 <cwd>/packages/wx-article/scripts/draft_manager/vault_writer.py
  *
  * 访问面（§3）：本模块只被 workflow-runtime 能力门（meta.capabilities 含
  * "obsidian-write" 且运行 authorized → globals.obsidianWrite）与审批链预检引用；
@@ -30,7 +30,7 @@ export const VAULT_WRITER_ENV = "PI_VAULT_WRITER_PATH";
 
 /** dev 兜底路径（相对 cwd） */
 export const DEV_VAULT_WRITER_REL = path.join(
-  "dev-examples", "wx-article", "scripts", "draft_manager", "vault_writer.py",
+  "packages", "wx-article", "scripts", "draft_manager", "vault_writer.py",
 );
 
 /** 单次写默认超时（含 fsync；正常毫秒级） */

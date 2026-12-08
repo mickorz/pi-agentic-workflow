@@ -26,7 +26,7 @@ export const providerId = "image-use";
 export const defaultModel = "web";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-// 本模块在 <repo>/dev-examples/wx-article/scripts/image_gen/lib/providers/ 下，向上 6 层到仓库根
+// 本模块在 <repo>/packages/wx-article/scripts/image_gen/lib/providers/ 下，向上 6 层到仓库根
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "..", "..", "..", "..", "..", "..");
 const DEFAULT_SCRIPT = path.join(REPO_ROOT, "thirdparties", "image-use", "image-use");
 

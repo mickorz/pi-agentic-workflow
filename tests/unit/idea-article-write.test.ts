@@ -11,15 +11,15 @@ import { nodeSpawnCommandExecutor } from '../../src/adapters/node/node-spawn-com
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 const execFileP = promisify(execFile)
-const IDEA_FILES = path.join(repoRoot, 'dev-examples/wx-article/scripts/draft_manager/idea_files.py')
-const WRITE_SCRIPT = fs.readFileSync(path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_write.js'), 'utf-8')
-const STATUS_SCRIPT = fs.readFileSync(path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_status.js'), 'utf-8')
+const IDEA_FILES = path.join(repoRoot, 'packages/wx-article/scripts/draft_manager/idea_files.py')
+const WRITE_SCRIPT = fs.readFileSync(path.join(repoRoot, 'packages/wx-article/scripts/idea_article_write.js'), 'utf-8')
+const STATUS_SCRIPT = fs.readFileSync(path.join(repoRoot, 'packages/wx-article/scripts/idea_article_status.js'), 'utf-8')
 
 // P2（2026-12-08）：脚本已改 scriptDir 自定位后端路径——runWorkflow 必须提供脚本身份；
 // 以内容为键映射路径，零调用点改动
 const SCRIPT_PATHS = new Map<string, string>([
-  [WRITE_SCRIPT, path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_write.js')],
-  [STATUS_SCRIPT, path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_status.js')],
+  [WRITE_SCRIPT, path.join(repoRoot, 'packages/wx-article/scripts/idea_article_write.js')],
+  [STATUS_SCRIPT, path.join(repoRoot, 'packages/wx-article/scripts/idea_article_status.js')],
 ])
 
 const b64 = (s: string) => Buffer.from(s, 'utf-8').toString('base64')

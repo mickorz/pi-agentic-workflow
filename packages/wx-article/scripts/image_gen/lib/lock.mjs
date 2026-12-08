@@ -1,5 +1,5 @@
 // 文章锁（D5 方案甲，P0 T0.7 5/5 验证通过的原型转正）：
-// 与 dev-examples/wx-article/scripts/draft_manager/article_lock.py 完全同协议。
+// 与 packages/wx-article/scripts/draft_manager/article_lock.py 完全同协议。
 // 协议契约（跨语言必须一致）：
 //   1. 锁文件 = O_CREAT|O_EXCL 排他创建，内容 JSON {pid, runId, scope, acquiredAt}
 //   2. 竞争失败 → LockHeldError（携带持有者信息），绝不等待重试（调用方 [LOCKED] exit 3）

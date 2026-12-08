@@ -11,15 +11,15 @@ import { nodeSpawnCommandExecutor } from '../../src/adapters/node/node-spawn-com
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 const execFileP = promisify(execFile)
-const IDEA_FILES = path.join(repoRoot, 'dev-examples/wx-article/scripts/draft_manager/idea_files.py')
-const HANDOFF_SCRIPT = fs.readFileSync(path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_handoff.js'), 'utf-8')
-const WRITE_SCRIPT = fs.readFileSync(path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_write.js'), 'utf-8')
+const IDEA_FILES = path.join(repoRoot, 'packages/wx-article/scripts/draft_manager/idea_files.py')
+const HANDOFF_SCRIPT = fs.readFileSync(path.join(repoRoot, 'packages/wx-article/scripts/idea_article_handoff.js'), 'utf-8')
+const WRITE_SCRIPT = fs.readFileSync(path.join(repoRoot, 'packages/wx-article/scripts/idea_article_write.js'), 'utf-8')
 
 // P2（2026-12-08）：脚本已改 scriptDir 自定位后端路径——runWorkflow 必须提供脚本身份；
 // 以内容为键映射路径，零调用点改动
 const SCRIPT_PATHS = new Map<string, string>([
-  [HANDOFF_SCRIPT, path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_handoff.js')],
-  [WRITE_SCRIPT, path.join(repoRoot, 'dev-examples/wx-article/scripts/idea_article_write.js')],
+  [HANDOFF_SCRIPT, path.join(repoRoot, 'packages/wx-article/scripts/idea_article_handoff.js')],
+  [WRITE_SCRIPT, path.join(repoRoot, 'packages/wx-article/scripts/idea_article_write.js')],
 ])
 
 const b64 = (s: string) => Buffer.from(s, 'utf-8').toString('base64')
@@ -214,7 +214,7 @@ test('T20 不自动发布: 脚本无 publish 通道 / registry 无对应能力',
     assert.ok(!/freepublish|draft_add|publish\.py|article-publish|发布草稿/i.test(src.replace(/meta = \{[\s\S]*?\}/, '')), `${name} 脚本不应含发布通道调用`)
   }
   // P1.5 拆分后 idea-article-* 唯一归属 wx-article 包 registry（sandbox 源不含生产流程）
-  for (const reg of ['dev-examples/wx-article/registry.json']) {
+  for (const reg of ['packages/wx-article/registry.json']) {
     const rows = JSON.parse(fs.readFileSync(path.join(repoRoot, reg), 'utf-8'))
     const idea = rows.filter((r: { workflowId: string }) => r.workflowId.startsWith('idea-article-'))
     assert.equal(idea.length, 5, reg + ' idea-article-* 应为 5 个（start/turn/write/status/handoff）')

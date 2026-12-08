@@ -55,7 +55,7 @@ const engine = createWorkflowEngine({
 
 ## 后端脚本与解析链
 
-三个原语的执行体是 Python 脚本（仓库 `dev-examples/wx-article/scripts/draft_manager/` 下 `vault_query.py` / `vault_writer.py` / `vault_resolver.py`）。脚本定位三级链：
+三个原语的执行体是 Python 脚本（仓库 `packages/wx-article/scripts/draft_manager/` 下 `vault_query.py` / `vault_writer.py` / `vault_resolver.py`）。脚本定位三级链：
 
 1. 构造选项 `scriptPath`（显式覆盖）
 2. 环境变量 `PI_VAULT_QUERY_PATH` / `PI_VAULT_WRITER_PATH` / `PI_VAULT_RESOLVER_PATH`

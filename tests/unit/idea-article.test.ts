@@ -9,8 +9,8 @@ import { nodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-com
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
-const START_SCRIPT = "dev-examples/wx-article/scripts/idea_article_start.js";
-const TURN_SCRIPT = "dev-examples/wx-article/scripts/idea_article_turn.js";
+const START_SCRIPT = "packages/wx-article/scripts/idea_article_start.js";
+const TURN_SCRIPT = "packages/wx-article/scripts/idea_article_turn.js";
 
 const CANDIDATES = [
   { label: "A", 标题: "框架收藏家的困境", 目标读者: "AI 工具爱好者", 核心观点: "收藏≠学习", 读者收益: "识别囤积心态", 写作角度: "痛点自嘲" },

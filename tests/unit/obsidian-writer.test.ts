@@ -38,7 +38,7 @@ import { makeRunner } from "../helpers/fake-runner.js";
 import type { PendingAction } from "../../src/agent-host/types.js";
 
 const execFileAsync = promisify(execFile);
-const dmDir = path.resolve("dev-examples/wx-article/scripts/draft_manager");
+const dmDir = path.resolve("packages/wx-article/scripts/draft_manager");
 const WRITER_SCRIPT = path.join(dmDir, "vault_writer.py");
 const QUERY_SCRIPT = path.join(dmDir, "vault_query.py");
 

@@ -65,8 +65,8 @@ const PREP_SRC = [
   "console.log('fixture ready');",
 ].join("\n")
 
-const SC = "dev-examples/wx-article/scripts/sticker_cards"
-const PUBLISH = "dev-examples/wx-article/scripts/draft_manager/publish.py"
+const SC = "packages/wx-article/scripts/sticker_cards"
+const PUBLISH = "packages/wx-article/scripts/draft_manager/publish.py"
 const RENDER = "thirdparties/guizang-social-card-skill/scripts/render.mjs"
 
 // python 脚本确定性执行（node -e 探测 python + 参数数组直传）

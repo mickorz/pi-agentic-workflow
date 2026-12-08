@@ -32,7 +32,7 @@ import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
 import type { PendingAction } from "../../src/agent-host/types.js";
 
 // 测试从仓库根运行（npm test / tsx --test），与 vault-resolver.test.ts 一致用 cwd 相对定位
-const dmDir = path.resolve("dev-examples/wx-article/scripts/draft_manager");
+const dmDir = path.resolve("packages/wx-article/scripts/draft_manager");
 const FIXTURE_VAULT = path.join(dmDir, "test-fixture/vault");
 const RESOLVER_SCRIPT = path.join(dmDir, "vault_resolver.py");
 
@@ -205,7 +205,7 @@ test("审批卡：无 resolvedTarget 时不渲染目标行", () => {
 
 // ── article_inspect.js 真实文件接线（无 LLM：structured runner 回 canned 结果） ──
 const INSPECT_SCRIPT = fs.readFileSync(
-  path.resolve("dev-examples/wx-article/scripts/article_inspect.js"),
+  path.resolve("packages/wx-article/scripts/article_inspect.js"),
   "utf8",
 );
 // v3 Batch 1：vaultResolver 旧选项退役，obsidian 原语经能力注册表注入
@@ -338,7 +338,7 @@ test("registry JSON：VR 条目 required=[]+anyOfArgs+vault 通道字段齐备�
     "article-prepare": { anyOf: ["article_dir", "vault_ref", "article_name"], channel: "vault_ref" },
     "article-publish": { anyOf: ["article_dir", "vault_ref", "article_name"], channel: "vault_ref" },
   };
-  for (const file of ["dev-examples/wx-article/registry.json"]) {
+  for (const file of ["packages/wx-article/registry.json"]) {
     const { registry, issues } = WorkflowRegistry.loadFromFile(path.resolve(file));
     assert.deepEqual(issues, [], `${file} 全部条目可注册（anyOfArgs 合法）`);
     const rows = registry.all(false); // 面收敛后部分条目 enabled=false，契约断言用全量视图
@@ -360,7 +360,7 @@ const VR_ARGS = { vault_ref: "单篇", vault_ref_pinned_rel: "公众号/AI入门
 
 test("wechat_md_to_draft：vault_ref 定位 → 前置检查未就绪 early-exit", async () => {
   const script = fs.readFileSync(
-    path.resolve("dev-examples/wx-article/scripts/wechat_md_to_draft.js"),
+    path.resolve("packages/wx-article/scripts/wechat_md_to_draft.js"),
     "utf8",
   );
   const runner = {
@@ -381,7 +381,7 @@ test("wechat_md_to_draft：vault_ref 定位 → 前置检查未就绪 early-exit
 
 test("article_publish：vault_ref 定位 → 状态检查失败 early-exit（rejected，零副作用）", async () => {
   const script = fs.readFileSync(
-    path.resolve("dev-examples/wx-article/scripts/article_publish.js"),
+    path.resolve("packages/wx-article/scripts/article_publish.js"),
     "utf8",
   );
   const runner = {
@@ -403,11 +403,11 @@ test("article_publish：vault_ref 定位 → 状态检查失败 early-exit（rej
 test("article_prepare / obsidian_outline：parseWorkflowScript 可解析且定位段在首相位", async () => {
   const { parseWorkflowScript } = await import("@pi-agentic-workflow/core");
   const prepare = parseWorkflowScript(
-    fs.readFileSync(path.resolve("dev-examples/wx-article/scripts/article_prepare.js"), "utf8"),
+    fs.readFileSync(path.resolve("packages/wx-article/scripts/article_prepare.js"), "utf8"),
   );
   assert.ok(prepare.body.includes("vaultResolve"), "prepare 含 vault 定位段");
   const outline = parseWorkflowScript(
-    fs.readFileSync(path.resolve("dev-examples/wx-article/scripts/obsidian_outline.js"), "utf8"),
+    fs.readFileSync(path.resolve("packages/wx-article/scripts/obsidian_outline.js"), "utf8"),
   );
   assert.equal(outline.meta.phases?.[0]?.title, "目录定位", "outline 首相位为目录定位");
   assert.ok(outline.body.includes("vaultRef"), "outline 含 vaultRef 通道");

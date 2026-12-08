@@ -31,7 +31,7 @@
 
 ```bash
 cd /e/WorkProjects/pi-agentic-workflow
-pi-workflow run dev-examples/wx-article/scripts/article_insert_images_meta.js \
+pi-workflow run packages/wx-article/scripts/article_insert_images_meta.js \
   --args '{"article_dir":"E:/Obsidian/newsky/60_Workspace/写作/单篇/AI名词解释/从零学AI- 9 个常见 AI 术语，不懂技术也能看懂 3","skip_confirm":true}'
 ```
 
@@ -63,7 +63,7 @@ Mapping JSON 格式：
 ### 自检
 
 ```bash
-python3 dev-examples/wx-article/scripts/references/article_insert_images_meta/test-fixture/run.py
+python3 packages/wx-article/scripts/references/article_insert_images_meta/test-fixture/run.py
 ```
 
 覆盖：一句话记住前插入 / 无记住行插章节末尾 / 未匹配章节 FAIL 路径（退出码 2）/ 未匹配图不写入。

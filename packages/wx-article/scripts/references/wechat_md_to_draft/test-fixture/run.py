@@ -161,7 +161,7 @@ def main() -> int:
     else:
         SKIP_REASON = (
             f"本机未同步公众号凭证（.aws-article + aws.env，期望位于 "
-            f"{config_root or 'dev-examples/wx-article'}），不发起真实草稿创建"
+            f"{config_root or 'packages/wx-article'}），不发起真实草稿创建"
         )
 
     checks = [

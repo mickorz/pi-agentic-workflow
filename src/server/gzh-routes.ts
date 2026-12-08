@@ -1,7 +1,7 @@
 /**
  * GZH 排版工作台文章路由(T0.2,方案 V2)
  *
- * 设计:dev-docs/planning/2026-11/2026-11-03-GZH排版工作台执行方案.md 4.2/4.3
+ * 设计:dev-docs/planning/2026-11-03/2026-11-03-GZH排版工作台执行方案.md 4.2/4.3
  * 端点(Bearer 保护,由 app.ts 的 onRequest 钩子统一校验):
  *   GET  /api/gzh/articles            文章目录列表(按 md mtime 倒序,限 30)
  *   GET  /api/gzh/article?dir=<abs>   加载正文(图片引用重写为签名 URL)+ yaml 字段 + 基线哈希
@@ -12,7 +12,7 @@
  * 安全约束:
  *   - dir 必须位于 vault root 之内(resolve + realpath 双重前缀校验,防 .. 与符号链接逃逸)
  *   - 图片仅允许 <articleDir>/imgs/ 下的一级文件名(不含路径分隔符)
- *   - 锁协议与 dev-examples/wx-article/scripts/draft_manager/article_lock.py 完全同格式,
+ *   - 锁协议与 packages/wx-article/scripts/draft_manager/article_lock.py 完全同格式,
  *     Python 侧与 Node 侧互拍可解锁;不重新发明锁文件格式
  */
 import crypto from "node:crypto";

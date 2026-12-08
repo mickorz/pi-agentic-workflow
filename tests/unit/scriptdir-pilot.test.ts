@@ -16,7 +16,7 @@ import { nodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-com
 import { makeRunner } from "../helpers/fake-runner.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
-const START_SCRIPT = "dev-examples/wx-article/scripts/idea_article_start.js";
+const START_SCRIPT = "packages/wx-article/scripts/idea_article_start.js";
 
 const CANDIDATES = [
   { label: "A", 标题: "甲方向", 目标读者: "读者甲", 核心观点: "观点甲", 读者收益: "收益甲", 写作角度: "角度甲" },

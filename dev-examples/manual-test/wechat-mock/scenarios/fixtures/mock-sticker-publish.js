@@ -42,7 +42,7 @@ const r = spawnSync(py, [...prefix, publishPath, '--article-dir', artDir, '--xia
 fs.writeFileSync(outFile, 'exit=' + r.status + '\\n' + (r.stdout || '') + (r.stderr || ''));
 process.exit(r.status === 0 ? 0 : 1);
 `,
-    "dev-examples/wx-article/scripts/draft_manager/publish.py",
+    "packages/wx-article/scripts/draft_manager/publish.py",
     String(args.articleDir),
     String(args.articleDir) + "/_wxmockcfg",
     String(args.outFile)],

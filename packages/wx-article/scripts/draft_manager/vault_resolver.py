@@ -73,7 +73,7 @@ def load_config() -> dict:
     """发现 .aws-article/config.json：cwd 向上找优先，脚本位置向上找兑底。
 
     兑底对齐 check_state.py 约定（find_config_root(Path(__file__).parent)）：
-    网关 cwd=仓库根时，wx-article 配置根（dev-examples/wx-article/.aws-article/）
+    网关 cwd=仓库根时，wx-article 配置根（packages/wx-article/.aws-article/）
     在 cwd 的子目录里，仅向上找会漏；脚本自身位置向上找必中。
     """
     for start in (Path.cwd(), Path(__file__).resolve().parent):

@@ -6,7 +6,7 @@ export const meta = {
 // args: { topic: string }  模式由 topic 关键词驱动：
 //   含"部分"→partial / 含"不足"→starve / 含"越界"→escape / 含"确认"→confirm / 其余→ok（幂等用同 topic 重发）
 // 产物：outFile = 每步 store stdout 摘要，供场景断言
-const STORE = 'dev-examples/wx-article/scripts/market_analysis_store.py'
+const STORE = 'packages/wx-article/scripts/market_analysis_store.py'
 const root = String(args.root)
 const outFile = String(args.outFile)
 const topic = String(args.topic || 'mock主题')

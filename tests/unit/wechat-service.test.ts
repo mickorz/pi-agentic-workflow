@@ -157,7 +157,7 @@ test("writeEcosystemConfig：--registry/--scripts 显式值被归一为绝对路
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "p0b-wcfg-"));
   const { configPath } = writeEcosystemConfig(
     tmp,
-    ["--registry", "dev-examples/wx-article/registry.json", "--data", tmp, "--rate-max", "10"],
+    ["--registry", "packages/wx-article/registry.json", "--data", tmp, "--rate-max", "10"],
     path.resolve("."),
   );
   assert.ok(configPath);

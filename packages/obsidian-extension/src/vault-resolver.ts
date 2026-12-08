@@ -9,7 +9,7 @@
  * Resolver 脚本路径注入链（三级，按序，#14）：
  *  1. opts.scriptPath      —— 测试注入专用（显式最高优先）
  *  2. 环境变量 PI_VAULT_RESOLVER_PATH —— 唯一正式部署通道（CLI / 微信服务 / 恢复执行统一走宿主环境）
- *  3. dev 兜底 <cwd>/dev-examples/wx-article/scripts/draft_manager/vault_resolver.py —— 仓库内开发
+ *  3. dev 兜底 <cwd>/packages/wx-article/scripts/draft_manager/vault_resolver.py —— 仓库内开发
  * 三级落空 → 明确报错并指引设置 PI_VAULT_RESOLVER_PATH（不假定 cwd 是 Git 仓库根）。
  *
  * 错误语义：
@@ -30,7 +30,7 @@ export const VAULT_RESOLVER_ENV = "PI_VAULT_RESOLVER_PATH";
 
 /** dev 兜底路径（相对 cwd；仅仓库内开发时可达） */
 export const DEV_VAULT_RESOLVER_REL = path.join(
-  "dev-examples", "wx-article", "scripts", "draft_manager", "vault_resolver.py",
+  "packages", "wx-article", "scripts", "draft_manager", "vault_resolver.py",
 );
 
 /** 单次解析默认超时（resolver 为纯 stdlib 快速脚本） */

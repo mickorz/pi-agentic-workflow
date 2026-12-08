@@ -25,11 +25,11 @@ import type { PendingAction } from "../../src/agent-host/types.js";
 
 const execFileAsync = promisify(execFile);
 
-const SCRIPTS = path.resolve("dev-examples/wx-article/scripts");
+const SCRIPTS = path.resolve("packages/wx-article/scripts");
 // P1.5（2026-12-08）registry 拆分后：obsidian 三流程只存在于 wx-article 包 registry（scriptPath 相对包根）；
 // am-p0 瘦身为 sandbox 源（translate/long-demo/write-demo/videodigest-extract 4 条，scriptPath 相对 dev-examples）
 const REGISTRIES = [
-  { path: path.resolve("dev-examples/wx-article/registry.json"), prefix: "scripts/" },
+  { path: path.resolve("packages/wx-article/registry.json"), prefix: "scripts/" },
   { path: path.resolve("dev-examples/am-p0/registry.json"), prefix: "" },
 ];
 
@@ -129,7 +129,7 @@ test("端到端：registry 实条目 → facade 预检 → 审批卡渲染（操
       pending,
       runLinks: {} as never,
       vaultQuery: {
-        scriptPath: path.resolve("dev-examples/wx-article/scripts/draft_manager/vault_query.py"),
+        scriptPath: path.resolve("packages/wx-article/scripts/draft_manager/vault_query.py"),
         vaultRoot: vault,
         env: { PATH: process.env.PATH ?? "/usr/bin:/bin", HOME: process.env.HOME ?? os.homedir() },
       },

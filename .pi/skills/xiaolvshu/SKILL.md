@@ -11,7 +11,7 @@ description_zh: 素材到成套卡片、审图、newspic 入草稿箱的小绿�
 
 **先读两份**：① `references/pitfalls.md`——踩坑清单是地基，规划/制作/审图/发布的"必须避免"都在那；② 仓库根 `preference.md`——用户偏好登记册，流程中每次可复用的拍板（钩子风格、断行偏好、发布时机）当场登记并 commit。
 
-分层职责：本 skill 管**规范、审批与救火**；确定性编排走 `sticker-cards` workflow；具体生产与发布由 `dev-examples/wx-article/scripts/sticker_cards/` 脚本族执行。本 skill 不重复脚本实现。
+分层职责：本 skill 管**规范、审批与救火**；确定性编排走 `sticker-cards` workflow；具体生产与发布由 `packages/wx-article/scripts/sticker_cards/` 脚本族执行。本 skill 不重复脚本实现。
 
 ## 流程总览
 
@@ -68,7 +68,7 @@ python3 "$S" report --vault-root "<vault>/60_Workspace/写作/单篇"
 
 注意：ai-image 页规划时即预写确定性产物路径 `_cards/assets/ai-{no:02d}.png`（ASSET_FMT 页号确定，生成后即就位，build 阶段校验必须有）；生图后如需标题排版，用 chrome canvas 补排（pitfalls #21 同源技法，AI 直写中文不可靠）
 
-**发布索引互引（2026-11-25 新增）**：规划前先跑 `python dev-examples/wx-article/scripts/publish_ledger.py list --article-dir <dir>` 查发布历史；配文与发表时对同类型历史内容互相引用话题标签（如"AI做游戏"系列互相提及）。类型标签随内容定，可自创新词（现有：AI做游戏 / 开源项目 / Claude Code / AI行业动态 / 核实）。
+**发布索引互引（2026-11-25 新增）**：规划前先跑 `python packages/wx-article/scripts/publish_ledger.py list --article-dir <dir>` 查发布历史；配文与发表时对同类型历史内容互相引用话题标签（如"AI做游戏"系列互相提及）。类型标签随内容定，可自创新词（现有：AI做游戏 / 开源项目 / Claude Code / AI行业动态 / 核实）。
 
 **输入两种（2026-11-12 新增 GitHub 链接）**：
 
@@ -135,7 +135,7 @@ pages.json（schema v2）硬约束，`validate_pages.py` 会拦：
 **路径一（首选）：workflow 一键。**
 
 ```bash
-pi-workflow run dev-examples/wx-article/scripts/wechat_sticker_cards.js \
+pi-workflow run packages/wx-article/scripts/wechat_sticker_cards.js \
   --args '{"article_dir":"<文章目录绝对路径>","shots_dir":"<截图目录>","count":7,"style_mode":"editorial","publish_method":"draft"}'
 ```
 
@@ -148,7 +148,7 @@ checkpoint 语义：带 `--non-interactive` 时人工门进入等待态（退出
 **路径二（部分重做/断点）：手动驱动脚本族。** 全部在仓库根执行：
 
 ```bash
-SC=dev-examples/wx-article/scripts/sticker_cards
+SC=packages/wx-article/scripts/sticker_cards
 C=<文章目录>/_cards
 python $SC/validate_pages.py  --pages $C/pages.json --cards-root <文章目录>     # schema 门
 python $SC/build_html.py      --pages $C/pages.json --out $C/index.html --cards-root <文章目录>
@@ -196,7 +196,7 @@ python $SC/publish_sticker_cards.py ... --execute --approval <64位指纹>
 - 执行语义：同 hash 且已入箱 -> draft/get 核对后直接复用不重发；hash 变（改标题/配文/换图）-> **draft_update 原地更新**（media_id 不变，已真机验证）；旧草稿已删/已发表（40007）-> 自动重置状态，重跑即新建；网络不确定 -> UNKNOWN pending 保护，人工核对后 `--resolve-media-id <id>` 或 `--clear-pending` 恢复，**禁止盲目自动重试**
 - 成功字面量：`[5] DRAFT OK media_id=...` + `=== ALL DONE draft_media_id=... ===`
 - 发布后：到公众号后台**手动发表**（newspic 无 freepublish，通道显式拒绝自动发表）；后台若给草稿设了定时发布会被锁（errcode 53407），先取消定时才能再 update
-- **发布登记（2026-11-25 新增，D 成功即登记，发表确认后补 types 亦可）**：跑 `python dev-examples/wx-article/scripts/publish_ledger.py add --article-dir <dir> --title "<标题>" --kind sticker --types "<类型1,类型2>" --media-id <draft_media_id>`，登记进 `<vault>/60_Workspace/写作/单篇/发布索引.json`；类型标签随内容定可自创新词（现有词表见 A 节），查询用 `... list [--type <类型>]`——后续同类型发布时互相引用话题标签
+- **发布登记（2026-11-25 新增，D 成功即登记，发表确认后补 types 亦可）**：跑 `python packages/wx-article/scripts/publish_ledger.py add --article-dir <dir> --title "<标题>" --kind sticker --types "<类型1,类型2>" --media-id <draft_media_id>`，登记进 `<vault>/60_Workspace/写作/单篇/发布索引.json`；类型标签随内容定可自创新词（现有词表见 A 节），查询用 `... list [--type <类型>]`——后续同类型发布时互相引用话题标签
 
 ## 断点续跑与救火
 

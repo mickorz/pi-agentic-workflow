@@ -12,7 +12,7 @@
  * 与 vault-resolver.ts 同款注入链（三级，按序）：
  *  1. opts.scriptPath      —— 测试注入专用（显式最高优先）
  *  2. 环境变量 PI_VAULT_QUERY_PATH —— 唯一正式部署通道
- *  3. dev 兜底 <cwd>/dev-examples/wx-article/scripts/draft_manager/vault_query.py
+ *  3. dev 兜底 <cwd>/packages/wx-article/scripts/draft_manager/vault_query.py
  *
  * 错误语义（与 vault-resolver 一致，语义/配置严格分离）：
  *  - 找不到脚本 / 找不到 python → throw（配置类结构性错误）
@@ -32,7 +32,7 @@ export const VAULT_QUERY_ENV = "PI_VAULT_QUERY_PATH";
 
 /** dev 兜底路径（相对 cwd；仅仓库内开发时可达） */
 export const DEV_VAULT_QUERY_REL = path.join(
-  "dev-examples", "wx-article", "scripts", "draft_manager", "vault_query.py",
+  "packages", "wx-article", "scripts", "draft_manager", "vault_query.py",
 );
 
 /** 单次查询默认超时（扫描预算缺省 10s + 余量） */
