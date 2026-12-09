@@ -1,0 +1,2 @@
+{"outboxId":"ob-11f9c1ac","userId":"mock-user","kind":"info","text":"未注册或不支持的流程：mock-sticker-cards","status":"pending","attempts":0,"createdAt":"2026-11-06T05:47:19.282Z"}
+{"outboxId":"ob-11f9c1ac","userId":"mock-user","kind":"info","text":"未注册或不支持的流程：mock-sticker-cards","status":"sent","attempts":0,"createdAt":"2026-11-06T05:47:19.282Z","sentAt":"2026-11-06T05:47:19.286Z"}

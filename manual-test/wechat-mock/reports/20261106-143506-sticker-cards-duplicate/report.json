@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards-duplicate",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-143506-sticker-cards-duplicate",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "S1",
+      "name": "sticker-cards-duplicate",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{runDir}/work/sc-dup-out.txt\"], \"assertFileContains\": {\"file\": \"{runDir}/work/sc-dup-out.txt\", \"contains\": \"markers=BUILD,RENDER,NORMALIZE,APPR",
+      "actual": "断言全过"
+    }
+  ]
+}

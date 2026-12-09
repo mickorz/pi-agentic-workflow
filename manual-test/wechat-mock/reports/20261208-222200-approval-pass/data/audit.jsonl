@@ -1,0 +1,2 @@
+{"auditId":"au-babf74a7","at":"2026-12-08T14:22:24.117Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"7078e331-062f-4946-b978-21b883a013fc","conversationId":"01a25608-7633-7014-85f1-f53a26b0dc2b"},"outcome":"ok","detail":"reply=`mock-effect` 是 external-side-effect 风险级流程，已受理授权请求：\n\n- **流程* tokens=8143"}
+{"auditId":"au-ea0c0b5a","at":"2026-12-08T14:22:24.782Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-50ba0b6e","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

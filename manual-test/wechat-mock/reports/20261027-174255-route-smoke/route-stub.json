@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "ifPromptContains": [
+        "回显测试",
+        "mock-echo"
+      ],
+      "reply": "{\"intent\":\"execute_workflow\",\"action\":\"start_execution\",\"workflowId\":\"mock-echo\",\"args\":{\"marker\":\"r1-marker\",\"outFile\":\"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261027-174255-route-smoke/work/r1-out.json\"},\"missingFields\":[],\"reason\":\"wx-mock R1\",\"confidence\":0.99}"
+    }
+  ]
+}

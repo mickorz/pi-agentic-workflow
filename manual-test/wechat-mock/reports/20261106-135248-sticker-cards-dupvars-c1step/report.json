@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards-dupvars-c1step",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-135248-sticker-cards-dupvars-c1step",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "C1",
+      "name": "卡片化全链：build→render→normalize→审图→verify→发布 DRAFTED",
+      "ok": false,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{outFileFull}\"], \"assertFileContains\": {\"file\": \"{outFileFull}\", \"contains\": \"markers=BUILD,RENDER,NORMALIZE,APPROVED,VERIFY,FP,PUBLISH-DRAFTED",
+      "actual": "产物缺失 {outFileFull}; {outFileFull} 应包含 'markers=BUILD,RENDER,NORMALIZE,APPROVED,VERIFY,FP,PUBLISH-DRAFTED'，实际: "
+    }
+  ]
+}

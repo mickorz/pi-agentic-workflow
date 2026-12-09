@@ -1,0 +1,33 @@
+{
+ "counter": 1,
+ "drafts": {
+  "mock-post-66d055785aa1": {
+   "article_type": "newspic",
+   "title": "小绿书WXMOCK",
+   "content": "gate B 配文",
+   "image_media_ids": [
+    "mock-thumb-d0a8995ec1ad",
+    "mock-thumb-e62e3ef032d5"
+   ],
+   "appid": "wxmock",
+   "deleted": false
+  }
+ },
+ "calls": [
+  {
+   "op": "add_material",
+   "appid": "wxmock",
+   "at": 1793871467.908448
+  },
+  {
+   "op": "add_material",
+   "appid": "wxmock",
+   "at": 1793871467.9111493
+  },
+  {
+   "op": "image_post_add",
+   "appid": "wxmock",
+   "at": 1793871467.9138274
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "execution-failure",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-183210-execution-failure",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "E2",
+      "name": "执行失败：Run failed 且错误信息含注入原因",
+      "ok": true,
+      "stage": "assert",
+      "expected": "\"\"",
+      "actual": "断言全过"
+    }
+  ]
+}

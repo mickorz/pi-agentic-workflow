@@ -1,0 +1,16 @@
+{
+  "scenario": "execution-success",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261208-221252-execution-success",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "E1",
+      "name": "执行成功：Run completed 且产物存在",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{outFile}\"], \"assertFileContains\": {\"file\": \"{outFile}\", \"contains\": \"e1-artifact\"}}",
+      "actual": "断言全过"
+    }
+  ]
+}

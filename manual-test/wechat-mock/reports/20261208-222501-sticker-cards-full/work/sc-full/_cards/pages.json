@@ -1,0 +1,34 @@
+{
+ "schema_version": 2,
+ "style_mode": "editorial",
+ "theme": "ink-classic",
+ "title": "WXMOCK 小绿书",
+ "content": "Gate B 确定性全链配文。",
+ "pages": [
+  {
+   "no": 1,
+   "role": "cover",
+   "source": "html",
+   "layout": "cover-hook",
+   "copy": {
+    "title": "卡片化全链",
+    "points": [
+     "构建",
+     "审图",
+     "发布"
+    ]
+   },
+   "emphasis": "确定性构建"
+  },
+  {
+   "no": 2,
+   "role": "point",
+   "source": "html",
+   "layout": "text-card",
+   "copy": {
+    "title": "第二页观点",
+    "body": "渲染与验收全部确定性完成。"
+   }
+  }
+ ]
+}

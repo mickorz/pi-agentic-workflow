@@ -1,0 +1,2 @@
+{"auditId":"au-04d5d02b","at":"2026-12-08T14:12:08.701Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"f4ce7e24-7bc0-441e-8afc-54b1e7987e7f","conversationId":"01a255ff-08e7-70e2-90c0-7161419cee8a"},"outcome":"ok","detail":"reply=`mock-effect` 是**外部副作用**类流程（批准后落盘产物），已受理为待审批操作：\n\n- **actionI tokens=8098"}
+{"auditId":"au-5feb368e","at":"2026-12-08T14:12:08.709Z","actor":"mock-user","action":"am.pending.reject","target":{"actionId":"pa-bbb75dd9","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

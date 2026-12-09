@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1793941091024-0","toUserId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-3e5f4940）","at":"2026-11-06T04:58:11.024Z"}
+{"outboxId":"ob-mock-1793941095707-1","toUserId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-3e5f4940）：\nReferenceError: require is not defined。可发「进度如何 tb…」查看详情。","at":"2026-11-06T04:58:15.707Z"}

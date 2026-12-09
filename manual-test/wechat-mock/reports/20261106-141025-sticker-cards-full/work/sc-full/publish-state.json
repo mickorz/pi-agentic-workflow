@@ -1,0 +1,20 @@
+{
+  "articleId": "sc-full",
+  "articlePath": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-141025-sticker-cards-full\\work\\sc-full",
+  "accounts": {
+    "wxmock": {
+      "status": "drafted",
+      "draftMediaId": "mock-post-0cf3117561c1",
+      "thumbMediaId": null,
+      "thumbHash": null,
+      "contentHash": "4d954d0261f42be9843f5195b204c39e777df1f7ff26557100b9c1da2d7e980e",
+      "updatedAt": "2026-11-06 14:10:45",
+      "pendingOperation": null,
+      "kind": "sticker",
+      "imageMediaIds": [
+        "mock-thumb-5d1e4509ca92",
+        "mock-thumb-976ddec6f91c"
+      ]
+    }
+  }
+}

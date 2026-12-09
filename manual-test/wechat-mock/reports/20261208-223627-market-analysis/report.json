@@ -1,0 +1,56 @@
+{
+  "scenario": "market-analysis",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261208-223627-market-analysis",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "S1",
+      "name": "正常完成：begin→report→READY",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{s1}\"], \"assertFileContains\": {\"file\": \"{s1}\", \"contains\": \"report OK\"}}",
+      "actual": "断言全过"
+    },
+    {
+      "caseId": "S2",
+      "name": "重复任务：幂等命中不重跑",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{s2}\"], \"assertFileContains\": {\"file\": \"{s2}\", \"contains\": \"已分析过\"}}",
+      "actual": "断言全过"
+    },
+    {
+      "caseId": "S3",
+      "name": "浏览器不可用降级：partial_coverage 标注",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{s3}\"], \"assertFileContains\": {\"file\": \"{s3}\", \"contains\": \"partial\"}}",
+      "actual": "断言全过"
+    },
+    {
+      "caseId": "S4",
+      "name": "样本不足：RESEARCH_FAILED",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{s4}\"], \"assertFileContains\": {\"file\": \"{s4}\", \"contains\": \"true\"}}",
+      "actual": "断言全过"
+    },
+    {
+      "caseId": "S5",
+      "name": "写入异常：路径越界拦截",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{s5}\"], \"assertFileContains\": {\"file\": \"{s5}\", \"contains\": \"越界拦截 OK\"}}",
+      "actual": "断言全过"
+    },
+    {
+      "caseId": "S6",
+      "name": "READY 后确认：confirm 方向→CONFIRMED",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{s6}\"], \"assertFileContains\": {\"file\": \"{s6}\", \"contains\": \"confirm OK\"}}",
+      "actual": "断言全过"
+    }
+  ]
+}

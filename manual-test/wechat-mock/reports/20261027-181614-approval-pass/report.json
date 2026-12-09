@@ -1,0 +1,16 @@
+{
+  "scenario": "approval-pass",
+  "mode": "integration",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-181614-approval-pass",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "A1",
+      "name": "授权通过：审批卡 → 显式批准（workflowId+锚点）→ 执行落盘",
+      "ok": false,
+      "stage": "assert",
+      "expected": "[\"{outFile}\"]",
+      "actual": "产物不应存在却存在 E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-181614-approval-pass\\work\\a1-out.txt"
+    }
+  ]
+}

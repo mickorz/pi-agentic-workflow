@@ -1,0 +1,3 @@
+{"outboxId":"ob-mock-1793105204888-0","toUserId":"mock-user","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-1b7858f6\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","at":"2026-10-27T12:46:44.888Z"}
+{"outboxId":"ob-mock-1793105209847-1","toUserId":"mock-user","text":"`mock-effect` 是高风险流程（external-side-effect），需要你明确批准才能执行。\n\n- **actionId**: `pa-1b7858f6`\n- **参数**：\n  - outFile: `.../reports/20261027-204546-approval-pass/work/a1-out.txt`\n  - anchor: `a1-anchor`\n\n批准后我将立即执行并跟踪任务结果。","at":"2026-10-27T12:46:49.847Z"}
+{"outboxId":"ob-mock-1793105210226-2","toUserId":"mock-user","text":"✅ 已批准并启动「mock-effect」（任务 tb-6d9ff01e，runId run-mvqojmuz-ojlg）。可发「进度」查询。","at":"2026-10-27T12:46:50.226Z"}

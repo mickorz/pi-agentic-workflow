@@ -1,0 +1,2 @@
+{"outboxId":"ob-921cb5d4","userId":"mock-user","kind":"info","text":"已启动 mock-sticker-cards（任务 tb-ee7be5a6）","runId":"run-mw4i6rao-8ky8","taskBindingId":"tb-ee7be5a6","status":"pending","attempts":0,"createdAt":"2026-11-06T04:57:38.026Z"}
+{"outboxId":"ob-921cb5d4","userId":"mock-user","kind":"info","text":"已启动 mock-sticker-cards（任务 tb-ee7be5a6）","runId":"run-mw4i6rao-8ky8","taskBindingId":"tb-ee7be5a6","status":"sent","attempts":0,"createdAt":"2026-11-06T04:57:38.026Z","sentAt":"2026-11-06T04:57:38.034Z"}

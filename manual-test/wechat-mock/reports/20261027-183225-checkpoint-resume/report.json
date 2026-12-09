@@ -1,0 +1,40 @@
+{
+  "scenario": "checkpoint-resume",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-183225-checkpoint-resume",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "X1a",
+      "name": "发起慢任务并等待进入长眠段",
+      "ok": true,
+      "stage": "assert",
+      "expected": "\"\"",
+      "actual": "断言全过"
+    },
+    {
+      "caseId": "X1b",
+      "name": "中途 kill（模拟崩溃）",
+      "ok": true,
+      "stage": "expect",
+      "expected": "",
+      "actual": ""
+    },
+    {
+      "caseId": "X1c",
+      "name": "重启服务（stale 锁接管）",
+      "ok": true,
+      "stage": "expect",
+      "expected": "",
+      "actual": ""
+    },
+    {
+      "caseId": "X1d",
+      "name": "pi-workflow resume 恢复：journal 回放不重执行 marker，终态文件落盘",
+      "ok": true,
+      "stage": "resume",
+      "expected": "resume run-mvqjqyjp-fdq1 重放/续跑完成",
+      "actual": "fdq1，journal 回放 3 节点）\n   agents: 0，耗时: 11.4s\n   - [ok] node -e require('fs').appendFileSync(process.argv[1], 'm1\\n'（journal 回放）\n   - [ok] ping -n 12 127.0.0.1\n   - [ok] node -e require('fs').writeFileSync(process.argv[1], 'done')\n   日志（最近 20 条）：\n     mock-slow 完成\n恢复 run-mvqjqyjp-fdq1：journal 1 条可回放\n"
+    }
+  ]
+}

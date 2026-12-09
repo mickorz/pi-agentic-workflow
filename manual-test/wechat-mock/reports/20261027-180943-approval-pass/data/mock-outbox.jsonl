@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1793095834285-0","toUserId":"mock-user","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-11a79cbb\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","at":"2026-10-27T10:10:34.285Z"}
+{"outboxId":"ob-mock-1793095866434-1","toUserId":"mock-user","text":"仍处于待批准状态（`actionId: pa-11a79cbb`）——系统要求你在聊天中**明确批准**，我无法代替你授权。\n\n请回复确认（例如「批准」或「确认执行 pa-11a79cbb」），批准后我将重新提交该流程执行。参数保持不变：\n\n- `outFile`: `E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261027-180943-approval-pass/work/a1-out.txt`\n- `anchor`: `a1-anchor`","at":"2026-10-27T10:11:06.434Z"}

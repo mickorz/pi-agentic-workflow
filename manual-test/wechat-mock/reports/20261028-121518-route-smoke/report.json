@@ -1,0 +1,16 @@
+{
+  "scenario": "route-smoke",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261028-121518-route-smoke",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "R1",
+      "name": "路由识别：消息命中 mock-echo 并完成",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFileContains\": {\"file\": \"{outFile}\", \"contains\": \"r1-marker\"}}",
+      "actual": "断言全过"
+    }
+  ]
+}

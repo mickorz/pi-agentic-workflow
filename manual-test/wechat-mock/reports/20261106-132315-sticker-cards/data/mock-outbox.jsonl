@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1793942599238-0","toUserId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-b4797f94）","at":"2026-11-06T05:23:19.238Z"}
+{"outboxId":"ob-mock-1793942608953-1","toUserId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-b4797f94）：\nError: verify failed: K] 页 01 manifest 一致 [OK] 页 02 尺寸 1080x1440 [OK] 页 02 manifest 一致 [FAIL] 审核状态全部非 PENDING_REVIEW [OK] 审核未过期（审核后产物未变化） 汇总 OK=9 FAIL=1 failed: 审核状态全部非 PENDING_REVIEW === CARDS VERIFY FAILED ===。可发「进度如何 tb…」查看详情。","at":"2026-11-06T05:23:28.953Z"}

@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards-dup-only",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-134715-sticker-cards-dup-only",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "C2",
+      "name": "重复发布防护：CONSUMED 授权重复 execute 被拒（不产生重复草稿）",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"taskCompleted\", \"workflowId\": \"mock-sticker-cards\", \"timeoutSec\": 300}",
+      "actual": "[DIAG] 等待 300s 超时\nbot最后回复: 未注册或不支持的流程：mock-sticker-cards\n服务日志尾:  / [绑定] 已自动绑定用户：mock-user（写入 E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-134715-sticker-cards-dup-only\\data\\bound-user.json；后续重启免重新绑定，换人可删除该文件） / [route-stub] 命中规则: gatbdup"
+    }
+  ]
+}

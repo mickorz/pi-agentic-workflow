@@ -1,0 +1,19 @@
+{
+  "analysisId": "MA-20261208-002",
+  "topic": "mock部分覆盖主题",
+  "topic_key": "mock部分覆盖主题",
+  "status": "RESEARCH_READY",
+  "created_at": "2026-12-08T22:21:46",
+  "coverage": {
+    "小红书": {
+      "ok": false,
+      "error": "浏览器不可用"
+    },
+    "公众号": {
+      "ok": true,
+      "count": 3
+    }
+  },
+  "report_rel": "60_Workspace/写作/市场分析/20261208-mock部分覆盖主题.md",
+  "samples_total": 3
+}

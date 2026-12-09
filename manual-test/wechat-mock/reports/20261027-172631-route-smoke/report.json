@@ -1,0 +1,16 @@
+{
+  "scenario": "route-smoke",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-172631-route-smoke",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "R1",
+      "name": "路由识别：消息命中 mock-echo 并完成",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"taskCompleted\", \"workflowId\": \"mock-echo\", \"timeoutSec\": 180}",
+      "actual": "[DIAG] 等待 180s 超时\n服务日志尾: 用户绑定：未绑定（首条消息发送者将自动绑定为唯一授权用户） / 任务指令：任务列表 / 进度如何 / 取消任务 / 恢复任务 / 批准 / 拒绝 / Ctrl-C 仅停止 Bot（运行中任务不受影响，可用 pi-workflow resume <runId> 恢复）"
+    }
+  ]
+}

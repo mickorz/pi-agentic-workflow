@@ -1,0 +1,1 @@
+{"auditId":"au-4a16fca6","at":"2026-10-27T09:33:38.356Z","actor":"mock-user","action":"intent.route","target":{},"outcome":"rejected","detail":"ServiceError: 脚本不存在：E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-173332-route-smoke\\mock-echo.js"}

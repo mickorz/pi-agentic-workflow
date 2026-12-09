@@ -1,0 +1,1 @@
+{"auditId":"au-1452c1ea","at":"2026-10-27T10:02:32.445Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"7b3670e1-3815-46d3-a948-b893bb7209b7","conversationId":"01a17cce-ca65-770d-9ff1-ae5c30004422"},"outcome":"ok","detail":"reply=流程已受理，但 `mock-effect` 是**外部副作用**级流程，需要你在聊天中明确批准后才会执行：\n\n- **a tokens=6276"}

@@ -1,0 +1,1 @@
+{"auditId":"au-922a7982","at":"2026-10-27T09:45:21.292Z","actor":"mock-user","action":"intent.route","target":{},"outcome":"rejected","detail":"NOT_AUTHORIZED: 流程 mock-effect 风险等级为 external-side-effect，需要执行前显式授权（不允许先启动后确认）"}

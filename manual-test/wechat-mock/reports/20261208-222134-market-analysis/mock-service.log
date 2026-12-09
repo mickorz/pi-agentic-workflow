@@ -1,0 +1,12 @@
+wechat-dispatch 已启动（routing-mode=legacy，registry=7 个流程，scripts=E:\WorkProjects\pi-agentic-workflow\dev-examples\manual-test\wechat-mock\scenarios\fixtures，data=E:\WorkProjects\pi-agentic-workflow\dev-examples\manual-test\wechat-mock\reports\20261208-222134-market-analysis\data，client=MOCK）
+用户绑定：未绑定（首条消息发送者将自动绑定为唯一授权用户）
+任务指令：任务列表 / 进度如何 / 取消任务 / 恢复任务 / 批准 / 拒绝
+Ctrl-C 仅停止 Bot（运行中任务不受影响，可用 pi-workflow resume <runId> 恢复）
+
+[绑定] 已自动绑定用户：mock-user（写入 E:\WorkProjects\pi-agentic-workflow\dev-examples\manual-test\wechat-mock\reports\20261208-222134-market-analysis\data\bound-user.json；后续重启免重新绑定，换人可删除该文件）
+[route-stub] 命中规则: mock正常
+[route-stub] 命中规则: mock幂等
+[route-stub] 命中规则: mock部分
+[route-stub] 命中规则: 样本不足
+[route-stub] 命中规则: mock越界
+[route-stub] 命中规则: mock确认

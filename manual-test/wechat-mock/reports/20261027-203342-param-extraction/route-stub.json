@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "ifPromptContains": [
+        "mockecho",
+        "mock-echo"
+      ],
+      "reply": "{\"intent\":\"execute_workflow\",\"action\":\"start_execution\",\"workflowId\":\"mock-echo\",\"args\":{\"marker\":\"p3-marker-1793104422\",\"outFile\":\"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261027-203342-param-extraction/work/p3-out.json\"},\"missingFields\":[],\"reason\":\"wx-mock R3\",\"confidence\":0.99}"
+    }
+  ]
+}

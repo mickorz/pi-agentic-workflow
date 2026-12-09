@@ -1,0 +1,2 @@
+{"auditId":"au-c04b52b2","at":"2026-10-27T12:46:49.817Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"afb10ca1-95b9-4b13-90bc-449d6f6175fe","conversationId":"01a17d65-5ff7-7675-a5b5-257b068d1dce"},"outcome":"ok","detail":"reply=`mock-effect` 是高风险流程（external-side-effect），需要你明确批准才能执行。\n\n- * tokens=6621"}
+{"auditId":"au-91501a02","at":"2026-10-27T12:46:50.183Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-1b7858f6","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

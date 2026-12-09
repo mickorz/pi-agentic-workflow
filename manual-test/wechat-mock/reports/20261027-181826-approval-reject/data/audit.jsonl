@@ -1,0 +1,1 @@
+{"auditId":"au-0668a71e","at":"2026-10-27T10:19:23.159Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"706e3868-3379-453c-b751-10a7972b828b","conversationId":"01a17cde-768c-70ea-a4b5-c89791017b04"},"outcome":"ok","detail":"reply=`mock-effect`（Mock 副作用）已受理，但该流程为**外部副作用（高风险）**，需要你明确批准后才会执行： tokens=6254"}

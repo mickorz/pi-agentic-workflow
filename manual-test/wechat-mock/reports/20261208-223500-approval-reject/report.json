@@ -1,0 +1,16 @@
+{
+  "scenario": "approval-reject",
+  "mode": "integration",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261208-223500-approval-reject",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "A2",
+      "name": "授权拒绝：拒绝后 PendingAction rejected 且零执行",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertAbsent\": [\"{outFile}\"], \"assertPending\": {\"workflowId\": \"mock-effect\", \"status\": \"rejected\", \"argsContain\": [\"{outFile}\", \"a2-anchor\"]}}",
+      "actual": "断言全过"
+    }
+  ]
+}

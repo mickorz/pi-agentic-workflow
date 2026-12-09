@@ -1,0 +1,86 @@
+{
+ "01": {
+  "raw": "",
+  "_model": "glm-5.3-flash",
+  "_usage": 4000
+ },
+ "02": {
+  "transcription": "要点 · POINT\n配图还要再花钱\n你已经在付 ChatGPT\n或 Gemini 订阅，\n配图却还要再拘一笔：\nAPI 两毛一张，或手动\n开网页复制粘贴，\n打断创作流。",
+  "text_matches_expected": true,
+  "mismatch_detail": "",
+  "issues": [],
+  "main_text_readable": true,
+  "verdict": "APPROVED",
+  "_model": "glm-5.3-flash",
+  "_usage": 1073
+ },
+ "03": {
+  "raw": "",
+  "_model": "glm-5.3-flash",
+  "_usage": 4000
+ },
+ "04": {
+  "transcription": "实证 · EVIDENCE\n全是它画的\nCOFFEE\nLATTE\nCAPPUCCINO\nAMERICANO\nMOCHA\nPip\nFIG.3 水彩猫、山间日落、咖啡 LOGO、狐狸咖啡馆——README 原图直出，没有后期修饰",
+  "text_matches_expected": false,
+  "mismatch_detail": "图注比预期多了前缀“FIG.3”；预期“咖啡 logo”在图中为大写“LOGO”；“README”与“原图直出”之间空格偏宽（似双空格）。核心图注文案内容一致。",
+  "issues": [
+   "右侧上格（山间日落）图片高度不足，其下方至狐狸咖啡馆图之间留有大面积纯黑色空白区域，疑似黑边/占位残留，版式不协调",
+   "图注含预期外的“FIG.3”标签前缀",
+   "图注中“logo”以大写“LOGO”呈现，与预期大小写不一致"
+  ],
+  "main_text_readable": true,
+  "verdict": "REVISION_REQUIRED",
+  "_model": "glm-5.3-flash",
+  "_usage": 1815
+ },
+ "05": {
+  "transcription": "清单 · CHECKLIST\n这笔账算给你看\n01\nFree 白嫖\n3张/天省6毛\n02\nPlus 重度\n日省约20元\n03\nPlus 满负荷\n日省约80元\n04\nPro 不限量\n日省上百元\n05\nPlus 月费145元\n日25张回本",
+  "text_matches_expected": true,
+  "mismatch_detail": "",
+  "issues": [],
+  "main_text_readable": true,
+  "verdict": "APPROVED",
+  "_model": "glm-5.3-flash",
+  "_usage": 431
+ },
+ "06": {
+  "transcription": "实证 · EVIDENCE\n画风还能逛画廊\nFIG.5 --STYLE DOODLE 一行套画风；社区画廊能投稿；风格绑参考图就是角色包，小狐\n狸一句话搬进新场景",
+  "text_matches_expected": true,
+  "mismatch_detail": "",
+  "issues": [],
+  "main_text_readable": true,
+  "verdict": "APPROVED",
+  "_model": "glm-5.3-flash",
+  "_usage": 1054
+ },
+ "07": {
+  "transcription": "清单 · CHECKLIST\n装一行就能用\n01\nnpx skills add\n装进 Claude Code 等\n02\ncurl 装 CLI\n零依赖不用 pip\n03\nweb 默认后端\n驱动登录的 Chrome\n04\ncodex 兜底\nGemini 额度独立\n05\ndoctor 自检\n哪个后端就绪一眼见",
+  "text_matches_expected": true,
+  "mismatch_detail": "",
+  "issues": [],
+  "main_text_readable": true,
+  "verdict": "APPROVED",
+  "_model": "glm-5.3-flash",
+  "_usage": 413
+ },
+ "08": {
+  "transcription": "要点 · POINT\n超时会捞不瞎发\n生成超时不重复提交，\nrecover 从原会话捞图；\n还能路由到指定项目。\n作者也提醒：内部接口\n随时会变，自担风险。",
+  "text_matches_expected": true,
+  "mismatch_detail": "",
+  "issues": [],
+  "main_text_readable": true,
+  "verdict": "APPROVED",
+  "_model": "glm-5.3-flash",
+  "_usage": 386
+ },
+ "09": {
+  "transcription": "“\n订阅还在躺着，\n让它顺便画图。\nIMAGE-USE",
+  "text_matches_expected": true,
+  "mismatch_detail": "",
+  "issues": [],
+  "main_text_readable": true,
+  "verdict": "APPROVED",
+  "_model": "glm-5.3-flash",
+  "_usage": 1456
+ }
+}

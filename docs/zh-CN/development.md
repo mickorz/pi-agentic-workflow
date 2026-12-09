@@ -6,7 +6,7 @@
 
 - 读者向文档放 `docs/`，进 git（英文 + zh-CN，同名同结构）。
 - 开发过程文档（设计、调研、计划、进度）放 `dev-docs/`，不进 git。
-- 试验与临时产物放 `dev-examples/`，不进 git。
+- 试验与临时产物放 `sandbox/`，临时产物不进 git。
 - 完整规则见 [CLAUDE.md](../../CLAUDE.md)
 
 ## 调研工作流

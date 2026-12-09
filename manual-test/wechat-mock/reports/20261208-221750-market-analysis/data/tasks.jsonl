@@ -1,0 +1,2 @@
+{"taskBindingId":"tb-40b57cc4","runId":"run-mxesaki9-rj30","channel":"wechat","userId":"mock-user","workflowId":"mock-market-analysis","status":"running","createdAt":"2026-12-08T14:17:56.087Z","updatedAt":"2026-12-08T14:17:56.087Z","messageId":"wxm-1796739475798180300"}
+{"taskBindingId":"tb-40b57cc4","runId":"run-mxesaki9-rj30","channel":"wechat","userId":"mock-user","workflowId":"mock-market-analysis","status":"failed","createdAt":"2026-12-08T14:17:56.087Z","updatedAt":"2026-12-08T14:17:57.957Z","messageId":"wxm-1796739475798180300"}

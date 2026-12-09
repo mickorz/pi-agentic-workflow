@@ -1,0 +1,2 @@
+{"ts":"2026-11-06T06:09:22.386Z","direction":"in","userId":"mock-user","text":"mockecho mock-echo 参数提取测试，marker=p3-marker-1793945357，产物写到 E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261106-140917-param-extraction/work/p3-out.json","messageId":"wxm-1793945362232749400"}
+{"ts":"2026-11-06T06:09:22.477Z","direction":"out","userId":"mock-user","text":"已启动 mock-echo（任务 tb-6ef722bc）","status":"sent"}

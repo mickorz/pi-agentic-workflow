@@ -1,0 +1,2 @@
+{"ts":"2026-10-27T12:44:39.314Z","direction":"in","userId":"mock-user","text":"回显测试 mock-echo，marker=e1-artifact，产物写到 E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261027-204428-execution-success/work/e1-out.json","messageId":"wxm-1793105079252310300"}
+{"ts":"2026-10-27T12:44:39.958Z","direction":"out","userId":"mock-user","text":"已启动 mock-echo（任务 tb-3874bcf6）","status":"sent"}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "ifPromptContains": [
+        "慢任务测试",
+        "mock-slow"
+      ],
+      "reply": "{\"intent\":\"execute_workflow\",\"action\":\"start_execution\",\"workflowId\":\"mock-slow\",\"args\":{\"markerFile\":\"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261208-222300-checkpoint-resume/work/x1-marker.txt\",\"finalFile\":\"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261208-222300-checkpoint-resume/work/x1-final.txt\"},\"missingFields\":[],\"reason\":\"wx-mock X1\",\"confidence\":0.99}"
+    }
+  ]
+}

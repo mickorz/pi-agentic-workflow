@@ -1,0 +1,33 @@
+{
+ "counter": 1,
+ "drafts": {
+  "mock-post-500bb7be8329": {
+   "article_type": "newspic",
+   "title": "WXMOCK 小绿书",
+   "content": "Gate B 确定性全链配文。",
+   "image_media_ids": [
+    "mock-thumb-a9ce353bb6ab",
+    "mock-thumb-d5d23c878621"
+   ],
+   "appid": "wxmock",
+   "deleted": false
+  }
+ },
+ "calls": [
+  {
+   "op": "add_material",
+   "appid": "wxmock",
+   "at": 1793945253.4745736
+  },
+  {
+   "op": "add_material",
+   "appid": "wxmock",
+   "at": 1793945253.4771223
+  },
+  {
+   "op": "image_post_add",
+   "appid": "wxmock",
+   "at": 1793945253.4803755
+  }
+ ]
+}

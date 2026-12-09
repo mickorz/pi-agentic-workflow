@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1794650397826-0","toUserId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-9f95de95）","at":"2026-11-14T09:59:57.826Z"}
+{"outboxId":"ob-mock-1794650416803-1","toUserId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-9f95de95）：\nError: publish prepare failed: orts\\20261114-175942-sticker-cards-full\\work\\sc-full 文章目录必须建在 vault E:/Obsidian/newsky/60_Workspace/写作/单篇/ 下，禁止建在仓库内。 详见 dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。可发「进度如何 tb…」查看详情。","at":"2026-11-14T10:00:16.803Z"}

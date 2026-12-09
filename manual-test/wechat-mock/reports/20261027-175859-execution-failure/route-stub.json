@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "ifPromptContains": [
+        "失败测试",
+        "mock-fail"
+      ],
+      "reply": "{\"intent\":\"execute_workflow\",\"action\":\"start_execution\",\"workflowId\":\"mock-fail\",\"args\":{\"reason\":\"e2-injected\"},\"missingFields\":[],\"reason\":\"wx-mock E2\",\"confidence\":0.99}"
+    }
+  ]
+}

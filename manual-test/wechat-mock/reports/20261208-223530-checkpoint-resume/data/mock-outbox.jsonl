@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1796740535651-0","toUserId":"mock-user","text":"已启动 mock-slow（任务 tb-d1cf7f44）","at":"2026-12-08T14:35:35.651Z"}
+{"outboxId":"ob-mock-1796740551035-0","toUserId":"mock-user","text":"⚠️「mock-slow」（tb-d1cf7f44）已中断。可回复「恢复任务」继续（涉及副作用时需显式确认）。","at":"2026-12-08T14:35:51.035Z"}

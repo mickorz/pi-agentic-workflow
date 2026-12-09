@@ -1,0 +1,16 @@
+{
+  "scenario": "approval-pass",
+  "mode": "integration",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-180943-approval-pass",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "A1",
+      "name": "授权通过：审批卡 → 显式批准（workflowId+锚点）→ 执行落盘",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"taskCompleted\", \"workflowId\": \"mock-effect\", \"timeoutSec\": 180}",
+      "actual": "[DIAG] 等待 180s 超时\nbot最后回复: 仍处于待批准状态（`actionId: pa-11a79cbb`）——系统要求你在聊天中**明确批准**，我无法代替你授权。  请回复确认（例如「批准」或「确认执行 pa-11a79cbb」），批准后我将重新提交该流程执行。参数保持不变：  - `outFile`: `E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/2026\n服务日志尾: Ctrl-C 仅停止 Bot（运行中任务不受影响，可用 pi-workflow resume <runId> 恢复） /  / [绑定] 已自动绑定用户：mock-user（写入 E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-180943-approval-pass\\data\\bound-user.json；后续重启免重新绑定，换人可删除该文件）\n挂起授权: {\"pa-11a79cbb\": \"pending\"}"
+    }
+  ]
+}

@@ -83,12 +83,16 @@
 2. 提交信息沿用现有风格：`type(scope): 中文描述`（feat/fix/docs/chore），一行说清动机与关键点；含定案或首例时带上日期。
 3. 例外：用户明确说“先不提交/稍后再提交”，或改动属于用户正在编辑的半成品时，暂缓并说明。
 
-## 示例目录：`dev-examples/` —— 开发期沙盒
+## 沙盒目录：`sandbox/` —— 开发期沙盒（2026-12-09 定案，接替已退役的 dev-examples）
 
-1. 开发中的脚本试验、联调配置与临时输出一律放 `dev-examples/`（一主题一子目录，kebab-case），
+1. 开发中的脚本试验、联调配置与临时输出一律放 `sandbox/`（一主题一子目录，kebab-case），
    **不对读者负责**，内容可随时失效或删除，不进 README 宣传、不被其他文档引用。
-2. 运行产物一律 gitignore 不提交；详细约定见 `dev-examples/README.md`。
-3. 毕业路径：`dev-examples/` 里验证通过 → 合入正式代码 → 必要时在 `docs/` 落地读者向文档 → 删除沙盒里对应目录。
+2. 运行产物一律 gitignore 不提交；详细约定见 `sandbox/README.md`。
+3. 毕业路径：`sandbox/` 里验证通过 → 合入正式代码（生产领域能力入 `packages/`，工具入 `tools/`）
+   → 必要时在 `docs/` 落地读者向文档 → 删除沙盒里对应目录。
+4. 历史注：本仓曾用 `dev-examples/` 承担同职责，因生产资产长期滞留于 2026-12-09 整体退役
+   （方案见 `dev-docs/planning/2026-12-09/2026-12-09-dev-examples退役分类方案.md`）；
+   验收工具在顶层 `manual-test/`，微信运维工具在 `tools/wechat/`。
 
 ## 脚本语言约定：一律 Python（跨平台）
 
@@ -132,17 +136,17 @@
    换默认模型直接改该文件，不改测试命令；仅临时试验才显式 `--model provider/modelId`。
 3. **link 前必须先 build**：bin 指向 `dist/cli/index.js`，未构建直接 link 会报找不到模块。
 4. **时序类/难手动的用例程序化为 Python 脚本**：涉及信号、强杀时机、跨进程 stop、等待窗口等
-   不好手动控时序的用例，参照 `dev-examples/manual-test/run-resume-suite.py` 与
+   不好手动控时序的用例，参照 `manual-test/run-resume-suite.py` 与
    `run-stop-signal-suite.py` 写成可重复执行的 Python 脚本（逐断言输出 PASS/FAIL，结尾汇总 PASS/FAIL 计数），
    由 agent 直接执行验证，不依赖人工盯梢。平台语义差异（如 Windows 下 SIGINT/stop 行为、
    MSYS kill 限制）见 `dev-docs/experience/2026-10-20/2026-10-20-windows-signal-semantics-stop.md`。
 5. 新增手动测试文档/脚本沿用同样写法，参考 `dev-docs/guides/2026-10-19/2026-10-19-v1-v2-manual-test.md`。
 6. **微信工作流验收门（WX-MOCK，2026-10-27）**：新工作流或涉及 Router/Registry/授权/执行器的改动，
    必须先过 mock 验收（Gate B）再考虑真机抽检（Gate C）：
-   ① 场景文件 `dev-examples/manual-test/wechat-mock/scenarios/<workflowId>.json` 与工作流同 PR 提交；
+   ① 场景文件 `manual-test/wechat-mock/scenarios/<workflowId>.json` 与工作流同 PR 提交；
    ② registry 注册项必须 enabled 且 keywords 含 ≥2 个短词（检索语义为 query-contains-keyword，
       P1.6 教训：长词/未启用会静默拦空）；
-   ③ 运行 `python3 dev-examples/manual-test/wechat-mock/engine.py --scenario <场景文件>`
+   ③ 运行 `python3 manual-test/wechat-mock/engine.py --scenario <场景文件>`
       全 PASS 才算 Gate B 过；失败时先读 report.json（caseId/expected/actual/stage）再动手；
    ④ 超时纪律：单步 180s 硬上限，特殊步骤 ≤300s 且须在场景声明 special+理由；
       超时是诊断信号不是重试信号——先看转储的 bot 最后回复与 pending 清单；
@@ -150,7 +154,7 @@
       只用于语义路由/真实 Agent 链路验收；
    ⑥ mock 实例用独立 `--data` 目录，与 pm2 生产服务并存互不触碰。
    设计与场景规范见 `dev-docs/design/completed/2026-10-27-wechat-mock-标准化验收流程设计.md`
-   与 `dev-examples/manual-test/wechat-mock/README.md`。
+   与 `manual-test/wechat-mock/README.md`。
 
 <!-- 本项目为工作流研发项目（参考 opencode-dynamicworkflows），opencode run 联调约定适用；
      当前处于研究初期，暂以注释保留，待实际引入 opencode run 联调时启用。

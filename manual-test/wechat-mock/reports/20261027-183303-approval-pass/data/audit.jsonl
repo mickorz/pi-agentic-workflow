@@ -1,0 +1,2 @@
+{"auditId":"au-6826426c","at":"2026-10-27T10:34:06.467Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"3e301f2e-0729-48ba-8504-46689b77d287","conversationId":"01a17ceb-ca22-77c7-b44d-137730361ee5"},"outcome":"ok","detail":"reply=授权门已拦截（actionId: `pa-1d4d438a`），两次提交均返回 needsApproval——工具无法代 tokens=7848"}
+{"auditId":"au-53e0877b","at":"2026-10-27T10:34:06.574Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-1d4d438a","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

@@ -1,0 +1,13 @@
+{
+  "analysisId": "MA-20261208-003",
+  "topic": "mock样本不足主题",
+  "topic_key": "mock样本不足主题",
+  "status": "RESEARCH_FAILED",
+  "created_at": "2026-12-08T22:24:13",
+  "coverage": {
+    "小红书": {
+      "ok": false,
+      "error": "x"
+    }
+  }
+}

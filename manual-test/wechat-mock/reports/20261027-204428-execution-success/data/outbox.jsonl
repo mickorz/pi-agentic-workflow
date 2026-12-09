@@ -1,0 +1,2 @@
+{"outboxId":"ob-afb09ae7","userId":"mock-user","kind":"info","text":"已启动 mock-echo（任务 tb-3874bcf6）","runId":"run-mvqogu7w-vkj9","taskBindingId":"tb-3874bcf6","status":"pending","attempts":0,"createdAt":"2026-10-27T12:44:39.890Z"}
+{"outboxId":"ob-afb09ae7","userId":"mock-user","kind":"info","text":"已启动 mock-echo（任务 tb-3874bcf6）","runId":"run-mvqogu7w-vkj9","taskBindingId":"tb-3874bcf6","status":"sent","attempts":0,"createdAt":"2026-10-27T12:44:39.890Z","sentAt":"2026-10-27T12:44:40.032Z"}

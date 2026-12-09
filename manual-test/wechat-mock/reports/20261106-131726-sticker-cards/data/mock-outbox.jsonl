@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1793942251358-0","toUserId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-15b5660c）","at":"2026-11-06T05:17:31.358Z"}
+{"outboxId":"ob-mock-1793942255441-1","toUserId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-15b5660c）：\nError: build_html failed: OT] build_html.py: error: unrecognized arguments: --cards-dir E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261106-131726-sticker-cards/work/sticker-full/_cards。可发「进度如何 tb…」查看详情。","at":"2026-11-06T05:17:35.441Z"}

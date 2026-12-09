@@ -1,6 +1,7 @@
 # pi-agentic-workflow V1/V2 手动测试指南
 
-> 日期：2026-10-19 · 配套脚本：`dev-examples/manual-test/`
+> 日期：2026-10-19 · 配套脚本：`manual-test/`
+> 注（2026-12-09）：目录已从 dev-examples 晋升顶层；01-09 演示脚本已退役（DSL 能力由 tests/unit 538 用例全覆盖），B1/B3 类演示步骤直接以任一 registry workflow 代跑
 > 覆盖：V1 全量（CLI 六命令 + DSL 原语 + 审批 + 恢复 + 事件）与 V2-P0（应用服务层）
 > 约定：每条用例给出**步骤 / 预期 / 证据**；结果记入文末测试记录表。
 
@@ -10,7 +11,7 @@
 cd <仓库根>                        # pi-agentic-workflow
 npm ci && npm run build            # 生成 dist/（必须先 build，全局命令指向 dist）
 npm link                           # 安装全局命令 pi-workflow（符号链接，rebuild 后自动生效，无需重复 link）
-cd dev-examples/manual-test        # 所有用例在此目录执行（.pi-workflows/ 产物落本目录）
+cd manual-test        # 所有用例在此目录执行（.pi-workflows/ 产物落本目录）
 pi-workflow --version              # 验证全局命令可用
 ```
 
@@ -229,7 +230,7 @@ cat .pi-workflows/runs/$RUNID/events.jsonl | jq -r '.type' | sort | uniq -c
 
 ```bash
 cd /Users/michaelchang/Desktop/WorkProjects/pi-agentic-workflow
-npx tsx dev-examples/manual-test/v2-service-demo.ts    # 不传模型参数，走 settings.json 默认模型
+npx tsx manual-test/v2-service-demo.ts    # 不传模型参数，走 settings.json 默认模型
 ```
 
 脚本内置 7 步断言（真实模型）：

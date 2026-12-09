@@ -1,0 +1,26 @@
+{
+ "status": "CONSUMED",
+ "fingerprint": "9f2856ca1f0795ce33e9a895f9a9cf145958b5b4898a4c3b2ffa84c74f45193e",
+ "payload": {
+  "pages_sha256": "edafb6305d988755a4820f84eee6f598d8fe7b5cd85dab852f8d8c41320233ac",
+  "manifest_sha256": "dd1e13ce59edbca4341bc0f99f5e5837580aa9cf9d1a865228e0bd5e9b720821",
+  "images": [
+   {
+    "no": 1,
+    "sha256": "ee98dad2eae7e4e5dd938ffe4386dcbe37a6af376f8047ac19a5b8213f06ab2b"
+   },
+   {
+    "no": 2,
+    "sha256": "509babb84869625430de154d4aeda166a9c32fb54717488817ace89ac76ff8e1"
+   }
+  ],
+  "title_sha256": "3f912a1a9a44f5aca0881c0c4107d98e65a146dbc7a712ca84f035b3f943640e",
+  "content_sha256": "2fab0abf3fa5b9bc6a22202a60e85959ff11ab9162c6a99650216346328f4329",
+  "account_slot": "1"
+ },
+ "title": "WXMOCK 小绿书",
+ "content": "Gate B 确定性全链配文。",
+ "account_slot": 1,
+ "image_count": 2,
+ "draft_media_id": "mock-post-c5eec1f6c086"
+}

@@ -1,0 +1,2 @@
+{"auditId":"au-f4ed3606","at":"2026-11-06T05:17:31.354Z","actor":"mock-user","action":"intent.route","target":{"workflowId":"mock-sticker-cards","runId":"run-mw4iwc37-2vyr","taskBindingId":"tb-15b5660c"},"outcome":"ok","detail":"intent=execute_workflow action=start_execution confidence=0.99"}
+{"auditId":"au-5584c172","at":"2026-11-06T05:17:31.355Z","actor":"mock-user","action":"run.start","target":{"runId":"run-mw4iwc37-2vyr","taskBindingId":"tb-15b5660c","workflowId":"mock-sticker-cards"},"outcome":"ok"}

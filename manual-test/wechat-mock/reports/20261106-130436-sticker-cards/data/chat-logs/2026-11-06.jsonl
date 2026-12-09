@@ -1,0 +1,3 @@
+{"ts":"2026-11-06T05:04:40.525Z","direction":"in","userId":"mock-user","text":"小绿书卡片GateB mockstikercards gatbf1","messageId":"wxm-1793941480353395100"}
+{"ts":"2026-11-06T05:04:40.603Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-b957d2a0）","status":"sent"}
+{"ts":"2026-11-06T05:04:44.710Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-b957d2a0）：\nReferenceError: py is not defined。可发「进度如何 tb…」查看详情。","status":"sent"}

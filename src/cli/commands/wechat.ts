@@ -278,7 +278,7 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
     await app.start();
   } catch (error) {
     releaseServiceLock(dataDir);
-    process.stderr.write(`微信启动失败：${error instanceof Error ? error.message : String(error)}\n（先完成真机 SOP：npx tsx dev-examples/wx-m0/standalone-adapter.ts --qr）\n`);
+    process.stderr.write(`微信启动失败：${error instanceof Error ? error.message : String(error)}\n（先完成真机 SOP：npx tsx tools/wechat/standalone-adapter.ts --qr）\n`);
     return finish(1);
   }
   const serviceMode = process.env.PI_WECHAT_SERVICE === "1";

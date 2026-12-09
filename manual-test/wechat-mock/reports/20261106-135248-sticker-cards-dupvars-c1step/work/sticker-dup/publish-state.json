@@ -1,0 +1,20 @@
+{
+  "articleId": "sticker-dup",
+  "articlePath": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-135248-sticker-cards-dupvars-c1step\\work\\sticker-dup",
+  "accounts": {
+    "wxmock": {
+      "status": "drafted",
+      "draftMediaId": "mock-post-81c9c2af63e0",
+      "thumbMediaId": null,
+      "thumbHash": null,
+      "contentHash": "4d954d0261f42be9843f5195b204c39e777df1f7ff26557100b9c1da2d7e980e",
+      "updatedAt": "2026-11-06 13:53:05",
+      "pendingOperation": null,
+      "kind": "sticker",
+      "imageMediaIds": [
+        "mock-thumb-d91f960286cd",
+        "mock-thumb-4c9c1cfb39c4"
+      ]
+    }
+  }
+}

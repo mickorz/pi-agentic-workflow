@@ -16,7 +16,7 @@ Create `dev-docs/research/YYYY-MM-DD-<topic>.md`. Suggested structure: question 
 
 ## Promote an experiment
 
-1. Validate in `dev-examples/<topic>/`.
+1. Validate in `sandbox/<topic>/`.
 2. Land the result in the main tree.
 3. If readers need it, document in `docs/` (English + zh-CN).
 4. Delete the sandbox directory.

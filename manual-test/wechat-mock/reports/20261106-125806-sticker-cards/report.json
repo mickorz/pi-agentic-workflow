@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-125806-sticker-cards",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "C1",
+      "name": "卡片化全链：build→render→normalize→审图→verify→发布 DRAFTED",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"taskCompleted\", \"workflowId\": \"mock-sticker-cards\", \"timeoutSec\": 300}",
+      "actual": "[DIAG] 等待 300s 超时\nbot最后回复: ❌「mock-sticker-cards」失败（tb-3e5f4940）： ReferenceError: require is not defined。可发「进度如何 tb…」查看详情。\n服务日志尾:  / [绑定] 已自动绑定用户：mock-user（写入 E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-125806-sticker-cards\\data\\bound-user.json；后续重启免重新绑定，换人可删除该文件） / [route-stub] 命中规则: gatbf1 & 小绿书卡片GateB mockstikercards\ntasks尾: {\"taskBindingId\":\"tb-3e5f4940\",\"runId\":\"run-mw4i7grk-bprh\",\"channel\":\"wechat\",\"userId\":\"mock-user\",\"workflowId\":\"mock-sticker-cards\",\"status\":\"failed\",\"createdA"
+    }
+  ]
+}

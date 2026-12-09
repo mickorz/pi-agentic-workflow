@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards-full",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261114-181536-sticker-cards-full",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "S1",
+      "name": "sticker-cards-full",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{runDir}/work/sc-full-out.txt\"], \"assertFileContains\": {\"file\": \"{runDir}/work/sc-full-out.txt\", \"contains\": \"markers=BUILD,RENDER,NORMALIZE,AP",
+      "actual": "断言全过"
+    }
+  ]
+}

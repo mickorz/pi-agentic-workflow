@@ -1,0 +1,16 @@
+{
+  "scenario": "execution-failure",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-174930-execution-failure",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "E2",
+      "name": "执行失败：Run failed 且错误信息含注入原因",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"taskFailed\", \"workflowId\": \"mock-fail\", \"timeoutSec\": 180}",
+      "actual": "[DIAG] 等待 180s 超时\nbot最后回复: 已启动 mock-fail（任务 tb-b134d980）\n服务日志尾: } /  / Node.js v24.18.0\ntasks尾: {\"taskBindingId\":\"tb-b134d980\",\"runId\":\"run-mvqi7rhf-uf6k\",\"channel\":\"wechat\",\"userId\":\"mock-user\",\"workflowId\":\"mock-fail\",\"status\":\"running\",\"createdAt\":\"2026"
+    }
+  ]
+}

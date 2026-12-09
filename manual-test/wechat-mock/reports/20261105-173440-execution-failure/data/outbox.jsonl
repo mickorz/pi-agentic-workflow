@@ -1,0 +1,3 @@
+{"outboxId":"ob-5d03cbb2","userId":"mock-user","kind":"info","text":"已启动 mock-fail（任务 tb-4d1b4c2f）","runId":"run-mw3cna37-5exs","taskBindingId":"tb-4d1b4c2f","status":"pending","attempts":0,"createdAt":"2026-11-05T09:34:44.965Z"}
+{"outboxId":"ob-5d03cbb2","userId":"mock-user","kind":"info","text":"已启动 mock-fail（任务 tb-4d1b4c2f）","runId":"run-mw3cna37-5exs","taskBindingId":"tb-4d1b4c2f","status":"sent","attempts":0,"createdAt":"2026-11-05T09:34:44.965Z","sentAt":"2026-11-05T09:34:44.973Z"}
+{"outboxId":"ob-794e1478","userId":"mock-user","kind":"failed","text":"❌「mock-fail」失败（tb-4d1b4c2f）：\nError: mock failure: e2-injected。可发「进度如何 tb…」查看详情。","runId":"run-mw3cna37-5exs","taskBindingId":"tb-4d1b4c2f","status":"pending","attempts":0,"createdAt":"2026-11-05T09:34:47.693Z"}

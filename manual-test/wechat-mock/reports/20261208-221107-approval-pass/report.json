@@ -1,0 +1,16 @@
+{
+  "scenario": "approval-pass",
+  "mode": "integration",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261208-221107-approval-pass",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "A1",
+      "name": "授权通过：审批卡 → 显式批准（workflowId+锚点）→ 执行落盘",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{outFile}\"], \"assertPending\": {\"workflowId\": \"mock-effect\", \"status\": \"executed\", \"argsContain\": [\"{outFile}\", \"a1-anchor\"]}}",
+      "actual": "断言全过"
+    }
+  ]
+}

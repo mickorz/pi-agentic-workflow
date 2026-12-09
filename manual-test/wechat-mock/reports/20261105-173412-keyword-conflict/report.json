@@ -1,0 +1,16 @@
+{
+  "scenario": "keyword-conflict",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261105-173412-keyword-conflict",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "R2",
+      "name": "关键词冲突：demo 靶子在册时真实流程仍胜出",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFileContains\": {\"file\": \"{outFile}\", \"contains\": \"r2-marker\"}}",
+      "actual": "断言全过"
+    }
+  ]
+}

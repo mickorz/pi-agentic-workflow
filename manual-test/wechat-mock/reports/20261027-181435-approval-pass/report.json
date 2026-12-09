@@ -1,0 +1,16 @@
+{
+  "scenario": "approval-pass",
+  "mode": "integration",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-181435-approval-pass",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "A1",
+      "name": "授权通过：审批卡 → 显式批准（workflowId+锚点）→ 执行落盘",
+      "ok": false,
+      "stage": "approval-guard",
+      "expected": "卡片含 mock-effect 与锚点 ['{outFile}', 'a1-anchor']",
+      "actual": "⏳ 待审批流程\n流程：mock-effect\n编号：pa-e7519287\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。"
+    }
+  ]
+}

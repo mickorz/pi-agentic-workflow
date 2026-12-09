@@ -1,0 +1,21 @@
+{
+  "analysisId": "MA-20261208-005",
+  "topic": "mock确认主题",
+  "topic_key": "mock确认主题",
+  "status": "RESEARCH_CONFIRMED",
+  "created_at": "2026-12-08T22:36:48",
+  "coverage": {
+    "小红书": {
+      "ok": true,
+      "count": 2
+    },
+    "公众号": {
+      "ok": true,
+      "count": 1
+    }
+  },
+  "report_rel": "60_Workspace/写作/市场分析/20261208-mock确认主题.md",
+  "samples_total": 3,
+  "direction": "2",
+  "confirmed_at": "2026-12-08T22:36:48"
+}

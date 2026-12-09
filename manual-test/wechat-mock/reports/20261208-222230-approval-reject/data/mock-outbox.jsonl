@@ -1,0 +1,4 @@
+{"outboxId":"ob-mock-1796739771941-0","toUserId":"mock-user","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-a5df95d9\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","at":"2026-12-08T14:22:51.941Z"}
+{"outboxId":"ob-mock-1796739776008-1","toUserId":"mock-user","text":"mock-effect 是 external-side-effect 高风险流程，已生成授权请求 `pa-a5df95d9`：\n\n- **outFile**: `E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261208-222230-approval-reject/work/a2-out.txt`\n- **anchor**: `a2-anchor`\n\n需要你在聊天中明确批准后才会执行。回复「批准」即可继续。","at":"2026-12-08T14:22:56.008Z"}
+{"outboxId":"ob-mock-1796739776027-2","toUserId":"mock-user","text":"🚫 已拒绝 mock-effect 的执行请求","at":"2026-12-08T14:22:56.027Z"}
+{"outboxId":"ob-mock-1796739780948-3","toUserId":"mock-user","text":"已拒绝。授权请求 `pa-a5df95d9` 未执行，无任何副作用产生；如需再次执行可随时重新发起。","at":"2026-12-08T14:23:00.948Z"}

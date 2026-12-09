@@ -6,7 +6,7 @@ Contributor guide for this research repo. Chinese version: [zh-CN/development.md
 
 - Reader-facing docs live in `docs/` and are committed (English + zh-CN, same filenames and structure).
 - Working-process docs (designs, research, plans, progress) live in `dev-docs/` and are NOT committed.
-- Experiments and scratch output go to `dev-examples/` (not committed).
+- Experiments and scratch output go to `sandbox/` (scratch output not committed).
 - Full rules: [CLAUDE.md](../CLAUDE.md)
 
 ## Research Workflow

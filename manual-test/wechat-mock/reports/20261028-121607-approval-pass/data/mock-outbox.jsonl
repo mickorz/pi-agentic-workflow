@@ -1,0 +1,3 @@
+{"outboxId":"ob-mock-1793161001669-0","toUserId":"mock-user","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-eff1f530\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","at":"2026-10-28T04:16:41.669Z"}
+{"outboxId":"ob-mock-1793161009618-1","toUserId":"mock-user","text":"`mock-effect` 是高风险流程（external-side-effect），已生成待批准操作：\n\n- **actionId**: `pa-eff1f530`\n- **参数**: `outFile=E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261028-121607-approval-pass/work/a1-out.txt`，`anchor=a1-anchor`\n\n请在聊天中明确批准后我才会执行（例如回复「批准」）。","at":"2026-10-28T04:16:49.618Z"}
+{"outboxId":"ob-mock-1793161009751-2","toUserId":"mock-user","text":"✅ 已批准并启动「mock-effect」（任务 tb-5f6adab3，runId run-mvrlrm6g-v0aj）。可发「进度」查询。","at":"2026-10-28T04:16:49.751Z"}

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "ifPromptContains": [
+        "duplicate"
+      ],
+      "reply": "{\"intent\": \"execute_workflow\", \"action\": \"start_execution\", \"workflowId\": \"mock-sticker-cards\", \"args\": {\"articleDir\": \"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261106-141049-sticker-cards-duplicate/work/sc-dup\", \"outFile\": \"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261106-141049-sticker-cards-duplicate/work/sc-dup-out.txt\", \"mode\": \"duplicate\"}, \"missingFields\": [], \"reason\": \"wx-mock 卡片化 Gate B sticker-cards-duplicate\", \"confidence\": 0.99}"
+    }
+  ]
+}

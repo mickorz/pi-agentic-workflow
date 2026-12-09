@@ -1,0 +1,20 @@
+{
+  "articleId": "sticker-article",
+  "articlePath": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261208-222545-sticker-publish\\work\\sticker-article",
+  "accounts": {
+    "wxmock": {
+      "status": "drafted",
+      "draftMediaId": "mock-post-6d00e9f4a8ba",
+      "thumbMediaId": null,
+      "thumbHash": null,
+      "contentHash": "09a84fd3444001b750bfab89cf9e7263523873e57aaf866c17828563d18d99d6",
+      "updatedAt": "2026-12-08 22:25:50",
+      "pendingOperation": null,
+      "kind": "sticker",
+      "imageMediaIds": [
+        "mock-thumb-f6044743b750",
+        "mock-thumb-b7ddf83832a1"
+      ]
+    }
+  }
+}

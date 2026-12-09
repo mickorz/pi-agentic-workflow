@@ -6,7 +6,7 @@ Chinese version: [zh-CN/troubleshooting.md](zh-CN/troubleshooting.md)
 
 Expected: `thirdparties/` is git-ignored. Re-clone manually — see [getting-started.md](getting-started.md).
 
-## dev-docs/ or dev-examples/ disappeared
+## dev-docs/ or sandbox/ disappeared
 
 Both are git-ignored and exist only on machines that created them. Recreate the structure per [CLAUDE.md](../CLAUDE.md); their content is not recoverable from git.
 

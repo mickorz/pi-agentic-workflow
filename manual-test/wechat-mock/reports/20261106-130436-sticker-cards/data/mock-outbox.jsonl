@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1793941480602-0","toUserId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-b957d2a0）","at":"2026-11-06T05:04:40.602Z"}
+{"outboxId":"ob-mock-1793941484709-1","toUserId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-b957d2a0）：\nReferenceError: py is not defined。可发「进度如何 tb…」查看详情。","at":"2026-11-06T05:04:44.709Z"}

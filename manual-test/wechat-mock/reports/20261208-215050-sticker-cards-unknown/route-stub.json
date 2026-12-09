@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "ifPromptContains": [
+        "unknown-recover"
+      ],
+      "reply": "{\"intent\": \"execute_workflow\", \"action\": \"start_execution\", \"workflowId\": \"mock-sticker-cards\", \"args\": {\"articleDir\": \"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261208-215050-sticker-cards-unknown/work/sc-unk\", \"outFile\": \"E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261208-215050-sticker-cards-unknown/work/sc-unk-out.txt\", \"mode\": \"unknown-recover\"}, \"missingFields\": [], \"reason\": \"wx-mock 卡片化 Gate B sticker-cards-unknown\", \"confidence\": 0.99}"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"ts":"2026-11-06T05:23:19.157Z","direction":"in","userId":"mock-user","text":"小绿书卡片GateB mockstikercards gatbf1","messageId":"wxm-1793942598982556500"}
+{"ts":"2026-11-06T05:23:19.238Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-b4797f94）","status":"sent"}
+{"ts":"2026-11-06T05:23:28.953Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-b4797f94）：\nError: verify failed: K] 页 01 manifest 一致 [OK] 页 02 尺寸 1080x1440 [OK] 页 02 manifest 一致 [FAIL] 审核状态全部非 PENDING_REVIEW [OK] 审核未过期（审核后产物未变化） 汇总 OK=9 FAIL=1 failed: 审核状态全部非 PENDING_REVIEW === CARDS VERIFY FAILED ===。可发「进度如何 tb…」查看详情。","status":"sent"}

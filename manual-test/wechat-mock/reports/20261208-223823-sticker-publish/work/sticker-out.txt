@@ -1,0 +1,11 @@
+exit=0
+[account] slot=1 appid=wxmock api_base=official
+[sticker] 2 images: 01.png, 02.png
+[meta] title=小绿书WXMOCK | contentLen=9
+[hash] 09a84fd3444001b7... (sticker v1)
+[1] TOKEN OK
+[2] IMG 1/2 OK media_id=mock-thumb-4b568a9cd7ba
+[2] IMG 2/2 OK media_id=mock-thumb-0efba10dad77
+[5] DRAFT OK media_id=mock-post-faac00f57247
+[6] state saved
+=== ALL DONE draft_media_id=mock-post-faac00f57247 ===

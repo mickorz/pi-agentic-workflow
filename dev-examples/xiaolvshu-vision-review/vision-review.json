@@ -1,0 +1,34 @@
+{
+  "1": {
+    "type": "layout-text",
+    "analysis": "[转录]\n封面·COVER  \n小游戏的发布  \nAgent全包了  \n开源Skill，装上就能开工  \n11步流程自动推进9道授权门留给入COCOS到微信后台  \n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当。\n\n[风格]\n背景主色：白色\n强调色：深蓝色"
+  },
+  "2": {
+    "type": "layout-text",
+    "analysis": "[转录]\n要点·POINT  \n发布比开发累  \n游戏做完只是开始：装Creator、配微信开发者工具、清合规信息、出名称头像简介、接游戏圈、上混淆、压包体、传后台——跨三个平台的8类杂活，新手一周起。\n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当\n\n[风格]\n背景主色：#F5F7FA  \n强调色：#000000"
+  },
+  "3": {
+    "type": "screenshot",
+    "analysis": "[转录]\n实证·EVIDENCE  \n11步发布管线  \n\nINPUT  \nCocos project + AppID  \n授权确认是第一道门  \n\n推进  \n\nPUBLISH PIPELINE·11 STEPS  \n每步有产物，失败即停  \n\n01 环境预检 版本与工具链  \n02 可回退基线 记录原始状态  \n03 网络依赖审计 清无关请求  \n04 合规清理 遗留信息归零  \n05 发布资料 名称头像简介  \n06 游戏圈接入 官方按钮接口  \n07 装混淆扩展 2.x与3.x  \n08 构建小游戏 绑定你的AppID  \n09 混淆后验证 回归零失败  \n10 包体治理 4MB与30MB  \n11 上传开发版 你确认后才传  \n\n收尾  \nminigame dev version 微信小游戏后台的开发版  \n\nFIG.2 从工程体检到上传后台，AGENT 逐步推进，失败即停  \n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当。\n\n[风格]\n背景主色：白色\n强调色：橙色（十六进制近似值 #FFA500）"
+  },
+  "4": {
+    "type": "layout-text",
+    "analysis": "[转录]\n清单·CHECKLIST  \n9道人工门  \n01 版权确认 先亮授权 项目代码素材都要有权  \n02 安装与许可 逐项点头 只装官方渠道不碰破解  \n03 账号登录 本人扫码 凭证不进聊天记录  \n04 资料定稿 名称头像简介 10个候选名供你挑  \n05 上传提审发布 三步三确认 同意上传不等于同意发布  \n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当。\n\n[风格]\n背景主色：白色\n强调色：深蓝色（十六进制近似值 #333333）"
+  },
+  "5": {
+    "type": "screenshot",
+    "analysis": "[转录]\n实证·EVIDENCE  \n游戏圈这样接  \n游戏主页要个游戏圈 四步接入  \nSTEP 1 定位首页空位 设计分辨率·安全区·胶囊区，不遮核心交互 押指好按，层级低于开始游戏  \nSTEP 2 按钮图50KB内 check-game-club-asset.ps1 脚本核实实际字节数，超限压缩不糊图  \nSTEP 3 官方接口单实例 wx.createGameClubButton 只开本AppID的官方游戏圈，不伪造入口  \nSTEP 4 真机点击验收 开发者工具不算数，真机点开才算接入成功 能力未开通就如实标注，不宣称已验收 还有门禁  \n离开隐藏，重复进入只留一个 hide / destroy · one button only  \nFIG.4 50KB校验、单实例生命周期、真机验收，一步都不省  \n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当。\n\n[风格]\n背景主色：#F8FAFC\n强调色：#FFD43B"
+  },
+  "6": {
+    "type": "layout-text",
+    "analysis": "[转录]\n要点·POINT  \n混淆与包体红线  \n内置javascript-obfuscator4.1.1双版本扩展,Creator2.x与3.x不混用;混淆失败即视为构建失败;主包4MB、总包30MB双红线;回归零失败才允许上传。\n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当\n\n[风格]\n背景主色：#F5F7FA  \n强调色：#000000"
+  },
+  "7": {
+    "type": "layout-text",
+    "analysis": "[转录]\n要点·POINT  \n去哪拿怎么用  \nGitHub搜wechat-minigame-publisher-skill。把仓库发给Claude Code，备好Cocos项目路径和小游戏AppID就能开跑。完成标准8条逐一核验，收尾交一份全量报告。\n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当\n\n[风格]\n背景主色：#F5F6FA  \n强调色：#333333"
+  },
+  "8": {
+    "type": "layout-text",
+    "analysis": "[转录]\n“Agent 包办重复劳动，人守住每个关口，发布才敢真放手。”  \nWECHAT-MINIGAME-PUBLISHER-SKILL\n\n[缺陷]\n无\n\n[层级]\n大字/正文/注释的层级清晰，留白得当。\n\n[风格]\n背景主色：白色\n强调色：蓝色（十六进制近似值 #007FFF）"
+  }
+}

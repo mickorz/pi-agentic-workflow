@@ -1,0 +1,1 @@
+{"auditId":"au-5927830f","at":"2026-10-27T10:20:48.826Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"f0781b6b-d0bb-4c0a-b8e5-5a476d9b01f5","conversationId":"01a17cdf-da0c-75f3-bf68-19aeed4801d6"},"outcome":"ok","detail":"reply=`mock-effect` 是 **external-side-effect** 高风险流程，已受理待授权：\n\n- ac tokens=6204"}

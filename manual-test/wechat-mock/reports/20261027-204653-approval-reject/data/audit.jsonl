@@ -1,0 +1,2 @@
+{"auditId":"au-a93fe678","at":"2026-10-27T12:48:07.214Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"be920f36-3447-480f-9894-89c4760f755a","conversationId":"01a17d66-74c8-7528-a7d4-4ab3ae080cc4"},"outcome":"ok","detail":"reply=已受理但需要授权（高风险：外部副作用）。\n\n- **actionId**: `pa-04674268`\n- **流程** tokens=6635"}
+{"auditId":"au-aabd6cbb","at":"2026-10-27T12:48:07.311Z","actor":"mock-user","action":"am.pending.reject","target":{"actionId":"pa-04674268","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

@@ -1,0 +1,2 @@
+{"outboxId":"ob-mock-1796739167841-0","toUserId":"mock-user","text":"已启动 mock-fail（任务 tb-ca8a88e5）","at":"2026-12-08T14:12:47.841Z"}
+{"outboxId":"ob-mock-1796739171759-1","toUserId":"mock-user","text":"❌「mock-fail」失败（tb-ca8a88e5）：\nError: mock failure: e2-injected。可发「进度如何 tb…」查看详情。","at":"2026-12-08T14:12:51.759Z"}

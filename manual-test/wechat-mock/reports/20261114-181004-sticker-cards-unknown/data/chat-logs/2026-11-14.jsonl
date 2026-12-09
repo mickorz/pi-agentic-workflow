@@ -1,0 +1,3 @@
+{"ts":"2026-11-14T10:10:09.947Z","direction":"in","userId":"mock-user","text":"cherry-ice UNKNOWN 恢复","messageId":"wxm-1794651009843332300"}
+{"ts":"2026-11-14T10:10:10.085Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-77126480）","status":"sent"}
+{"ts":"2026-11-14T10:10:29.192Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-77126480）：\nError: publish prepare failed: ts\\20261114-181004-sticker-cards-unknown\\work\\sc-unk 文章目录必须建在 vault E:/Obsidian/newsky/60_Workspace/写作/单篇/ 下，禁止建在仓库内。 详见 dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。可发「进度如何 tb…」查看详情。","status":"sent"}

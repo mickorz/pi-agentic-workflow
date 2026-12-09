@@ -1,0 +1,16 @@
+{
+  "scenario": "param-extraction",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261208-223649-param-extraction",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "R3",
+      "name": "参数提取：消息内参数值进入 args 并落盘一致产物",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFileContains\": {\"file\": \"{paramOutFile}\", \"contains\": \"{paramMarker}\"}}",
+      "actual": "断言全过"
+    }
+  ]
+}

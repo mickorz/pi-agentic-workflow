@@ -1,0 +1,7 @@
+{
+  "scenario": "checkpoint-resume",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-203205-checkpoint-resume",
+  "verdict": "FAIL",
+  "steps": []
+}

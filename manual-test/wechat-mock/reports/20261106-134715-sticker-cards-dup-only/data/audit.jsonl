@@ -1,0 +1,1 @@
+{"auditId":"au-350430d4","at":"2026-11-06T05:47:19.280Z","actor":"mock-user","action":"intent.route","target":{},"outcome":"ok","detail":"intent=unsupported action=refuse confidence=0.99"}

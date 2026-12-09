@@ -7,7 +7,7 @@
 - `ls dev-docs/` 恰好列出 9 个分类子目录。
 - `docs/` 与 `docs/zh-CN/` 保持同步：同名文件、同章节结构。
 - `README.md` 中的链接可正常跳转。
-- `thirdparties/`、`dev-docs/`、`dev-examples/` 不出现在 `git status` 中。
+- `thirdparties/`、`dev-docs/`、`sandbox/` 临时产物不出现在 `git status` 中。
 
 ## 未来计划
 

@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards-unknown",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-140111-sticker-cards-unknown",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "S1",
+      "name": "sticker-cards-unknown",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"taskCompleted\", \"workflowId\": \"mock-sticker-cards\", \"timeoutSec\": 300, \"special\": {\"justified\": true}, \"reason\": \"渲染+规范化+发布全链确定性执行，180s 不够\"}",
+      "actual": "[DIAG] 等待 300s 超时\nbot最后回复: ❌「mock-sticker-cards」失败（tb-c22b20ea）： Error: expect UNKNOWN rc=2: 结果 UNKNOWN（草稿可能已创建）。publish.py 已进入 pending-unknown 保护：人工核对草稿箱后，用 --clear-pending（确认未产生）或 --resolve-media-id <id>（已产生）恢复，再重跑 --execute 同指纹（publish.py 同 Has\n服务日志尾:  / [绑定] 已自动绑定用户：mock-user（写入 E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-140111-sticker-cards-unknown\\data\\bound-user.json；后续重启免重新绑定，换人可删除该文件） / [route-stub] 命中规则: unknown-recover\ntasks尾: {\"taskBindingId\":\"tb-c22b20ea\",\"runId\":\"run-mw4kgl8f-ten5\",\"channel\":\"wechat\",\"userId\":\"mock-user\",\"workflowId\":\"mock-sticker-cards\",\"status\":\"failed\",\"createdA"
+    }
+  ]
+}

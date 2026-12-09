@@ -1,0 +1,2 @@
+{"ts":"2026-12-08T14:23:53.322Z","direction":"in","userId":"mock-user","text":"demo 演示 仓库研究 回显测试 mock-echo，marker=r2-marker，产物写到 E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261208-222349-keyword-conflict/work/r2-out.json","messageId":"wxm-1796739833143619700"}
+{"ts":"2026-12-08T14:23:53.418Z","direction":"out","userId":"mock-user","text":"已启动 mock-echo（任务 tb-d0f0b6bb）","status":"sent"}

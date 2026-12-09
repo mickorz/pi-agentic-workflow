@@ -79,7 +79,7 @@
 - **标题/摘要带包裹引号直接进微信草稿（2026-10-29）**：article.yaml 行式解析 `title: "xxx"` 不去引号，昨天发布后草稿标题成了 `"xxx"`。修复：publish.py 加 `_unquote`（读 yaml 与 CLI 参数统一去一层成对引号，ASCII 单双引号与中文弯引号）；传参侧仍约定裸串
 - `validate-plan.mjs --article-dir` 报 EISDIR（用法不匹配）——计划校验用 workflow 的 dry-run 步骤即可，别依赖该入口
 - pm2 wechat-bot 服务数据目录=仓库 `.pi-wechat/`（chat-logs/tasks.jsonl/run-attempts.jsonl 都在这）
-- 任务成功率统计：`dev-examples/wechat-stats/task_stats.py --data-dir .pi-wechat`（tasks.jsonl 同 taskBindingId 多行末行为准；原始行数≠任务数）
+- 任务成功率统计：`tools/wechat/task_stats.py --data-dir .pi-wechat`（tasks.jsonl 同 taskBindingId 多行末行为准；原始行数≠任务数）
 - 正文 md 命名=最终标题（含空格/中文标点都行，md 文件名不受 IMG_REF 限制）；article.yaml 的 title/digest 由 normalize 自动补（title=文件名去 .md，digest=首段 120 字内句读截断）
 
 ## 13. 章题用框架序号词，GEO 不可检索(2026-11-04)

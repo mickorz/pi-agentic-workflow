@@ -1,0 +1,16 @@
+{
+  "scenario": "approval-reject",
+  "mode": "integration",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-182000-approval-reject",
+  "verdict": "FAIL",
+  "steps": [
+    {
+      "caseId": "A2",
+      "name": "授权拒绝：拒绝后 PendingAction rejected 且零执行",
+      "ok": false,
+      "stage": "expect-timeout",
+      "expected": "{\"type\": \"pendingActionStatus\", \"workflowId\": \"mock-effect\", \"status\": \"rejected\", \"timeoutSec\": 60}",
+      "actual": "[DIAG] 等待 60s 超时\nbot最后回复: `mock-effect` 是 **external-side-effect** 高风险流程，已受理待授权：  - actionId: `pa-57c58405` - 参数: outFile → `.../20261027-182000-approval-reject/work/a2-out.txt`, anchor → `a2-anchor`  请在聊天中明确回复「批准」后我才会继续执行（工具无法代替你授权）。\n服务日志尾: Ctrl-C 仅停止 Bot（运行中任务不受影响，可用 pi-workflow resume <runId> 恢复） /  / [绑定] 已自动绑定用户：mock-user（写入 E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261027-182000-approval-reject\\data\\bound-user.json；后续重启免重新绑定，换人可删除该文件）\n挂起授权: {\"pa-57c58405\": \"pending\"}"
+    }
+  ]
+}

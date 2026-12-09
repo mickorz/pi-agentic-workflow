@@ -1,0 +1,2 @@
+{"taskBindingId":"tb-dda4d54f","runId":"run-mxes3c8d-5fpy","channel":"wechat","userId":"mock-user","workflowId":"mock-slow","status":"running","createdAt":"2026-12-08T14:12:18.758Z","updatedAt":"2026-12-08T14:12:18.758Z","messageId":"wxm-1796739138473008200"}
+{"taskBindingId":"tb-dda4d54f","runId":"run-mxes3c8d-5fpy","channel":"wechat","userId":"mock-user","workflowId":"mock-slow","status":"interrupted","createdAt":"2026-12-08T14:12:18.758Z","updatedAt":"2026-12-08T14:12:28.686Z","messageId":"wxm-1796739138473008200"}

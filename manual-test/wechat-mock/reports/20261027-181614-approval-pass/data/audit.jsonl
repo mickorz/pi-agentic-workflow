@@ -1,0 +1,2 @@
+{"auditId":"au-fda585fb","at":"2026-10-27T10:17:16.080Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"9b296e28-a5db-4e96-b51a-9ff978336780","conversationId":"01a17cdc-8a4a-7177-8f5a-5f9e41b1b42f"},"outcome":"ok","detail":"reply=`mock-effect` 是外部副作用流程，需要你在聊天中明确批准后才会执行：\n\n- **流程**：mock-effe tokens=6143"}
+{"auditId":"au-203080db","at":"2026-10-27T10:17:16.598Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-55bdb840","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

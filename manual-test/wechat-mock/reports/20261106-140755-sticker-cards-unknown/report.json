@@ -1,0 +1,16 @@
+{
+  "scenario": "sticker-cards-unknown",
+  "mode": "deterministic",
+  "runDir": "E:\\WorkProjects\\pi-agentic-workflow\\dev-examples\\manual-test\\wechat-mock\\reports\\20261106-140755-sticker-cards-unknown",
+  "verdict": "PASS",
+  "steps": [
+    {
+      "caseId": "S1",
+      "name": "sticker-cards-unknown",
+      "ok": true,
+      "stage": "assert",
+      "expected": "{\"assertFile\": [\"{runDir}/work/sc-unk-out.txt\"], \"assertFileContains\": {\"file\": \"{runDir}/work/sc-unk-out.txt\", \"contains\": \"markers=BUILD,RENDER,NORMALIZE,APPR",
+      "actual": "断言全过"
+    }
+  ]
+}
