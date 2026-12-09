@@ -2,7 +2,7 @@
  * T0.1 最小桥接实验验收脚本(GZH 排版工作台,方案 V2)
  *
  * 用法(仓库根目录):
- *   cd dev-examples/gzh-preview && npm install && node check_t01.mjs
+ *   cd packages/gzh-preview && npm install && node check_t01.mjs
  *
  * 前提:本机 ms-playwright 已有 chromium(本仓库 web/e2e 环境);脚本自起静态 HTTP 服务。
  * 输出契约:逐项 [OK]/[FAIL] + 结尾 === T01 ALL DONE PASS=n FAIL=m ===
@@ -46,7 +46,7 @@ async function waitServerReady(maxMs = 15000) {
   const start = Date.now();
   while (Date.now() - start < maxMs) {
     try {
-      const res = await fetch(`${BASE}/dev-examples/gzh-preview/test-host.html`);
+      const res = await fetch(`${BASE}/packages/gzh-preview/test-host.html`);
       if (res.ok) return true;
     } catch {
       /* 服务未起,继续等 */
@@ -92,7 +92,7 @@ async function main() {
     // ---------- B/C hosted 模式 ----------
     const pageB = await ctx.newPage();
     // 先模拟同 Origin 下用户独立草稿(hosted 会话最坏场景)
-    await pageB.goto(`${BASE}/dev-examples/gzh-preview/test-host.html`);
+    await pageB.goto(`${BASE}/packages/gzh-preview/test-host.html`);
     await pageB.evaluate(() => {
       localStorage.setItem('markdownInput', 'USER-STANDALONE-DRAFT');
       localStorage.setItem('currentStyle', 'wechat-default');

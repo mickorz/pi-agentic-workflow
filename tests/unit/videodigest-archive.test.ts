@@ -12,9 +12,9 @@ import { WorkflowRegistry } from "../../src/dispatch/registry.js";
 import { readFileSync as rf } from "node:fs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SCRIPT = path.join(ROOT, "dev-examples/videodigest/scripts/archive_inspire.py");
-const DSL = path.join(ROOT, "dev-examples/videodigest/scripts/videodigest_extract.js");
-const REGISTRY = path.join(ROOT, "dev-examples/videodigest/registry.json");
+const SCRIPT = path.join(ROOT, "packages/videodigest/scripts/archive_inspire.py");
+const DSL = path.join(ROOT, "packages/videodigest/scripts/videodigest_extract.js");
+const REGISTRY = path.join(ROOT, "packages/videodigest/registry.json");
 
 // Windows 上 python3 是 Store 占位符，探测可用解释器（同 videodigest_extract.js PY_PROBE，见 experience/windows-python-subprocess-gbk-and-python3-alias.md）
 function pickPython(): string {

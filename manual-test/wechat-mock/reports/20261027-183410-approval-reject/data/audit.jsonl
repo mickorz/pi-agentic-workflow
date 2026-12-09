@@ -1,2 +1,0 @@
-{"auditId":"au-3723f6cc","at":"2026-10-27T10:34:50.578Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"8bfdf3d0-9d26-46c2-9e2e-a0a3dd27fa68","conversationId":"01a17cec-d8a6-730c-bdad-4335c92273b1"},"outcome":"ok","detail":"reply=`mock-effect` 是外部副作用流程（风险等级 external-side-effect），已提交审批请求：\n\n tokens=913"}
-{"auditId":"au-775baf2f","at":"2026-10-27T10:34:50.584Z","actor":"mock-user","action":"am.pending.reject","target":{"actionId":"pa-b61c5fba","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

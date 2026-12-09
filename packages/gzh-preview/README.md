@@ -1,24 +1,25 @@
-# gzh-preview(GZH 排版工作台开发沙盒)
+# gzh-preview(GZH 排版预览工具链)
 
-一主题一子目录约定(dev-examples README):本目录是 GZH Article Preview & Layout Studio 的
-开发期沙盒,验收脚本与 fixture 都在这里;方案与报告见
+包化毕业(R2, 2026-12-09):从 dev-examples 沙盒毕业为工具包;open_preview.py 是
+gzh-article-craft skill 的生产预览入口,其余为可重复执行验收套件;方案与报告见
+dev-docs/planning/completed/ 与 dev-docs/progress-result/GZH-P*.md。
 `dev-docs/planning/2026-11-03-GZH排版工作台执行方案.md` 与 `dev-docs/progress-result/GZH-P*.md`。
 
 ## 验收脚本(全部可重复执行,仓库根目录)
 
 ```bash
 # T0.1 编辑器桥接(独立模式零回归 + hosted 协议 + 草稿零污染)
-cd dev-examples/gzh-preview && npm install && node check_t01.mjs
+cd packages/gzh-preview && npm install && node check_t01.mjs
 
 # P0 API 套件(鉴权/列表/加载重写/签名图片/保存往返/锁/hash/路径逃逸/check_state 兼容)
 # 前提:仓库根已 npm run build
-python dev-examples/gzh-preview/run_p0_suite.py
+python packages/gzh-preview/run_p0_suite.py
 
 # P0 浏览器全栈 E2E(React 页 + iframe + 保存落盘 + 重开一致 + 导出 layout.html)
-node dev-examples/gzh-preview/check_e2e.mjs
+node packages/gzh-preview/check_e2e.mjs
 
 # P2 layout-html 模式(publish --html-file,mock 零触网)
-python dev-examples/gzh-preview/run_p2_layout_test.py
+python packages/gzh-preview/run_p2_layout_test.py
 ```
 
 输出契约均为 `[OK]/[FAIL]` + 结尾 `=== ... PASS=n FAIL=m ===`。

@@ -28,7 +28,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "dev-examples" / "content-intelligence" / "collectors"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "packages" / "content-intelligence" / "collectors"))
 from collect_common import ChromeUse, BrowserLock, out, fail  # noqa: E402
 
 DEFAULT_OUT_ROOT = "templates/xiaolvshu"

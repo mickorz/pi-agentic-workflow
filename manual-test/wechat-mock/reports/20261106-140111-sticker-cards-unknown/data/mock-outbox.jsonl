@@ -1,2 +1,0 @@
-{"outboxId":"ob-mock-1793944875940-0","toUserId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-c22b20ea）","at":"2026-11-06T06:01:15.940Z"}
-{"outboxId":"ob-mock-1793944895255-1","toUserId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-c22b20ea）：\nError: expect UNKNOWN rc=2: 结果 UNKNOWN（草稿可能已创建）。publish.py 已进入 pending-unknown 保护：人工核对草稿箱后，用 --clear-pending（确认未产生）或 --resolve-media-id <id>（已产生）恢复，再重跑 --execute 同指纹（publish.py 同 Hash 复用不会重复建草稿） === PUBLISH DONE (UNKNOWN) ===。可发「进度如何 tb…」查看详情。","at":"2026-11-06T06:01:35.255Z"}

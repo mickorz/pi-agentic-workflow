@@ -1,2 +1,0 @@
-{"ts":"2026-11-05T09:34:44.893Z","direction":"in","userId":"mock-user","text":"失败测试 mock-fail，reason=e2-injected","messageId":"wxm-1793871284751871600"}
-{"ts":"2026-11-05T09:34:44.968Z","direction":"out","userId":"mock-user","text":"已启动 mock-fail（任务 tb-4d1b4c2f）","status":"sent"}

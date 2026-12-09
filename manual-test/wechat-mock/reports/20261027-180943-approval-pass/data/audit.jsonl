@@ -1,1 +1,0 @@
-{"auditId":"au-b1fe078d","at":"2026-10-27T10:11:06.432Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"b43146f8-ce19-42a3-9c58-e86f5e9f51c4","conversationId":"01a17cd6-7af6-715c-8995-8917242d9923"},"outcome":"ok","detail":"reply=仍处于待批准状态（`actionId: pa-11a79cbb`）——系统要求你在聊天中**明确批准**，我无法代替你授 tokens=2700"}

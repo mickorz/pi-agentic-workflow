@@ -12,7 +12,7 @@ description: 采集微信公众号文章全文与图片，落盘为 xiaolvshu �
 ## 边界
 
 - **只采集与落盘**：不做视觉分析（图片分析用 zai 视觉模型另行逐张分析，参考 `templates/xiaolvshu/一行JSON动态架构图/图片分析.md` 的六维度口径）、不改正文、不直接进 xiaolvshu 制作流程
-- 输入必须是 mp.weixin.qq.com 文章链接；搜狗搜索**发现**文章走 `dev-examples/content-intelligence/collectors/mp_collect.py search`（content-intelligence 管辖），本 skill 不重复
+- 输入必须是 mp.weixin.qq.com 文章链接；搜狗搜索**发现**文章走 `packages/content-intelligence/collectors/mp_collect.py search`（content-intelligence 管辖），本 skill 不重复
 - 产物目录 `templates/` 已 gitignore（第三方素材，仅本地参照），**不提交仓库**
 
 ## 用法
@@ -34,7 +34,7 @@ templates/xiaolvshu/<标题>/
 
 ## 实现要点
 
-- 链路复用 `dev-examples/content-intelligence/collectors/collect_common.py`（chrome-use 驱动真实 Chrome + 全局浏览器锁，与生图/其他采集互斥）
+- 链路复用 `packages/content-intelligence/collectors/collect_common.py`（chrome-use 驱动真实 Chrome + 全局浏览器锁，与生图/其他采集互斥）
 - 正文取 `#js_content` innerHTML，本地 HTMLParser 解析（标准库零依赖）：块级文本段 + `<img data-src>` 懒加载优先，script/style/svg 内容跳过
 - 图片下载带 `Referer: https://mp.weixin.qq.com/`；单张失败不中断整组（warnings 列出，md 内标注"下载失败"）
 - 离线自检：`python scripts/collect_mp_article_Example.py`（13 项断言，无网络依赖）

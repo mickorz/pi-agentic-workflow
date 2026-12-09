@@ -1,2 +1,0 @@
-{"outboxId":"ob-0a58f26b","userId":"mock-user","kind":"info","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-e7519287\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","status":"pending","attempts":0,"createdAt":"2026-10-27T10:15:28.269Z"}
-{"outboxId":"ob-0a58f26b","userId":"mock-user","kind":"info","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-e7519287\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","status":"sent","attempts":0,"createdAt":"2026-10-27T10:15:28.269Z","sentAt":"2026-10-27T10:15:28.498Z"}

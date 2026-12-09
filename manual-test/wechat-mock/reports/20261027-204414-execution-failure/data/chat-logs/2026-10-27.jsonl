@@ -1,3 +1,0 @@
-{"ts":"2026-10-27T12:44:22.359Z","direction":"in","userId":"mock-user","text":"失败测试 mock-fail，reason=e2-injected","messageId":"wxm-1793105062205803000"}
-{"ts":"2026-10-27T12:44:22.452Z","direction":"out","userId":"mock-user","text":"已启动 mock-fail（任务 tb-4f13c909）","status":"sent"}
-{"ts":"2026-10-27T12:44:26.849Z","direction":"out","userId":"mock-user","text":"❌「mock-fail」失败（tb-4f13c909）：\nError: mock failure: e2-injected。可发「进度如何 tb…」查看详情。","status":"sent"}

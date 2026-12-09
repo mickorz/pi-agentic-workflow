@@ -1,2 +1,0 @@
-{"auditId":"au-dd5ac111","at":"2026-12-08T14:17:56.090Z","actor":"mock-user","action":"intent.route","target":{"workflowId":"mock-market-analysis","runId":"run-mxesaki9-rj30","taskBindingId":"tb-40b57cc4"},"outcome":"ok","detail":"intent=execute_workflow action=start_execution confidence=0.99"}
-{"auditId":"au-47544d2e","at":"2026-12-08T14:17:56.092Z","actor":"mock-user","action":"run.start","target":{"runId":"run-mxesaki9-rj30","taskBindingId":"tb-40b57cc4","workflowId":"mock-market-analysis"},"outcome":"ok"}

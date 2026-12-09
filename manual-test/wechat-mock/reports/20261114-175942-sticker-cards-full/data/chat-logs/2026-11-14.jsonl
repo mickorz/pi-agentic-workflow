@@ -1,3 +1,0 @@
-{"ts":"2026-11-14T09:59:57.594Z","direction":"in","userId":"mock-user","text":"apple-pie 小绿书全链","messageId":"wxm-1794650397485988700"}
-{"ts":"2026-11-14T09:59:57.829Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-9f95de95）","status":"sent"}
-{"ts":"2026-11-14T10:00:16.806Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-9f95de95）：\nError: publish prepare failed: orts\\20261114-175942-sticker-cards-full\\work\\sc-full 文章目录必须建在 vault E:/Obsidian/newsky/60_Workspace/写作/单篇/ 下，禁止建在仓库内。 详见 dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md。可发「进度如何 tb…」查看详情。","status":"sent"}

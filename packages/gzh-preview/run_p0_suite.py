@@ -2,9 +2,9 @@
 """GZH 排版工作台 P0 验收套件(T0.5,API 级;方案 V2 第七节)。
 
 用法(仓库根):
-    python dev-examples/gzh-preview/run_p0_suite.py
+    python packages/gzh-preview/run_p0_suite.py
 
-前提:已 npm run build(Server 走 dist);fixture 文章在 dev-examples/gzh-preview/fixture-vault。
+前提:已 npm run build(Server 走 dist);fixture 文章在 packages/gzh-preview/fixture-vault。
 输出契约:逐项 [OK]/[FAIL]/[SKIP] + 结尾 === P0 SUITE DONE PASS=n FAIL=m SKIP=k ===
 
 覆盖:鉴权 401 / 文章列表 / 加载重写(真实中文文件名+GIF) / 签名图片 200+MIME /

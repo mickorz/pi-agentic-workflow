@@ -1,3 +1,0 @@
-{"ts":"2026-12-08T14:13:16.107Z","direction":"in","userId":"mock-user","text":"市场分析: mock正常主题","messageId":"wxm-1796739196067273400"}
-{"ts":"2026-12-08T14:13:16.226Z","direction":"out","userId":"mock-user","text":"已启动 mock-market-analysis（任务 tb-2d6f5c93）","status":"sent"}
-{"ts":"2026-12-08T14:13:20.109Z","direction":"out","userId":"mock-user","text":"❌「mock-market-analysis」失败（tb-2d6f5c93）：\nError: probe 解析失败(详见 outFile)。可发「进度如何 tb…」查看详情。","status":"sent"}

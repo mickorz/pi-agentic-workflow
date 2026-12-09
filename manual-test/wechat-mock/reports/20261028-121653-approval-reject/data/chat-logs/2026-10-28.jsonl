@@ -1,6 +1,0 @@
-{"ts":"2026-10-28T04:16:57.360Z","direction":"in","userId":"mock-user","text":"执行 mock-effect 流程（副作用测试）：outFile 参数用 E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261028-121653-approval-reject/work/a2-out.txt，anchor 参数用 a2-anchor","messageId":"wxm-1793161017264283900"}
-{"ts":"2026-10-28T04:17:23.061Z","direction":"out","userId":"mock-user","text":"⏳ 待审批流程\n流程：mock-effect\n编号：pa-9fe42093\n\n回复「批准」执行；回复「拒绝」取消（多项待审批可用「批准 序号」）。","status":"sent"}
-{"ts":"2026-10-28T04:17:29.983Z","direction":"out","userId":"mock-user","text":"这是**高风险流程（external-side-effect）**，需要你明确批准才会执行。\n\n- **actionId**: `pa-9fe42093`\n- **流程**: mock-effect（批准后向 outFile 落盘产物）\n\n回复「批准」或「批准执行 pa-9fe42093」后我会继续。","status":"sent"}
-{"ts":"2026-10-28T04:17:29.987Z","direction":"in","userId":"mock-user","text":"拒绝","messageId":"wxm-1793161044776509500"}
-{"ts":"2026-10-28T04:17:30.008Z","direction":"out","userId":"mock-user","text":"🚫 已拒绝 mock-effect 的执行请求","status":"sent"}
-{"ts":"2026-10-28T04:17:32.472Z","direction":"in","userId":"mock-user","text":"拒绝","messageId":"wxm-1793161052283243500"}

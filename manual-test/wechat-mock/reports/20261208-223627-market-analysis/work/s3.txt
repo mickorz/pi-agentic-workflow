@@ -1,1 +1,0 @@
-report OK partial ["probe raw: {\"vault_root\": \"E:\\\\WorkProjects\\\\pi-agentic-workflow\\\\dev-examples\\\\manual-test\\\\wechat-mock\\\\repor","idem raw: {\"exists\": false, \"ok\": true}\r","begin raw: {\"analysisId\": \"MA-20261208-002\", \"ok\": true}\r","report :: {\"ok\": true, \"report_rel\": \"60_Workspace/写作/市场分析/20261208-mock部分覆盖主题.md\"}\r"]

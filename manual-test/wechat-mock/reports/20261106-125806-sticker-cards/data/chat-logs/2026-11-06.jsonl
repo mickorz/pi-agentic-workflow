@@ -1,3 +1,0 @@
-{"ts":"2026-11-06T04:58:10.922Z","direction":"in","userId":"mock-user","text":"小绿书卡片GateB mockstikercards gatbf1","messageId":"wxm-1793941090801344500"}
-{"ts":"2026-11-06T04:58:11.025Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-3e5f4940）","status":"sent"}
-{"ts":"2026-11-06T04:58:15.708Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-3e5f4940）：\nReferenceError: require is not defined。可发「进度如何 tb…」查看详情。","status":"sent"}

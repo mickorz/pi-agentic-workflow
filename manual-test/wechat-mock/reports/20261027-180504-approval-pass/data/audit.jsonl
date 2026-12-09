@@ -1,1 +1,0 @@
-{"auditId":"au-1720e46e","at":"2026-10-27T10:06:48.262Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"73a29180-c569-4fb9-87a7-7b19f599b327","conversationId":"01a17cd2-644c-7586-b754-95627c2f3474"},"outcome":"ok","detail":"reply=`mock-effect`（Mock 副作用，风险等级 external-side-effect）已受理，需你明确批准才 tokens=1136"}

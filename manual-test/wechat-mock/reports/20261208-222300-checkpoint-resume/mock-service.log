@@ -1,4 +1,0 @@
-wechat-dispatch 已启动（routing-mode=legacy，registry=7 个流程，scripts=E:\WorkProjects\pi-agentic-workflow\dev-examples\manual-test\wechat-mock\scenarios\fixtures，data=E:\WorkProjects\pi-agentic-workflow\dev-examples\manual-test\wechat-mock\reports\20261208-222300-checkpoint-resume\data，client=MOCK）
-用户绑定：已绑定用户（E:\WorkProjects\pi-agentic-workflow\dev-examples\manual-test\wechat-mock\reports\20261208-222300-checkpoint-resume\data\bound-user.json）：mock-user（换人可删除该文件）
-任务指令：任务列表 / 进度如何 / 取消任务 / 恢复任务 / 批准 / 拒绝
-Ctrl-C 仅停止 Bot（运行中任务不受影响，可用 pi-workflow resume <runId> 恢复）

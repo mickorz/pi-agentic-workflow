@@ -1,3 +1,0 @@
-{"ts":"2026-11-06T05:11:54.433Z","direction":"in","userId":"mock-user","text":"小绿书卡片GateB mockstikercards gatbf1","messageId":"wxm-1793941914308459700"}
-{"ts":"2026-11-06T05:11:54.511Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-63ba46ff）","status":"sent"}
-{"ts":"2026-11-06T05:11:58.623Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-63ba46ff）：\nError: build_html failed: ts/20261106-131150-sticker-cards/work/sticker-full/_cards --cards-dir E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261106-131150-sticker-cards/work/sticker-full。可发「进度如何 tb…」查看详情。","status":"sent"}

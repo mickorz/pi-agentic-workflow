@@ -14,7 +14,7 @@ description: 采集小红书笔记标题/正文/作者/标签/互动数+图片�
 - **只采集与落盘**：不做视觉分析、不直接进 xiaolvshu 制作流程
 - **需要用户 Chrome 开着且小红书登录态有效**（登录墙在采集时显式报错，不静默降级）
 - 视频笔记暂不支持（只采图文）；产物目录 `templates/` 已 gitignore（第三方素材仅本地参照），**不提交仓库**
-- 搜索发现笔记走 `dev-examples/content-intelligence/collectors/xhs_collect.py search`（content-intelligence 管辖），本 skill 只收单篇详情
+- 搜索发现笔记走 `packages/content-intelligence/collectors/xhs_collect.py search`（content-intelligence 管辖），本 skill 只收单篇详情
 
 ## 用法
 

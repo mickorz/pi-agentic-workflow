@@ -1,3 +1,0 @@
-{"ts":"2026-11-06T05:17:31.265Z","direction":"in","userId":"mock-user","text":"小绿书卡片GateB mockstikercards gatbf1","messageId":"wxm-1793942251187723700"}
-{"ts":"2026-11-06T05:17:31.359Z","direction":"out","userId":"mock-user","text":"已启动 mock-sticker-cards（任务 tb-15b5660c）","status":"sent"}
-{"ts":"2026-11-06T05:17:35.442Z","direction":"out","userId":"mock-user","text":"❌「mock-sticker-cards」失败（tb-15b5660c）：\nError: build_html failed: OT] build_html.py: error: unrecognized arguments: --cards-dir E:/WorkProjects/pi-agentic-workflow/dev-examples/manual-test/wechat-mock/reports/20261106-131726-sticker-cards/work/sticker-full/_cards。可发「进度如何 tb…」查看详情。","status":"sent"}

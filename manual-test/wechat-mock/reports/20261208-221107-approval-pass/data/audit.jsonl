@@ -1,2 +1,0 @@
-{"auditId":"au-4d060cce","at":"2026-12-08T14:11:37.105Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"65bc4ff1-89f6-43e4-a50a-9c110215092f","conversationId":"01a255fe-823c-70f7-9285-faaae7378dac"},"outcome":"ok","detail":"reply=流程已受理但被授权门拦截，需要你在聊天中明确批准才能执行：\n\n- **流程**：mock-effect（外部副作用，批准 tokens=8163"}
-{"auditId":"au-e7d16a3d","at":"2026-12-08T14:11:37.232Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-5079da9a","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

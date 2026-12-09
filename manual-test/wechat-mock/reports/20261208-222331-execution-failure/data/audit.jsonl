@@ -1,2 +1,0 @@
-{"auditId":"au-7fe9ae6a","at":"2026-12-08T14:23:35.343Z","actor":"mock-user","action":"intent.route","target":{"workflowId":"mock-fail","runId":"run-mxeshuau-tgn7","taskBindingId":"tb-3a295574"},"outcome":"ok","detail":"intent=execute_workflow action=start_execution confidence=0.99"}
-{"auditId":"au-9c2f9a02","at":"2026-12-08T14:23:35.344Z","actor":"mock-user","action":"run.start","target":{"runId":"run-mxeshuau-tgn7","taskBindingId":"tb-3a295574","workflowId":"mock-fail"},"outcome":"ok"}

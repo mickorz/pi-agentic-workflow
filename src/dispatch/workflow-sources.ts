@@ -10,5 +10,6 @@ export const WX_ARTICLE_ROOT = "packages/wx-article";
 /** 生产缺省工作流来源（wechat start 无 --registry 时启用；显式 --registry 走 legacy 单来源模式） */
 export const DEFAULT_WORKFLOW_SOURCES: Array<{ id: string; root: string; registry: string }> = [
   { id: "wx-article", root: WX_ARTICLE_ROOT, registry: "registry.json" },
+  { id: "videodigest", root: "packages/videodigest", registry: "registry.json" },
   { id: "sandbox", root: "dev-examples", registry: "am-p0/registry.json" },
 ];

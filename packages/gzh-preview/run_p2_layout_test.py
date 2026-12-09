@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GZH P2 layout-html 模式测试(publish.py --html-file,纯 mock 零触网)。
 
-用法:python dev-examples/gzh-preview/run_p2_layout_test.py
+用法:python packages/gzh-preview/run_p2_layout_test.py
 覆盖:layout 模式入箱成功 / 与 convert_md 模式哈希不碰撞 / layout 变更触发草稿更新 /
      layout 未变更复用(不重复建稿) / html-file 缺失报错。
 输出:[OK]/[FAIL] + === P2 LAYOUT DONE PASS=n FAIL=m ===

@@ -1,2 +1,0 @@
-{"auditId":"au-b5680299","at":"2026-10-27T12:43:20.068Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"b13b1ed0-1b25-4228-aa8b-1e6027d6b8c5","conversationId":"01a17d62-47be-728c-8ea6-e9cc55f9b0a7"},"outcome":"ok","detail":"reply=`mock-effect` 是外部副作用流程（高风险），已受理为待审批操作：\n\n- **actionId**: `pa- tokens=6647"}
-{"auditId":"au-6d27b772","at":"2026-10-27T12:43:20.390Z","actor":"mock-user","action":"am.pending.reject","target":{"actionId":"pa-66166af1","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

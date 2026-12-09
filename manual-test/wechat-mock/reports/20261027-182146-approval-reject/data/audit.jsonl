@@ -1,2 +1,0 @@
-{"auditId":"au-f4ec08e6","at":"2026-10-27T10:22:31.256Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"b7d507fd-6aa8-408c-b061-573f979a2d19","conversationId":"01a17ce1-7787-723c-b830-2387164ea577"},"outcome":"ok","detail":"reply=`mock-effect` 已受理，但因是**外部副作用流程（external-side-effect）**，触发了授权 tokens=6280"}
-{"auditId":"au-743a5408","at":"2026-10-27T10:22:31.264Z","actor":"mock-user","action":"am.pending.reject","target":{"actionId":"pa-fcd8cc6f","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

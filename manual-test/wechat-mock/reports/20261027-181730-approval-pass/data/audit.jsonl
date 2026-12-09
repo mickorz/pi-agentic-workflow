@@ -1,2 +1,0 @@
-{"auditId":"au-6b130a80","at":"2026-10-27T10:18:16.911Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"a0317667-1c02-4ea3-842c-5ab6e3a14090","conversationId":"01a17cdd-9125-76e6-b456-2e23e54a2bc8"},"outcome":"ok","detail":"reply=已受理，但 `mock-effect` 是**外部副作用**风险等级，需你在聊天中明确批准后才会执行。\n\n- actio tokens=1073"}
-{"auditId":"au-6b835413","at":"2026-10-27T10:18:17.105Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-2c211b2b","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

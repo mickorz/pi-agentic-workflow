@@ -1,2 +1,0 @@
-{"outboxId":"ob-mock-1793095114865-0","toUserId":"mock-user","text":"已启动 mock-fail（任务 tb-71b6a8a6）","at":"2026-10-27T09:58:34.865Z"}
-{"outboxId":"ob-mock-1793095117078-1","toUserId":"mock-user","text":"❌「mock-fail」失败（tb-71b6a8a6）：\nError: mock failure: e2-injected。可发「进度如何 tb…」查看详情。","at":"2026-10-27T09:58:37.078Z"}

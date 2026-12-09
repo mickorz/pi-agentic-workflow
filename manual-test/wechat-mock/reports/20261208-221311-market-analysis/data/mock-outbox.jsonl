@@ -1,2 +1,0 @@
-{"outboxId":"ob-mock-1796739196225-0","toUserId":"mock-user","text":"已启动 mock-market-analysis（任务 tb-2d6f5c93）","at":"2026-12-08T14:13:16.225Z"}
-{"outboxId":"ob-mock-1796739200108-1","toUserId":"mock-user","text":"❌「mock-market-analysis」失败（tb-2d6f5c93）：\nError: probe 解析失败(详见 outFile)。可发「进度如何 tb…」查看详情。","at":"2026-12-08T14:13:20.108Z"}

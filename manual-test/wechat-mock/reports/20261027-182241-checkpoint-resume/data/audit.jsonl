@@ -1,3 +1,0 @@
-{"auditId":"au-13c05d80","at":"2026-10-27T10:22:50.967Z","actor":"mock-user","action":"intent.route","target":{"workflowId":"mock-slow","runId":"run-mvqjegwm-zyxe","taskBindingId":"tb-8d2899ae"},"outcome":"ok","detail":"intent=execute_workflow action=start_execution confidence=0.99"}
-{"auditId":"au-5dd8cada","at":"2026-10-27T10:22:50.975Z","actor":"mock-user","action":"run.start","target":{"runId":"run-mvqjegwm-zyxe","taskBindingId":"tb-8d2899ae","workflowId":"mock-slow"},"outcome":"ok"}
-{"auditId":"au-f422f82d","at":"2026-10-27T10:23:07.216Z","actor":"mock-user","action":"intent.route","target":{},"outcome":"ok","detail":"intent=unsupported action=refuse confidence=0.00"}

@@ -85,20 +85,20 @@ test("wx-article 包 registry：三个 obsidian 流程在册且契约正确（P1
   assert.match(search.description, /检索/);
 });
 
-test("registry 存量不回归：P1.5 拆分后基线 wx-article 22 条 / am-p0(sandbox) 4 条（2026-12-08）", () => {
+test("registry 存量不回归：基线 wx-article 22 条 / am-p0(sandbox) 3 条 demo（R1 videodigest 毕业后，2026-12-09）", () => {
   for (const [reg, expect] of [
     [REGISTRIES[0], 22],
-    [REGISTRIES[1], 4],
+    [REGISTRIES[1], 3],
   ] as const) {
     const { registry, issues } = WorkflowRegistry.loadFromFile(reg.path);
     assert.deepEqual(issues, [], `${reg.path}: 无坏条目`);
     assert.equal(registry.all(false).length, expect, `${reg.path}`);
   }
-  // 拆分后 am-p0（sandbox 源）只余 4 条 demo/沙盒条目，不再含 wx-article 生产流程
+  // 拆分后 am-p0（sandbox 源）只余 3 条 demo（videodigest-extract 已毕业 R1），不再含生产流程
   const { registry: sandbox } = WorkflowRegistry.loadFromFile(REGISTRIES[1]!.path);
   assert.deepEqual(
     sandbox.all(false).map((r) => r.workflowId).sort(),
-    ["long-demo", "translate", "videodigest-extract", "write-demo"],
+    ["long-demo", "translate", "write-demo"],
   );
 });
 

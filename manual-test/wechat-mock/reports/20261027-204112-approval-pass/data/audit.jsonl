@@ -1,2 +1,0 @@
-{"auditId":"au-c8b0a39d","at":"2026-10-27T12:42:15.558Z","actor":"mock-user","action":"am.turn.completed","target":{"agentTurnId":"397a6b16-7e68-462d-a895-969dcc2b99c2","conversationId":"01a17d61-3702-7372-9b5a-8c8f9f373ed8"},"outcome":"ok","detail":"reply=已受理，但这是**高风险流程**（外部副作用），需要你在聊天中明确批准后才会执行：\n\n- 流程：`mock-effect tokens=6636"}
-{"auditId":"au-7ac1a94a","at":"2026-10-27T12:42:16.075Z","actor":"mock-user","action":"am.pending.approve","target":{"actionId":"pa-3d622561","workflowId":"mock-effect"},"outcome":"ok","detail":"待审批 1 项，选中第 1 项"}

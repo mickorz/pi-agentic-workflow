@@ -5,7 +5,7 @@
 真实文章全文/图片/草稿 ID 不得入库,故套件日常跑合成夹具——覆盖同样的要素:
 封面图/多图/GIF(可渲染)/表格/引用/代码块/中文图片文件名/publish-state(drafted)。
 
-用法:python dev-examples/gzh-preview/make_fixture.py [--force]
+用法:python packages/gzh-preview/make_fixture.py [--force]
 输出:[OK] fixture ready: <路径>(已存在且未 --force 时 [SKIP])
 """
 from __future__ import annotations

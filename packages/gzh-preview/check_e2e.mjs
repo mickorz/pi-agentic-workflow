@@ -1,7 +1,7 @@
 /**
  * GZH 排版工作台 P0 浏览器全栈 E2E(T0.5)
  *
- * 用法(仓库根):cd dev-examples/gzh-preview && node check_e2e.mjs
+ * 用法(仓库根):cd packages/gzh-preview && node check_e2e.mjs
  * 前提:根仓库已 npm run build;web 已 npm ci;ms-playwright chromium 已装。
  *
  * 链路:vite dev(React 预览页)+ Fastify Server(gzh 路由 + 签名图片)+ huasheng iframe。

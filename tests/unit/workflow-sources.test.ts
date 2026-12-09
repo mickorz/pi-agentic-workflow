@@ -13,11 +13,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { WorkflowRegistry } from "../../src/dispatch/registry.js";
-import { DEFAULT_WORKFLOW_SOURCES, WX_ARTICLE_ROOT } from "../../src/dispatch/workflow-sources.js";
+import { DEFAULT_WORKFLOW_SOURCES } from "../../src/dispatch/workflow-sources.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
 
-test("生产默认源真仓加载：26 条（wx-article 22 + sandbox 4），sourceRoot/sourceId 注入且脚本可解析", () => {
+test("生产默认源真仓加载：26 条（wx-article 22 + videodigest 1 + sandbox 3），sourceRoot/sourceId 注入且脚本可解析", () => {
   const { registry, issues } = WorkflowRegistry.loadFromSources(
     DEFAULT_WORKFLOW_SOURCES.map((s) => ({ ...s, root: path.join(repoRoot, s.root) })),
   );
@@ -26,12 +26,16 @@ test("生产默认源真仓加载：26 条（wx-article 22 + sandbox 4），sour
   assert.equal(rows.length, 26, `总条目 26：实际 ${rows.length}`);
   for (const source of DEFAULT_WORKFLOW_SOURCES) {
     const count = rows.filter((r) => r.sourceId === source.id).length;
-    assert.equal(count, source.id === "wx-article" ? 22 : 4, `源 ${source.id} 条目数`);
+    assert.equal(count, source.id === "wx-article" ? 22 : source.id === "videodigest" ? 1 : 3, `源 ${source.id} 条目数`);
   }
   // 每条：sourceRoot = 源根绝对路径 + scriptPath 在该根下真实存在（白名单根语义）
   for (const r of rows) {
     assert.ok(r.sourceRoot, `${r.workflowId}: sourceRoot 注入`);
-    assert.equal(r.sourceRoot, path.resolve(path.join(repoRoot, r.sourceId === "wx-article" ? WX_ARTICLE_ROOT : "dev-examples")));
+    const root =
+      r.sourceId === "wx-article" ? path.join(repoRoot, "packages/wx-article") :
+      r.sourceId === "videodigest" ? path.join(repoRoot, "packages/videodigest") :
+      path.join(repoRoot, "dev-examples");
+    assert.equal(r.sourceRoot, root);
     assert.ok(fs.existsSync(path.join(r.sourceRoot!, r.scriptPath)), `${r.workflowId}: ${r.scriptPath} 落盘存在`);
   }
 });
