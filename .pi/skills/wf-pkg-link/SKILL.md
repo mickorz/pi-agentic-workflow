@@ -2,11 +2,12 @@
 name: wf-pkg-link
 display_name: workflow 核心包链入目标项目
 description: >-
-  把本仓 @pi-agentic-workflow 五个公开包（core / storage-jsonl / pi-adapter / obsidian-extension /
-  web-server）以 junction（Windows）/ symlink（Mac）链入目标项目的 packages/@pi-agentic-workflow/ 目录，
-  本地联调迭代 workflow 执行内核，免 npm publish 循环。含幂等建链、真实目录拒覆盖安全红线、
-  workspaces 覆盖校验、只删自建链的 --unlink。Use when 用户要"把 workflow 包链到其他项目 /
-  本地联调 workflow-core / 不发 npm 直接在别的项目用 core / 目标项目接入 workflow 做联调"。
+  把本仓 @pi-agentic-workflow 的核心三包（core / storage-jsonl / pi-adapter：执行内核+持久化+Pi Agent 适配，
+  即最小接入集）以 junction（Windows）/ symlink（Mac）链入目标项目的 packages/@pi-agentic-workflow/ 目录，
+  本地联调迭代 workflow 执行内核，免 npm publish 循环。obsidian-extension / web-server 等可选宿主组件
+  不进默认集，需要时 --packages 显式点名。含幂等建链、真实目录拒覆盖安全红线、workspaces 覆盖校验、
+  只删自建链的 --unlink。Use when 用户要"把 workflow 包链到其他项目 / 本地联调 workflow-core /
+  不发 npm 直接在别的项目用 core / 目标项目接入 workflow 做联调"。
 description_zh: >-
   本仓 workflow 公开包 junction/symlink 链入目标项目 packages/ 下的本地联调工具：
   建链、幂等跳过、安全红线、workspaces 校验、安全移除。
@@ -21,7 +22,7 @@ description_zh: >-
 | 输入 | 必填 | 说明 |
 |---|---|---|
 | 目标项目路径 | 是 | 项目根目录或其 `packages/` 目录均可，脚本自动识别 |
-| 包集合 | 否 | 默认 5 个公开包：core / storage-jsonl / pi-adapter / obsidian-extension / web-server；`--packages` 覆盖 |
+| 包集合 | 否 | 默认核心三包（最小接入集）：core / storage-jsonl / pi-adapter；`--packages` 覆盖，obsidian-extension、web-server 等可选组件按需点名 |
 
 ## 流程
 

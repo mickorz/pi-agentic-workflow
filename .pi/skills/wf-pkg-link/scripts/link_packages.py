@@ -23,7 +23,8 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 SCOPE = "@pi-agentic-workflow"
-DEFAULT_PACKAGES = ["core", "storage-jsonl", "pi-adapter", "obsidian-extension", "web-server"]
+# 默认只链最小接入集（执行内核 + 持久化 + Pi Agent 适配）；obsidian-extension / web-server 是可选宿主组件，需要时 --packages 显式点名
+DEFAULT_PACKAGES = ["core", "storage-jsonl", "pi-adapter"]
 
 
 def repo_root() -> Path:
