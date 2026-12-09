@@ -1,0 +1,37 @@
+# XLS 执行报告 —— xiaolvshu ego lite 采集迁移 + 官网发现与适合性采集（2026-12-09）
+
+## 完成时间
+
+2026-12-09（commit `5e352a6`；可行性分析 `efff4c2`+`6e6322c`，方案依据 `dev-docs/research/2026-12-09/2026-12-09-egolite-迁移可行性分析.md`）
+
+## 目标
+
+用户四点定案落地：① GitHub 输入时从 README 找官网（demo 算）→ ② ego lite 实测判定是否适合截图做展示（产品展示/实例，分析完关标签）→ ③ 官网截图与 README 首屏的封面页位由用户在大纲确认时拍板 → ④ GitHub 采集整体从 chrome-use 迁 ego lite。
+
+## 交付清单
+
+1. **可行性分析**（research 文档）：路径 A（ego lite 装 chrome-use 扩展）否决（relay 多实例零实证+Space 语义冲突+价值倒挂）；路径 B（ego-browser 原生）推荐；**PoC 三步实测全过**（登录态继承/blob 页 evaluate 注入+clip 截图/page.close）+ goto 15s 默认超时坑沉淀；
+2. **SKILL.md**：
+   - 素材策略：三类→**四类**真实素材（README 首屏→官网首页→案例章节→UI 截图），采集引擎声明改 ego-browser；
+   - 「README 首屏截图」「案例章节截图」两节：chrome-use 指令改写为 ego-browser 执行要点（nodejs 脚本形态/goto timeout:60000/clip 截图/每步 page.close() 硬性纪律）；钉元素截图法适配 clip；
+   - **新增「官网发现与适合性采集」节**：官网两通道（gh api homepage 优先+README 正则兜底含 demo）→ snapshot 实见判定（适合=产品展示/实例；禁凭 README 想象）→ site-probe.md 留痕 → 截图（正方形纪律+克制最多 2 张）→ 三种结局均关标签 → 失败不阻塞；
+   - 封面双候选页位：大纲.md 素材来源行列两候选+建议，确认点 1 用户拍板；
+   - 职责边界句补官网采集；
+3. **wechat_sticker_cards.js**：规划提示词首屏条目改双候选条件式+新增官网素材条目（指定封面/证据页两形态）；
+4. **pitfalls #26**：页面不关坑补 ego-browser `page.close()` 对应（与 ego-browser skill 原生纪律同源）。
+
+## 验收证据
+
+- `pi-workflow validate` 通过；单测 10/10（script-dir+workflow-sources）；sticker-cards-full mock 场景 PASS；
+- **explainer-video 流程级实测全链闭环**（`sandbox/egolite-poc/explainer-video/`，产物不进 git）：官网双通道一致命中（gh api homepage = README "Live 60fps Studio"）→ snapshot 实见判定适合（中文 hero+产品入口+video 演示区+3 实例切换+全屏审片）→ 1494×1494 正方形 clip 截图（399KB）→ site-probe.md 全留痕 → page.close()。
+
+## 边界（未动）
+
+- image-use 生图 web 后端（chrome-use 驱动 ChatGPT，与本线无关）；
+- content-intelligence 采集器、gzh-preview 预览（各自通道）。
+
+## 遗留问题
+
+1. 截图视觉质量待用户目测确认（clip 超视口捕获行为——若有空白带需改滚动分段截变体）；
+2. 正式首篇实战（GitHub 输入新仓库全流程跑一遍）待用户发起；
+3. 多屏产品站 github-site-demo.png 补充截图路径已定义，实战首篇后再定使用频率。

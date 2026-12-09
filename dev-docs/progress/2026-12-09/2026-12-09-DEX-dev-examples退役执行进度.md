@@ -22,3 +22,9 @@
 ## 遗留
 
 见 DEX-执行报告.md 遗留节（sandbox 暂存用户产物处置、Mac 侧同步、videodigest riskLevel 复核）。
+
+---
+
+# 附：XLS —— xiaolvshu ego lite 采集迁移（2026-12-09）
+
+独立线（非 DEX 批次）：用户四点定案 → 可行性分析+PoC（chrome-use 扩展方案否决/ego-browser 原生推荐）→ SKILL.md 三节改写+官网采集新增+封面双候选 → workflow 提示词 → explainer-video 流程级实测全链闭环。commit `efff4c2`→`6e6322c`→`5e352a6`。详见 `dev-docs/progress-result/2026-12-09/XLS-执行报告.md`。
