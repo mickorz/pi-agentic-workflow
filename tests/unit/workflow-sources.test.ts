@@ -1,7 +1,7 @@
 /** P1.5（2026-12-08）：WorkflowRegistry.loadFromSources 多来源加载语义
  *
  * 覆盖：
- *  1) 生产默认源（DEFAULT_WORKFLOW_SOURCES）真仓加载：26 条、各源 sourceRoot/sourceId 注入、脚本路径可解析
+ *  1) 生产默认源（DEFAULT_WORKFLOW_SOURCES）真仓加载：23 条、各源 sourceRoot/sourceId 注入、脚本路径可解析
  *  2) 跨源重复 ID：先注册者胜 + issues 记录
  *  3) 安全边界：registry JSON 内自声明 sourceRoot/sourceId 一律被宿主注入值覆盖（白名单根不归 JSON 管）
  *  4) registry 文件缺失：该源条目为 0 + issue 提示，不炸整体
@@ -17,16 +17,16 @@ import { DEFAULT_WORKFLOW_SOURCES } from "../../src/dispatch/workflow-sources.js
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
 
-test("生产默认源真仓加载：26 条（wx-article 22 + videodigest 1 + sandbox 3），sourceRoot/sourceId 注入且脚本可解析", () => {
+test("生产默认源真仓加载：23 条（wx-article 22 + videodigest 1；R4 后两源），sourceRoot/sourceId 注入且脚本可解析", () => {
   const { registry, issues } = WorkflowRegistry.loadFromSources(
     DEFAULT_WORKFLOW_SOURCES.map((s) => ({ ...s, root: path.join(repoRoot, s.root) })),
   );
   assert.deepEqual(issues, [], `无坏条目：${issues.join("; ")}`);
   const rows = registry.all(false);
-  assert.equal(rows.length, 26, `总条目 26：实际 ${rows.length}`);
+  assert.equal(rows.length, 23, `总条目 23：实际 ${rows.length}`);
   for (const source of DEFAULT_WORKFLOW_SOURCES) {
     const count = rows.filter((r) => r.sourceId === source.id).length;
-    assert.equal(count, source.id === "wx-article" ? 22 : source.id === "videodigest" ? 1 : 3, `源 ${source.id} 条目数`);
+    assert.equal(count, source.id === "wx-article" ? 22 : 1, `源 ${source.id} 条目数`);
   }
   // 每条：sourceRoot = 源根绝对路径 + scriptPath 在该根下真实存在（白名单根语义）
   for (const r of rows) {

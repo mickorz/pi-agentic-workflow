@@ -7,9 +7,9 @@
 /** wx-article 工作流包根（P3 2026-12-08 已 git mv 到 packages/wx-article） */
 export const WX_ARTICLE_ROOT = "packages/wx-article";
 
-/** 生产缺省工作流来源（wechat start 无 --registry 时启用；显式 --registry 走 legacy 单来源模式） */
+/** 生产缺省工作流来源（wechat start 无 --registry 时启用；显式 --registry 走 legacy 单来源模式）
+ *  R4（2026-12-09）：sandbox 源退役（demo 三条删除），收敛为两个生产领域包 */
 export const DEFAULT_WORKFLOW_SOURCES: Array<{ id: string; root: string; registry: string }> = [
   { id: "wx-article", root: WX_ARTICLE_ROOT, registry: "registry.json" },
   { id: "videodigest", root: "packages/videodigest", registry: "registry.json" },
-  { id: "sandbox", root: "dev-examples", registry: "am-p0/registry.json" },
 ];

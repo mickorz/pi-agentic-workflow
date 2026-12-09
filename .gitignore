@@ -15,10 +15,6 @@ dist/
 # 本地遗留克隆（非 submodule，历史参考）
 thirdparties/pi-dynamic-workflows/
 
-# dev-examples 运行产物（评测报告/微信测试数据）
-dev-examples/router-eval/reports/
-dev-examples/github-readme-shot/
-dev-examples/*/.pi-wechat/
 
 # 仓库根运行数据（AM agent 模式产物，不入库）
 .pi-wechat/
@@ -48,12 +44,9 @@ obsidian.config.json
 packages/wx-article/scripts/draft_manager/test-fixture/vault/公众号/escape
 
 # image-gen-p0 沙盒运行产物（真实生图证据/心跳标记/运行日志）
-dev-examples/image-gen-p0/out/
-dev-examples/image-gen-p0/.pi-workflows/
 manual-test/wechat-mock/reports/
 
 # goal 实测沙盒（一次性实测产物，文章证据留盘不进 git）
-dev-examples/goal-live-test/
 
 # 本地 Server 固定 token(含密钥,不入公开库;token 丢失删掉该文件重启即重新随机)
 pi-workflow.config.json
@@ -66,8 +59,3 @@ templates/
 packages/content-intelligence/collectors/out/
 # 历史会话遗留截图/审图产物（2026-11-27 清理，不入库）
 .tmp-shots/
-dev-examples/dsh-ee-shots/
-dev-examples/zenstory-shots/
-dev-examples/home-repo-sticker/
-dev-examples/xiaolvshu-review/
-dev-examples/xiaolvshu-review-vision/review-result.txt

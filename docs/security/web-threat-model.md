@@ -25,7 +25,7 @@
 | T7 | XSS（workflow 名/日志/checkpoint 问题带 HTML） | API 全 `application/json`（无 text/html 输出点）；前端 React 文本渲染（转义） | web-security-extra（content-type 断言）+ `web/e2e/xss.spec.ts`（onerror/`<script>`/img 注入全字面渲染、`window.__xss` 未定义、pageerror=0） |
 | T8 | 错误响应泄漏内部细节 | 结构化错误体 `{code,message,details?,requestId}`；无堆栈帧/stack 字段/env 值/token 回显 | web-security-extra（脱敏全响应扫描） |
 | T9 | Schema 混入未知字段绕过 | 四个 POST 路由 JSON Schema `additionalProperties:false`（Fastify ajv `removeAdditional:false` 显式关闭静默剥离） | web-security（未知字段 400） |
-| T10 | 审批伪造/双击重复执行 | 决策带 `expectedVersion` 乐观并发；重复决策 409 或幂等重放 200，**run.completed 恰一次** | `dev-examples/v2-web/fault-suite.sh` F4/F4b（34/34）+ `web/e2e/e15-checkpoint.spec.ts`（UI/API 双路竞争） |
+| T10 | 审批伪造/双击重复执行 | 决策带 `expectedVersion` 乐观并发；重复决策 409 或幂等重放 200，**run.completed 恰一次** | v2-web fault-suite F4/F4b（34/34，沙盒已退役 2026-12-09）+ `web/e2e/e15-checkpoint.spec.ts`（UI/API 双路竞争） |
 
 ## 3. 明确不防（并说明为什么）
 
@@ -38,5 +38,5 @@
 ```bash
 npm test                                    # 含 web-security / web-security-extra / web-projects 全部安全单测
 cd web && npx playwright test --project=mock   # 浏览器 XSS / 竞争去重
-python3 dev-examples/v2-web/fault_suite.py    # 真进程故障注入（F4 审批竞争）
+# v2-web fault_suite.py 已随 dev-examples 退役（2026-12-09）；F4 竞争语义由 web-security 单测与 e2e e15 覆盖
 ```

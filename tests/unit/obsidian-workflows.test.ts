@@ -27,10 +27,9 @@ const execFileAsync = promisify(execFile);
 
 const SCRIPTS = path.resolve("packages/wx-article/scripts");
 // P1.5（2026-12-08）registry 拆分后：obsidian 三流程只存在于 wx-article 包 registry（scriptPath 相对包根）；
-// am-p0 瘦身为 sandbox 源（translate/long-demo/write-demo/videodigest-extract 4 条，scriptPath 相对 dev-examples）
+// R4（2026-12-09）：sandbox 源（am-p0）整体退役，唯一 registry = wx-article 包
 const REGISTRIES = [
   { path: path.resolve("packages/wx-article/registry.json"), prefix: "scripts/" },
-  { path: path.resolve("dev-examples/am-p0/registry.json"), prefix: "" },
 ];
 
 function readScript(file: string): string {
@@ -85,21 +84,10 @@ test("wx-article 包 registry：三个 obsidian 流程在册且契约正确（P1
   assert.match(search.description, /检索/);
 });
 
-test("registry 存量不回归：基线 wx-article 22 条 / am-p0(sandbox) 3 条 demo（R1 videodigest 毕业后，2026-12-09）", () => {
-  for (const [reg, expect] of [
-    [REGISTRIES[0], 22],
-    [REGISTRIES[1], 3],
-  ] as const) {
-    const { registry, issues } = WorkflowRegistry.loadFromFile(reg.path);
-    assert.deepEqual(issues, [], `${reg.path}: 无坏条目`);
-    assert.equal(registry.all(false).length, expect, `${reg.path}`);
-  }
-  // 拆分后 am-p0（sandbox 源）只余 3 条 demo（videodigest-extract 已毕业 R1），不再含生产流程
-  const { registry: sandbox } = WorkflowRegistry.loadFromFile(REGISTRIES[1]!.path);
-  assert.deepEqual(
-    sandbox.all(false).map((r) => r.workflowId).sort(),
-    ["long-demo", "translate", "write-demo"],
-  );
+test("registry 存量不回归：wx-article 22 条（R4 后唯一生产 registry；sandbox 源已退役，2026-12-09）", () => {
+  const { registry, issues } = WorkflowRegistry.loadFromFile(REGISTRIES[0]!.path);
+  assert.deepEqual(issues, [], `${REGISTRIES[0]!.path}: 无坏条目`);
+  assert.equal(registry.all(false).length, 22, `${REGISTRIES[0]!.path}`);
 });
 
 test("端到端：registry 实条目 → facade 预检 → 审批卡渲染（操作/digest8/预览）", async () => {

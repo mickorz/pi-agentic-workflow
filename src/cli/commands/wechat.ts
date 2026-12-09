@@ -6,8 +6,8 @@
  * 前置：WX-P0 真机 SOP 已扫码（credentials.json 存在）。
  * 用法：pi-workflow wechat login                                    —— 扫码登录/复用已有凭证（免记 wxid）
  *      pi-workflow wechat rebind                                   —— 清除旧凭据并重新扫码（换机接管/凭据失效重登）
- *      pi-workflow wechat start --registry dev-examples/am-p0/registry.json \
- *        --scripts dev-examples [--rate-max 20] [--budget-tokens 200000] [--data .pi-wechat]
+ *      pi-workflow wechat start --registry packages/videodigest/registry.json \
+ *        --scripts packages/videodigest [--rate-max 20] [--budget-tokens 200000] [--data .pi-wechat]
  *        [--routing-mode legacy|agent]（缺省 agent = Conversational Agent 模式，AM-P0；legacy 需显式指定）
  * 用户绑定（免记 wxid）：--allow-user 指定 > .pi-wechat/bound-user.json 已绑定 > 首条消息发送者自动绑定；
  *        --allow-all 接收所有用户（仅 AM-12 双账号用例，测完务必去掉）
@@ -108,13 +108,13 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
     }
     return rc;
   };
-  // 缺省场景（P1.5 定案，2026-12-08）= 多来源组合加载：wx-article 包 registry + sandbox（am-p0 瘦身后 4 条）。
+  // 缺省场景（R4 2026-12-09）= 多来源组合加载：wx-article + videodigest 两个生产领域包（sandbox 源已退役）。
   // 显式 --registry 时走 legacy 单来源模式：scriptsRoot 缺省仍为 registry 所在目录（白名单语义不变；
   // wechat-mock engine / 手动测试依赖此路径，不可破坏）
   const explicitRegistry = flag("--registry");
   const explicitScripts = flag("--scripts");
-  const registryFile = explicitRegistry ?? path.join("dev-examples", "am-p0", "registry.json");
-  const legacyScriptsRoot = explicitScripts ?? (explicitRegistry ? path.dirname(path.resolve(registryFile)) : "dev-examples");
+  const registryFile = explicitRegistry ?? ""; // legacy 分支专用；multiSource 分支不消费
+  const legacyScriptsRoot = explicitScripts ?? (explicitRegistry ? path.dirname(path.resolve(registryFile)) : "");
   // 多来源模式：条目各自带 sourceRoot（dispatcher 优先用），legacy 兼容字段退回 cwd（仅作兜底展示）
   const multiSource = !explicitRegistry && !explicitScripts;
   const scriptsRoot = multiSource ? process.cwd() : legacyScriptsRoot;
@@ -158,7 +158,7 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
     process.stderr.write(
       [
         `注册表不存在或为空：${multiSource ? DEFAULT_WORKFLOW_SOURCES.map((s) => path.join(s.root, s.registry)).join(" + ") : registryFile}`,
-        `需显式指定，如：pi-workflow wechat start --registry dev-examples/am-p0/registry.json --scripts dev-examples [--routing-mode agent]`,
+        `需显式指定，如：pi-workflow wechat start --registry packages/videodigest/registry.json --scripts packages/videodigest [--routing-mode agent]`,
       ].join("\n") + "\n",
     );
     return finish(2);

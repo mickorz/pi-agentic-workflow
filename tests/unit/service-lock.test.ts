@@ -1,6 +1,6 @@
 /**
  * service-lock 单测：原子获取、存活校验、陈锁接管、防误删
- * 对应 P0-A T1（dev-docs/planning/2026-10/2026-10-22-wechat-p0a-execution.md §3）
+ * 对应 P0-A T1（dev-docs/planning/2026-10-22/2026-10-22-wechat-p0a-execution.md §3）
  */
 
 import { test } from "node:test";

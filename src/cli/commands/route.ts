@@ -10,7 +10,7 @@
  *     一律 NOT_AUTHORIZED（执行前授权红线，CLI 不提供任何绕过手段）
  *
  * 用法：
- *   pi-workflow route --text "把 Hello world 翻译成中文" --registry dev-examples/wx-p1/registry.json
+ *   pi-workflow route --text "把 Hello world 翻译成中文" --registry packages/videodigest/registry.json
  *   pi-workflow route --text "..." --registry ... --scripts ... --execute
  *   选项：--json 机器可读输出；--model 覆盖默认模型；--channel cli|wechat（缺省 cli）
  */

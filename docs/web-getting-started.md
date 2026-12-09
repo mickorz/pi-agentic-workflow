@@ -74,7 +74,7 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/
   http://127.0.0.1:4317/api/runs/<runId>/checkpoints/<checkpointId>/decision
 ```
 
-带 UI 的完整演示脚本（真实浏览器走 New Run → 审批 → 刷新重建）：`dev-examples/v2-web/demo_web.py`。
+带 UI 的端到端演示（真实浏览器走 New Run → 审批 → 刷新重建）：`web/e2e/` Playwright 用例（v2-web 演示沙盒已于 2026-12-09 随 dev-examples 退役）。
 
 ## 5. 常见问题（FAQ / 故障排查）
 

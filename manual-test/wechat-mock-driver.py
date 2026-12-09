@@ -29,7 +29,7 @@ from pathlib import Path
 PI = shutil.which("pi-workflow") or "pi-workflow.cmd"
 NPX = shutil.which("npx") or "npx.cmd"
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]  # R3 晋升顶层后深度浅一层
 DATA_DIR = REPO / ".pi-wechat"
 INBOX = DATA_DIR / "mock-inbox.jsonl"
 OUTBOX = DATA_DIR / "mock-outbox.jsonl"

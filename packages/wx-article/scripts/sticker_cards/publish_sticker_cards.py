@@ -123,12 +123,12 @@ def main() -> int:
     # 会截胡 publish.py 向上查找致凭据找不到，且仓库内目录未 gitignore 会混入 git。
     # 文章目录必须建在 vault E:/Obsidian/newsky/60_Workspace/ 下。
     # 踩坑记录：dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md
-    _repo_root = Path(__file__).resolve().parents[4]  # sticker_cards -> scripts -> wx-article -> dev-examples -> repo
+    _repo_root = Path(__file__).resolve().parents[4]  # sticker_cards -> scripts -> wx-article -> packages -> repo（包化后深度不变）
     if not args.mock:
         try:
             rel = art_dir.resolve().relative_to(_repo_root)
-            # dev-examples/ 是开发期沙盒（mock 场景 runDir 数据目录在此），豁免守卫
-            if rel.parts and rel.parts[0] != "dev-examples":
+            # dev-examples/（历史）与 manual-test/（R3 晋升后 mock 场景 runDir 数据目录在此）是验收沙盒，豁免守卫
+            if rel.parts and rel.parts[0] not in ("dev-examples", "manual-test"):
                 print(f"[FAIL] 文章目录位于本仓库内：{art_dir}")
                 print("       文章目录必须建在 vault E:/Obsidian/newsky/60_Workspace/写作/单篇/ 下，禁止建在仓库内。")
                 print("       详见 dev-docs/experience/xiaolvshu-article-dir-must-be-in-vault.md")

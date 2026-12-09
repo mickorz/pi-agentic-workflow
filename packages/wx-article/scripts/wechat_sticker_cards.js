@@ -78,7 +78,7 @@ if (!args.article_dir) {
 {
   const guard = await command({
     executable: 'node',
-    args: ['-e', "const path=require('path');const a=path.resolve(process.argv[1]);const rel=path.relative(process.cwd(),a);const inRepo=rel && !rel.startsWith('..') && !path.isAbsolute(rel);const sandbox=rel.split(path.sep)[0]==='dev-examples';process.exit(inRepo && !sandbox ? 7 : 0)", args.article_dir],
+    args: ['-e', "const path=require('path');const a=path.resolve(process.argv[1]);const rel=path.relative(process.cwd(),a);const inRepo=rel && !rel.startsWith('..') && !path.isAbsolute(rel);const sandbox=rel.split(path.sep)[0]==='dev-examples'||rel.split(path.sep)[0]==='manual-test';process.exit(inRepo && !sandbox ? 7 : 0)", args.article_dir],
     timeoutMs: 15000, label: 'guard:article-dir-not-in-repo',
   })
   if (guard.exitCode === 7) {

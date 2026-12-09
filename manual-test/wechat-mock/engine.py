@@ -34,7 +34,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[2]  # R3 晋升顶层后深度浅一层（原 dev-examples/manual-test/wechat-mock 时为 parents[3]）
 MOCK_DIR = Path(__file__).resolve().parent
 PI = shutil.which("pi-workflow") or "pi-workflow.cmd"
 NPX = shutil.which("npx") or "npx.cmd"
