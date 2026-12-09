@@ -110,7 +110,8 @@ if (pagesExists) {
     (args.source_text ? '- 文本素材：' + args.source_text + '\n' : '') +
     (args.shots_dir ? '- 截图目录：' + args.shots_dir + '（列出其中图片，作为截图证据页素材，并把图片复制到 ' + CARD + '/assets/ 下）\n' : '') +
     '- 文章目录：' + args.article_dir + '（可读其中 md/笔记文件）\n' +
-    '- GitHub README 首屏截图：若 ' + CARD + '/assets/github-readme-first-screen.png 存在（2026-11-27 新增，规划前由 chrome-use 截好），必须作为第一页素材：role=cover、layout=screenshot-with-caption、well_ratio 1x1、image_fit contain、asset 指向该截图、copy.title=项目名且**必须单行**（≤7 汉字宽，禁 \n，1x1 井 904px 预算按单行计）、copy.caption=项目一句话定位；不允许放到第二页或后续页，不允许 AI 重绘/替换；文件不存在则按原有 cover-hook 文字封面规划\n' +
+    '- GitHub README 首屏截图：若 ' + CARD + '/assets/github-readme-first-screen.png 存在（2026-11-27 新增，规划前由 ego-browser 截好），与官网截图构成封面双候选（2026-12-09）：封面页位以 ' + CARD + '/大纲.md 素材来源行的用户确认为准；**无官网截图或大纲未指定时，本图必须作为第一页素材**：role=cover、layout=screenshot-with-caption、well_ratio 1x1、image_fit contain、asset 指向该截图、copy.title=项目名且**必须单行**（≤7 汉字宽，禁 \n，1x1 井 904px 预算按单行计）、copy.caption=项目一句话定位；作封面时不允许放到第二页或后续页；两图都不存在则按原有 cover-hook 文字封面规划；不允许 AI 重绘/替换\n' +
+    '- 官网截图（2026-12-09 新增）：若 ' + CARD + '/assets/github-site-first-screen.png 存在（官网发现与适合性采集产出，见 site-probe.md）：大纲.md 用户指定其为封面时按上一条的封面规则用本图；否则用作前部截图证据页（优先第 2~3 页）：layout=screenshot-with-caption、well_ratio 1x1、image_fit contain、copy.title 单行短标题（≤7 汉字宽，禁 \n）、copy.caption=官网一句话定位；若 github-site-demo.png 也存在可作补充证据页；不允许 AI 重绘/替换；文件不存在则忽略本条\n' +
     '- GitHub README 案例章节截图：若 ' + CARD + '/assets/github-readme-cases.png 存在（README 案例章节首屏，同上预截），必须用作截图证据页且优先第 2~3 页：layout=screenshot-with-caption、well_ratio 1x1、image_fit contain、asset 指向该截图、copy.title 为**单行短标题**（≤7 汉字宽，禁 \n，案例主题词）、copy.caption=一句话说明；不允许 AI 重绘/替换；文件不存在则忽略本条\n' +
     '- 页数上限：' + (args.count || 6) + '（硬上限 9，含封面）\n' +
     '- 风格：' + (args.style_mode || 'editorial') + '\n\n' +

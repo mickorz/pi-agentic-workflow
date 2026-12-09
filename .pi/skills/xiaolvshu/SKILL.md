@@ -45,7 +45,7 @@ python3 "$S" report --vault-root "<vault>/60_Workspace/写作/单篇"
 
 ## A. 页面规划（唯一内容产出点）
 
-**素材策略（2026-11-27 定案）**：图像素材只走两条真实通道——**贴图**（已有图片/演示 assets）与**截图**（chrome-use 采集：README 首屏/UI 界面/网页证据）；AI 生图维持 2026-11-19 克制偏好不收紧（≤2 张/篇且 ≤30%，能真实不 AI，采集不到删图留文不用 AI 凑数）。**GitHub 输入时三类真实素材优先（2026-11-27 评审定案，仅 tool/hybrid 类）**：README 首屏（项目身份）→ 案例章节（真实成果）→ 仓库 UI/演示截图（运行效果），文字卡负责解释技术价值——不为凑页数上 AI 生图。**全组统一 3:4 1080x1440**：封面定全组展示比例（异尺寸会被后台裁剪/补底），卡内图框按素材比例配 well（正方形素材配 1x1，pitfalls #19），但发布物永远是整张 1080x1440 卡，组内永不混尺寸；文字卡/清单/金句页保留。
+**素材策略（2026-11-27 定案；2026-12-09 采集引擎改 ego-browser）**：图像素材只走两条真实通道——**贴图**（已有图片/演示 assets）与**截图**（ego-browser 采集：README 首屏/官网/案例/UI 界面/网页证据，2026-12-09 起 chrome-use 全面替换为 ego lite，见 references/pitfalls.md 与 dev-docs/research/2026-12-09/2026-12-09-egolite-迁移可行性分析.md）；AI 生图维持 2026-11-19 克制偏好不收紧（≤2 张/篇且 ≤30%，能真实不 AI，采集不到删图留文不用 AI 凑数）。**GitHub 输入时四类真实素材优先（2026-12-09 官网通道补齐，仅 tool/hybrid 类）**：README 首屏（项目身份）→ 官网首页（产品展示力，适合时采集，见「官网发现与适合性采集」）→ 案例章节（真实成果）→ 仓库 UI/演示截图（运行效果），文字卡负责解释技术价值——不为凑页数上 AI 生图。**全组统一 3:4 1080x1440**：封面定全组展示比例（异尺寸会被后台裁剪/补底），卡内图框按素材比例配 well（正方形素材配 1x1，pitfalls #19），但发布物永远是整张 1080x1440 卡，组内永不混尺寸；文字卡/清单/金句页保留。
 
 **项目类型识别与视觉策略分流（2026-11-27 评审定案，helix/spritecook 两类实战后提炼）**：GitHub 项目分享不应只有一种截图生产模式——规划前先判定类型：
 
@@ -75,7 +75,7 @@ python3 "$S" report --vault-root "<vault>/60_Workspace/写作/单篇"
 1. **本地文章目录**（现有方式）：素材已在 vault `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/` 下
 2. **GitHub 仓库链接**（如 `https://github.com/can4hou6joeng4/boss-agent-cli`）：agent 建文章目录（主题取 repo 名，**必须建在 vault `E:/Obsidian/newsky/60_Workspace/写作/单篇/` 下**，见上方红线）后克隆仓库、从 README/docs/仓库结构提取素材三问的答案；截图素材从仓库内图片/演示 assets 取（复制进 `_cards/assets/` 走 prep_screenshots）；仓库拉取失败（私有/网络）→ 用 zread 系列 GitHub 工具读结构化内容作为回落；后续流程与本地目录完全一致。**克隆落点（2026-11-29 定案）：本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`**（Windows：`C:\Users\<用户>\xiaolvshu-repos\`），命令 `git clone --depth 1 <url> ~/xiaolvshu-repos/<owner>-<repo>/`——**不再 clone 进 `<文章目录>/引用/`**（旧做法，vault 坚果云同步、全量克隆含 .git 占网盘空间）；已存在同 URL 克隆直接复用（要新版本 rm 后重 clone）；克隆在 vault 外，**把克隆绝对路径记进 `_cards/大纲.md` 素材来源行**，防后续找不到；翻译版 README.zh-CN.md 等中间产物也落克隆目录不落 vault，vault 内只留复制进 `_cards/assets/` 的最终素材
 
-**README 首屏截图（2026-11-27 新增，仅 tool/hybrid 类；skill-library 类跳过本节，走模式 B 结构化分析）**：用 chrome-use（chrome_devtools 系列）打开仓库页，截 README 渲染区首屏存 `_cards/assets/github-readme-first-screen.png`；该文件存在时 workflow 规划提示词强制第一页 role=cover + screenshot-with-caption（真实项目截图作封面，对齐真实素材优先偏好）。要点：
+**README 首屏截图（2026-11-27 新增，仅 tool/hybrid 类；skill-library 类跳过本节，走模式 B 结构化分析；2026-12-09 采集引擎改 ego-browser）**：用 ego-browser（ego lite）打开仓库页，截 README 渲染区首屏存 `_cards/assets/github-readme-first-screen.png`；该文件存在时与官网截图构成封面双候选（页位见「官网发现与适合性采集」，缺省 README 首屏优先）——workflow 规划提示词按大纲.md 用户确认的页位执行（缺省第一页 role=cover + screenshot-with-caption，真实项目截图作封面，对齐真实素材优先偏好）。**ego-browser 执行要点（2026-12-09 PoC 实测）**：`ego-browser nodejs` 跑脚本（git-bash 用 heredoc，PowerShell 5.1 写 .mjs 文件入口，见 ego-browser skill）；`page.goto` 一律显式 `timeout: 60000`（GitHub 页资源多，默认 15s 会超时但页面已可用）；截图用 `page.screenshot({ clip })`（evaluate 取/设元素矩形）；**每步采集结束 `page.close()` 关闭标签页**（用户纪律 + ego-browser skill 明文要求，Agent 创建的页用完必关）。要点：
 
 - **语言变体优先；无中文版先翻译再截（2026-11-27 二次迭代）**：①有中文变体（README.zh-CN.md 等）→ 从 README 内语言切换链接解析真实路径（如 `/blob/main/README.zh-CN.md`），走 blob 页渲染预览截图；②**无中文变体 → 先翻译出中文版再截，不截英文**（读者看不懂英文）：翻译保 markdown 结构（标题/列表/代码块/链接/表格原样，专有名词/命令/模型名保留英文），落克隆目录 `~/xiaolvshu-repos/<owner>-<repo>/README.zh-CN.md`（不进 vault）；渲染 = `gh api markdown -f text="$MD" -f mode=gfm -f context="<owner>/<repo>"`（gh 已认证 5000/h；**gfm 模式+仓库 context 更贴近 README 原生语义**——表格/任务列表/仓库引用，2026-11-27 评审建议，后续仓库默认用 gfm；helix 篇无表格用的 markdown 模式）优先，匿名 urllib（60/h/IP）回落；得 HTML 片段 → 在英文 blob 页 evaluate 注入 `article.markdown-body.innerHTML`（样式 100% GitHub 原生，读者无感知）→ 钉元素法照旧；注入被 React 洗掉就重新注入再截
   - **首屏中文结构调优（helix 篇实测）**：若原 README 首屏被大图占据（Logo+截图占满 823px，中文全在下方），翻译版可把中文简介/特性段移到图片段之前——本地化排版本就是翻译职责，保证首屏有中文
@@ -86,19 +86,29 @@ python3 "$S" report --vault-root "<vault>/60_Workspace/写作/单篇"
   - **blob 页瞬时 404/503**：首次导航可能报 404 Unicorn 或 503（GitHub 瞬时故障，urllib 同报），reload/退避重试即好，不是仓库或流程问题（helix 篇实测）
 
 - 定位 `article.markdown-body`（2026-11 实测 `#readme` / `[data-testid=readme]` 已不存在，选择器逐级回落并校验可见性与 innerText 长度）
-- **钉元素截图法**（视口直截会混入侧栏、缩窄视口又 reflow 变窄）：article 设 `position:fixed(0,0)` + 实测宽度 x 高度 + `overflow:hidden` + 白底，html/body `overflow:hidden` 关滚动条，视口 emulate 成同尺寸 @dpr2，视口截图即纯 README（PNG 宽 = CSS 宽 x2，满足 >=720px 可读线）
+- **钉元素截图法**（视口直截会混入侧栏、缩窄视口又 reflow 变窄；clip 定元素矩形即避开）：evaluate 给 article 设 `position:fixed(0,0)` + 实测宽度 x 目标高度 + `overflow:hidden` + 白底（html/body `overflow:hidden` 关滚动条），`page.screenshot({ clip: {x:0, y:0, width, height} })` 即纯 README；截后 evaluate 还原样式。GitHub 桌面 markdown-body 宽约 1012px（满足 >=720px 可读线；需 2x 像素时用 screenshot 的 scale 选项）
 - **正方形出图（2026-11-27 比例对齐，用户纠偏）**：钉元素高度 = 实测宽度（如 846x846），出正方形图配 **well_ratio 1x1**——比例相等免疫 contain 留白/cover 裁切（pitfalls #19 同源纪律）；勿用 4x3（左右留白柱）或 3x4（1205px 井高+标题必超 1440 画板，pitfalls #22）
 - 页面有 `isolation:isolate` 包裹层，任何 body 级遮罩会被整体压住（pitfalls #23），**勿用遮罩方案**；完成后还原页面样式
 - 失败（无 README/超时/DOM 变更）→ 直接跳过走原有流程（仓库 assets 截图/文字封面），不阻塞
 - **截图页标题单行纪律**：封面/案例截图页 copy.title 一行、≤7 汉字宽、禁 \n（1x1 井 904px 预算按单行标题计，pitfalls #22/#24）；详细信息全部放 caption
 
-**README 案例章节截图（2026-11-27 新增，紧随首屏截图）**：读 clone 下来的 README（语言变体与封面同一选择），发现**案例章节**且**配图+说明俱全**时，追加截一张案例区首屏存 `_cards/assets/github-readme-cases.png`：
+**README 案例章节截图（2026-11-27 新增，紧随首屏截图；2026-12-09 采集引擎改 ego-browser）**：读 clone 下来的 README（语言变体与封面同一选择），发现**案例章节**且**配图+说明俱全**时，追加截一张案例区首屏存 `_cards/assets/github-readme-cases.png`：
 
 - 章节识别：##/### 标题命中 `/(案例|示例|实战|作品|showcase|examples?|demos?|gallery)/i`
 - 门槛：章节内（至下一同级/更高级标题）>=1 张图片且说明文字 >=50 字，不满足跳过
 - 截图：钉元素法变体——盒子钉 top:0 盖满视口（宽 x 宽正方形），**用 el.scrollTop=章节偏移**（文章文档 top - 盒子文档 top）让章节标题对齐视口顶；overflow:hidden 盒子可编程滚动，**勿用负 top 偏移**（整个盒子会移出视口，拍到的是背景页，pitfalls #23）
 - 截图偶发 captureScreenshot 超时：等 3~5s 重试即过（滚动/加载后渲染器忙，非页面死，勿重启浏览器）
 - 落位：workflow 提示词把该图排为前部截图证据页（well_ratio 1x1）；无案例章节/门槛不满足 → 跳过，不阻塞
+
+**官网发现与适合性采集（2026-12-09 新增，ego lite 定案；用户四点决策落地）**：GitHub 输入时在 README 首屏/案例截图之后追加——从仓库找官网（**在线 demo 也算官网**），用 ego-browser 实测是否适合截图做展示（**适合 = 产品展示页或实例演示页**）：
+
+- **官网发现两通道（demo 算）**：①结构化优先：`gh api repos/<owner>/<repo> --jq .homepage`（非空且 http(s) 才算）；②README 兜底：克隆内 README 的链接/badge 命中 `/(官网|主页|网站|website|homepage|在线|演示|试用|demo|live|try\s?it|playground)/i` 的外链（排除 github.com 自身、包管理页 npm/pypi/crates、纯 badge 图片）；两通道均无 → 跳过本节不阻塞
+- **ego-browser 实测检索**：`page.goto(官网URL, {timeout: 60000})` → `page.snapshot()` 检索：**适合** = 产品 UI / hero 演示画面 / 可交互实例（页面有可截的展示性内容）；**不适合** = 纯文字着陆页 / 404 或域名失效 / 跳应用商店 / 需登录才见内容。判定必须基于 snapshot 实见，**不许凭 README 描述想象**
+- **判定落盘**：`_cards/site-probe.md`（官网 URL、发现通道、适合/不适合、一句理由、截图路径或“无”）——审图环节复核依据，也是“为什么没用官网图”的留痕
+- **适合 → 截图**：首屏 clip 截图（正方形纪律同首屏：宽 x 宽）落 `_cards/assets/github-site-first-screen.png`；多屏产品站可加截 1 张实例操作页 `_cards/assets/github-site-demo.png`（克制，最多 2 张）
+- **页位（用户定案）**：官网截图与 README 首屏是**封面双候选**——大纲.md 素材来源行必须列出两候选与建议页位，**确认点 1 由用户拍板封面用哪张**；pages.json 按拍板结果写；未采集到官网截图时维持 README 首屏封面缺省
+- **会话纪律（用户明确要求）**：分析完 **`page.close()` 关闭 ego lite 标签页**——适合/不适合/失败三种结局都要关；一个仓库的采集尽量共用同一 TaskSpace 页签复用（用完即关）
+- 失败（超时/DOM 异常/被墙）→ 判定落盘 site-probe.md 记“不适合+原因”，跳过截图不阻塞
 
 先回答素材三问，再动 pages.json：
 
@@ -143,7 +153,7 @@ args 契约：article_dir 必需；shots_dir 截图目录（规划 agent 会复�
 
 checkpoint 语义：带 `--non-interactive` 时人工门进入等待态（退出码 3），批准后 `printf 'y\n' | pi-workflow resume <runId> --yes` 续跑（只余 checkpoint 一个 readline，喂一个 y；详见 pitfalls #6）。
 
-**职责边界（2026-11-27 评审补充）**：GitHub 输入的素材采集（clone/翻译/README 截图/案例截图）是 **skill agent 的前置步骤**，workflow 只消费 `_cards/assets/` 里已存在的素材文件，不会自动补截图；补做截图后必须删除 `_cards/pages.json` 重新规划（workflow 检测到既有 pages.json 会跳过规划，新素材不会被旧页表吸收）。
+**职责边界（2026-11-27 评审补充）**：GitHub 输入的素材采集（clone/翻译/README 截图/案例截图/官网发现与适合性采集）是 **skill agent 的前置步骤**，workflow 只消费 `_cards/assets/` 里已存在的素材文件，不会自动补截图；补做截图后必须删除 `_cards/pages.json` 重新规划（workflow 检测到既有 pages.json 会跳过规划，新素材不会被旧页表吸收）。
 
 **路径二（部分重做/断点）：手动驱动脚本族。** 全部在仓库根执行：
 
