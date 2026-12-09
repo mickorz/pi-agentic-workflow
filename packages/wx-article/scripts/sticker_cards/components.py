@@ -153,10 +153,14 @@ def _render_editorial_essay(page: dict, page_no: int, article_root: Path | None 
         for s in paras
     )
     takeaway = copy.get("takeaway") or ""
-    take_html = (
-        f'          <p class="gz-t-meta" style="margin-top:8px">{esc_multiline(takeaway)}</p>' + NL
-        if takeaway else ""
-    )
+    # takeaway 移出 side 容器做底部锚点（margin-top:auto），与 Statement 同款 M04 形态：
+    # essay 允许留白但需上下锚点，避免 card 媒介下中段大片空白读作欠额
+    take_html = ""
+    if takeaway:
+        take_html = (
+            '        <div class="gz-compare__rule" style="margin-top:auto"></div>' + NL
+            + f'        <p class="gz-t-meta" style="margin-top:14px">{esc_multiline(takeaway)}</p>' + NL
+        )
     return (
         poster_open(page_no)
         + '      <div class="content stack gap-4">' + NL
@@ -168,9 +172,9 @@ def _render_editorial_essay(page: dict, page_no: int, article_root: Path | None 
         + '          <div class="gz-compare__rule"></div>' + NL
         + '          <section class="gz-compare__side" data-side="after">' + NL
         + right
-        + take_html
         + "          </section>" + NL
         + "        </div>" + NL
+        + take_html
         + "      </div>" + NL
         + POSTER_CLOSE
     )

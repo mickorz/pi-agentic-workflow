@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +30,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from components import ASSET_PREFIX, COMPONENTS, SOURCE_ROUTES, THEMES, WELL_RATIOS  # noqa: E402
 
 MAX_PAGES = 9
-TITLE_MAX = 20  # 微信小绿书后台标题上限 20 字（2026-11-10 实测修正，draft/add 接口不拦后台拦）
+# 微信小绿书后台标题上限 20 字（2026-11-10 实测修正，draft/add 接口不拦后台拦）
+# 2026-12-04：用户明确授权可超限时用 STICKER_TITLE_MAX_OVERRIDE 环境变量放开（后台可能拦，风险自担）
+TITLE_MAX = int(os.environ.get("STICKER_TITLE_MAX_OVERRIDE", "0") or 20) or 20
 CONTENT_MAX = 1000
 
 
