@@ -23,9 +23,10 @@ export const meta = {
 // 「编造成功输出」(run-mvp8vfx4: vault_root 指向不存在的 work/vault, 输出格式与脚本实现
 // 完全不符, 磁盘上无对应文件)——确定性命令交给 LLM 转述, 就要承担 LLM 的一切毛病。
 
-const ADAPTER_CLI = 'dev-examples/videodigest/adapter/dist/cli.js'
-const ARCHIVE_PY = 'dev-examples/videodigest/scripts/archive_inspire.py'
-const WORK_ROOT = 'dev-examples/videodigest/work'
+// R1（2026-12-09 包化）：三路径改 scriptDir 自定位——git mv 到 packages/videodigest 后零改动
+const ADAPTER_CLI = scriptDir + '/../adapter/dist/cli.js'
+const ARCHIVE_PY = scriptDir + '/archive_inspire.py'
+const WORK_ROOT = scriptDir + '/../work'
 
 // Python 解释器真探测: Windows 上 python3 是 Store 占位符(存在但必败), 必须试运行验证
 // (见 experience/windows-python-subprocess-gbk-and-python3-alias.md)

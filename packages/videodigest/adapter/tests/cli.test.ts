@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 /**
- * CLI 冒烟：对 dist 构建产物执行 resolve（先 npx tsc -p dev-examples/videodigest/adapter）。
+ * CLI 冒烟：对 dist 构建产物执行 resolve（先 npx tsc -p packages/videodigest/adapter）。
  * 规范长链（www.douyin.com/video/<id>）纯确定性解析，不需要网络（短链才 fetch 302）。
  */
 function runCli(args: string[]): { stdout: string; exitCode: number } {

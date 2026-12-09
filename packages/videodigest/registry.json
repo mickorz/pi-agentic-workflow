@@ -3,7 +3,7 @@
     "workflowId": "videodigest-extract",
     "scriptPath": "scripts/videodigest_extract.js",
     "name": "提取短视频",
-    "description": "抖音短视频→音频下载→百炼转写→AI 提炼→幂等归档 Obsidian 60_Workspace/写作/灵感/<标题>/ 并回执。同视频重发幂等返回已有素材路径。",
+    "description": "抖音短视频→音频下载→百炼转写→逐字稿排版归档 Obsidian 60_Workspace/写作/灵感/<标题>/0-raw.md 并回执。裸抖音链接直连命中；同视频重发幂等返回已有素材路径。",
     "argsSchema": {
       "type": "object",
       "properties": {
@@ -12,7 +12,9 @@
           "description": "抖音视频链接(v.douyin.com 短链或 www.douyin.com/video/... 长链)"
         }
       },
-      "required": ["url"]
+      "required": [
+        "url"
+      ]
     },
     "riskLevel": "read-only",
     "enabled": true,
@@ -39,6 +41,8 @@
       "提取这个抖音视频归档到灵感 https://www.douyin.com/video/7381234567890123456",
       "把这个短视频转成文字存到灵感库"
     ],
-    "anyOfArgs": ["url"]
+    "anyOfArgs": [
+      "url"
+    ]
   }
 ]

@@ -15,7 +15,7 @@ import type { VideoMetadata } from './types.js';
 export const CHROME_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
 
-/** 页内抓取脚本（与 dev-examples/videodigest/scripts/vd-cdp-grab.py 保持一致）
+/** 页内抓取脚本（与 packages/videodigest/scripts/vd-cdp-grab.py 保持一致）
  * 2026-11-10 修复：抖音 11-06 起静态资源先把 resource timing buffer（250 封顶）打满，媒体分片不进 entries，
  * 关键字过滤（media-audio/douyinvod）实测 0 命中；video.currentSrc 直接挂签名 CDN URL（v11-weba.douyinvod.com），
  * 带 Referer 可直接下载（实测 206/MP4），故作为首选兕底。 */

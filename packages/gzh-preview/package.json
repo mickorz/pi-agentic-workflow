@@ -1,7 +1,7 @@
 {
-  "name": "gzh-preview-t01",
+  "name": "@pi-agentic-workflow/gzh-preview",
   "private": true,
-  "description": "GZH 排版工作台 T0.1 桥接验收(dev-examples 沙盒,不进生产依赖)",
+  "description": "GZH 排版预览工具链：open_preview.py 生产预览入口（gzh-article-craft skill 调用）+ make_fixture/验收套件（check_t01/check_e2e/run_p0_suite）+ test-host 桥接页。自有 playwright-core 依赖。",
   "type": "module",
   "dependencies": {
     "playwright-core": "^1.64.0"

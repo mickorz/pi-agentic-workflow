@@ -22,14 +22,14 @@ videodigest/
 
 ```bash
 # adapter 构建与测试（用仓库根工具链）
-npx tsc -p dev-examples/videodigest/adapter/tsconfig.json
-npx tsx --test dev-examples/videodigest/adapter/tests/*.test.ts
+npx tsc -p packages/videodigest/adapter/tsconfig.json
+npx tsx --test packages/videodigest/adapter/tests/*.test.ts
 
 # 归档器单测（含 DSL 校验与 registry 校验）
 npx tsx --test tests/unit/videodigest-archive.test.ts
 
 # 微信网关（agent 模式，URL 前置路由直达本流程）
-pi-workflow wechat start --registry dev-examples/videodigest/registry.json --scripts dev-examples/videodigest
+pi-workflow wechat start --registry packages/videodigest/registry.json --scripts packages/videodigest
 ```
 
 环境依赖：yt-dlp / ffmpeg / cdp-cli（cookie 导出）/ DASHSCOPE_API_KEY（百炼 ASR）/ vault root
