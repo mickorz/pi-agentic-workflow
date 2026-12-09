@@ -7,7 +7,7 @@
  *
  * 除传输层外全链真实：绑定过滤、messageId 幂等、授权门、checkpoint 确认通道、
  * dispatch/agent 会话、执行器——与真机唯一差异是消息进出走本地文件而非微信协议。
- * 驱动脚本：dev-examples/manual-test/wechat-mock-driver.py
+ * 驱动脚本：manual-test/wechat-mock-driver.py
  */
 import fs from "node:fs";
 import path from "node:path";

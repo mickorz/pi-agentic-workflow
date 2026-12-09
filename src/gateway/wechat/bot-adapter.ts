@@ -213,7 +213,7 @@ export class WechatBotAdapter implements BotAdapter {
       loadCredentials: () => Promise<{ token: string; baseUrl: string; accountId: string; userId: string } | null>;
     };
     const creds = await loadCredentials();
-    if (!creds) throw new Error("无微信凭据：先执行真机登录（npx tsx dev-examples/wx-m0/login-flow.ts）扫码登录");
+    if (!creds) throw new Error("无微信凭据：先执行真机登录（pi-workflow wechat login）扫码登录");
     const modPath = "../../../thirdparties/pi-wechat-assistant/src/wechat/client.ts";
     const { WeixinClient } = (await import(/* @vite-ignore */ modPath)) as {
       WeixinClient: { create: (creds: unknown) => Promise<WechatClientLike> };

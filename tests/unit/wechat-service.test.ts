@@ -40,7 +40,7 @@ const APP_ONLINE = [
       restart_time: 2,
       unstable_restarts: 0,
       pm_uptime: 1792600000000,
-      args: ["wechat", "start", "--registry", "/repo/dev-examples/am-p0/registry.json", "--data", ".pi-wechat"],
+      args: ["wechat", "start", "--registry", "/repo/packages/videodigest/registry.json", "--data", ".pi-wechat"],
     },
   },
 ];

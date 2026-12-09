@@ -31,10 +31,9 @@ test("生产默认源真仓加载：23 条（wx-article 22 + videodigest 1；R4 
   // 每条：sourceRoot = 源根绝对路径 + scriptPath 在该根下真实存在（白名单根语义）
   for (const r of rows) {
     assert.ok(r.sourceRoot, `${r.workflowId}: sourceRoot 注入`);
-    const root =
-      r.sourceId === "wx-article" ? path.join(repoRoot, "packages/wx-article") :
-      r.sourceId === "videodigest" ? path.join(repoRoot, "packages/videodigest") :
-      path.join(repoRoot, "dev-examples");
+    const root = r.sourceId === "wx-article"
+      ? path.join(repoRoot, "packages/wx-article")
+      : path.join(repoRoot, "packages/videodigest");
     assert.equal(r.sourceRoot, root);
     assert.ok(fs.existsSync(path.join(r.sourceRoot!, r.scriptPath)), `${r.workflowId}: ${r.scriptPath} 落盘存在`);
   }

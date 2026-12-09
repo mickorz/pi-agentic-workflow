@@ -91,12 +91,11 @@ test(
   { skip: !explicit ? "set PI_WORKFLOW_INTEGRATION=1 to run" : false },
   async () => {
     // ── 前置：真实 registry 文件 + 临时文章目录 ──
-    // 两份 registry 的 scriptPath 惯例不同（am-p0 相对 dev-examples/，wx-article 相对自身根 scripts/），
-    // 测试里统一重写为仓库根相对路径（生产由网关配置各自的 scriptsRoot）。
+    // R4（2026-12-09）后唯一生产 registry = wx-article 包（scriptPath 相对包根）；
+    // 测试里统一重写为仓库根相对路径（生产由 sourceRoot 解析）。
     // enabled=true 覆盖：article-image-generate 在 wx-article registry 中 enabled=false
     // （921f930 工具面收敛所致）；本 e2e 验证两阶段链路，启用策略面由 registry 契约测试覆盖。
     const execEntries: WorkflowRegistration[] = [
-      ...loadRegistryJson("dev-examples/am-p0/registry.json").map((e) => ({ ...e, enabled: true, scriptPath: `dev-examples/${e.scriptPath}` })),
       ...loadRegistryJson("packages/wx-article/registry.json").map((e) => ({ ...e, enabled: true, scriptPath: `packages/wx-article/${e.scriptPath}` })),
     ];
     const registry = new WorkflowRegistry(execEntries);
@@ -105,8 +104,8 @@ test(
     fs.mkdirSync(articleDir);
     const freshDir = path.join(base, "fresh-unapproved"); // 未审批 batch 拦截用（无 preview 历史）
     fs.mkdirSync(freshDir);
-    fs.copyFileSync(path.join(REPO_ROOT, "dev-examples/image-gen-p0/fixtures/image-prompts.sample.json"), path.join(articleDir, "image-prompts.json"));
-    fs.copyFileSync(path.join(REPO_ROOT, "dev-examples/image-gen-p0/fixtures/image-prompts.sample.json"), path.join(freshDir, "image-prompts.json"));
+    fs.copyFileSync(path.join(REPO_ROOT, "packages/wx-article/scripts/image_gen/test/fixtures/image-prompts.sample.json"), path.join(articleDir, "image-prompts.json"));
+    fs.copyFileSync(path.join(REPO_ROOT, "packages/wx-article/scripts/image_gen/test/fixtures/image-prompts.sample.json"), path.join(freshDir, "image-prompts.json"));
     process.env.IMAGE_GEN_INTER_DELAY_MS = "0";
     const runs = new Map<string, { status: string; result: unknown }>();
     try {
