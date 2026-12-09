@@ -254,6 +254,7 @@ log('规范化与序列验收通过')
 phase('人工审图')
 const review = await agent(
   '你是小绿书审图员。逐页查看图片（读图工具读取 ' + args.article_dir + '/_cards/output/ 下 01.png 起的每一张）并审核。\n' +
+  '**视觉通道纪律（2026-12-09 定案，必读）**：若本会话模型不支持直接读图（read 图片被拒），**必须**改走 dashscope 视觉转录通道，**严禁因不能读图直接全页挂 REVISION_REQUIRED（那等于没审）**：bash 起 python 调 dashscope multimodal API（模型 qwen3-vl-plus，环境变量 DASHSCOPE_API_KEY 已就绪，图片 base64 传入，提示词要求逐字转录卡片可见文字+布局描述，页号对准 output/01..NN.png），每页一轮、争议页两轮聚焦验证；转录结果与 index.html 源、pages.json 文案、cards-manifest 尺寸/SHA 逐项交叉复核后下结论。\n' +
   '审图清单：' + CARD + '/review-checklist.md\n' +
   '页表语义：' + pagesPath + '\n\n' +
   '分类型标准：\n' +
@@ -335,7 +336,19 @@ publish_status = pub.exitCode === 0 ? 'DRAFTED'
   : pub.exitCode === 2 ? 'UNKNOWN' : pub.exitCode === 3 ? 'LOCKED' : 'FAILED'
 if (publish_status === 'DRAFTED') {
   const m = pub.output.match(/draft_media_id=(\S+)/)
-  log('发布小绿书成功: ' + (m ? m[1] : '') + '（请到公众号后台草稿箱手动发表）')
+  log('发布小绿书成功（DRAFTED 即发布完成，2026-12-09 用户定案）: ' + (m ? m[1] : ''))
+  // F 发布登记：自动跑 publish_ledger（无需等后台手动发表）；标题从 pages.json 顶层读（与 publish prepare 同源）
+  const ledgerTitle = await command({
+    executable: 'node',
+    args: ['-e', "const p=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(p.title||'')", pagesPath],
+    timeoutMs: 15000, label: 'ledgerTitle',
+  })
+  const ledger = await runPy(SC + '/publish_ledger.py',
+    ['add', '--article-dir', args.article_dir,
+     '--title', (ledgerTitle.stdout || '').trim(),
+     '--kind', 'sticker',
+     '--media-id', m ? m[1] : ''], 'publish_ledger', 60000)
+  log(ledger.output.split('\n').filter(l => l.startsWith('[OK]')).join('\n'))
 } else if (publish_status === 'UNKNOWN') {
   log('发布 UNKNOWN：publish.py 已进入 pending 保护。人工核对草稿箱后用 '
     + '--clear-pending（未产生草稿）或 --resolve-media-id <id>（已产生）恢复，再重跑 --execute 同指纹')

@@ -21,8 +21,7 @@ description_zh: 素材到成套卡片、审图、newspic 入草稿箱的小绿�
 | B 制作 | 截图预处理 -> AI 生图（image-use 唯一通道，无授权门）-> HTML 构建 -> 渲染 -> normalize -> verify | `_cards/output/01..NN.png` |
 | C 审图 | 逐页读图核验 -> mark_review 结构化判定 | `_cards/cards-manifest.json` 审核状态 |
 | D 发布授权 | prepare 取指纹 -> 人工批准 -> execute 同指纹 | `publish-state.json` kind=sticker, DRAFTED |
-| E 发表 | 公众号后台手动发表（无自动发表通道） | — |
-| F 发布登记 | 发布成功后跑 publish_ledger.py 登记（含类型标签）| `<vault>/60_Workspace/写作/单篇/发布索引.json` |
+| E/F 发布登记 | **DRAFTED 即发布完成（2026-12-09 定案）**——无独立发表步骤，发布成功后 workflow 自动跑 publish_ledger 登记（含 media_id 与类型标签） | `<vault>/60_Workspace/写作/单篇/发布索引.json` |
 
 文章目录约定：**一律建在 Obsidian vault 内** `E:/Obsidian/newsky/60_Workspace/写作/单篇/<YYYYMMDD>/<主题>/`（2026-11-14 定案）。红线：**严禁建在 pi-workflow 仓库内**（含新建仓库内 60_Workspace）——仓库根 `.aws-article/` 只存 vault_root 指针无 aws.env，会让 publish.py 向上查找提前命中致凭据找不到；且仓库内目录未 gitignore，素材/产物会混入 git。踩坑记录：dev-docs/experience/2026-11-14/2026-11-14-xiaolvshu-article-dir-must-be-in-vault.md。**GitHub 仓库克隆不落 vault（2026-11-29 定案）**：vault 走坚果云网盘同步，全量克隆（含 .git）动辄数十 MB 占网盘空间——克隆统一放本地主目录 `~/xiaolvshu-repos/<owner>-<repo>/`（见下文「输入两种」；存量克隆同日已迁出，清单在 `~/xiaolvshu-repos/README.md`）。卡片工作目录 `_cards/` 在文章目录下，与文章线 imgs/ 天然隔离（publish-state 记 kind=sticker，混型发布显式拒绝）。
 
