@@ -12,17 +12,20 @@
       "default": "./dist/src/index.js"
     }
   },
-  "engines": {
-    "node": ">=22"
-  },
-  "dependencies": {
-    "@pi-agentic-workflow/core": "^0.1.0"
-  },
   "files": [
     "dist",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc"
+  },
+  "dependencies": {
+    "@pi-agentic-workflow/core": "^0.1.0"
   }
 }

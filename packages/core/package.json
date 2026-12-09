@@ -13,17 +13,20 @@
       "default": "./dist/index.js"
     }
   },
-  "engines": {
-    "node": ">=22"
-  },
-  "dependencies": {
-    "acorn": "^8.14.0"
-  },
   "files": [
     "dist",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0"
   }
 }

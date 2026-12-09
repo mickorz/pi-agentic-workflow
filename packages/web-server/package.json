@@ -12,19 +12,22 @@
       "default": "./dist/src/index.js"
     }
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc"
   },
   "dependencies": {
     "@pi-agentic-workflow/core": "^0.1.0",
     "@pi-agentic-workflow/storage-jsonl": "^0.1.0",
     "fastify": "^5.12.7"
-  },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "scripts": {
-    "build": "tsc"
   }
 }
