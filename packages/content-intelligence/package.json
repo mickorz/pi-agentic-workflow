@@ -1,0 +1,7 @@
+{
+  "name": "@pi-agentic-workflow/content-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "内容采集器包（三渠道）：collectors/mp|dy|xhs_collect.py + collect_common.py（chrome-use 驱动真实 Chrome + 全局浏览器锁）。mp-article-collect / xhs-article-collect skills 的生产采集底座；纯 Python 标准库 + chrome-use 子进程。"
+}
