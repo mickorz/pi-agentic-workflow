@@ -35,3 +35,9 @@
 1. ~~截图视觉质量待用户目测确认~~ **已确认（2026-12-09 用户目测 OK）**：clip 超视口捕获行为正常，无需滚动分段截变体；
 2. ~~正式首篇实战待用户发起~~ **已完成（2026-12-09）**：kaomei/explainer-video 全流程 DRAFTED 入草稿箱（A 采集→B 制作 0 AI 图→C 审图 8/8→D 两阶段指纹发布）；实战暴露并修复 4 坑——clip 超视口空白（CDP 视口重设法）/案例图 React 洗样式（视口重设后重新钉）/封面 title 折行吞题注（改单行短标）/审图通道不稳定（dashscope 通道固化进提示词）；页 2 text-card 违反 2026-12-03 偏好返工为 checklist；
 3. 多屏产品站 github-site-demo.png 使用频率：首篇未用补充截图（官网单图已够），维持定义待后续篇章按需。
+
+## 追记：DRAFTED 即发布完成定案（2026-12-09，commit `30446f1`）
+
+- 用户定案：到草稿箱就算发布，无独立"后台手动发表"步骤；F 登记自动化——workflow DRAFTED 分支自动跑 publish_ledger.py add（标题从 pages.json 顶层读、media_id 自动带入）
+- SKILL.md 流程总览 E/F 合并；preference.md 登记出处
+- 首篇的登记已手工补跑（发布索引 #26）
