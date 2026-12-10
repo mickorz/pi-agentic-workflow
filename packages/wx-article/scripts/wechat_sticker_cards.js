@@ -347,8 +347,13 @@ if (publish_status === 'DRAFTED') {
     ['add', '--article-dir', args.article_dir,
      '--title', (ledgerTitle.stdout || '').trim(),
      '--kind', 'sticker',
+     '--types', args.types || '开源项目',
      '--media-id', m ? m[1] : ''], 'publish_ledger', 60000)
-  log(ledger.output.split('\n').filter(l => l.startsWith('[OK]')).join('\n'))
+  if (ledger.ok) {
+    log(ledger.output.split('\n').filter(l => l.startsWith('[OK]')).join('\n'))
+  } else {
+    log('[WARN] 发布登记失败（exit ' + ledger.exitCode + '），发布本身已成功；手动补：publish_ledger.py add --article-dir <目录> --title <标题> --kind sticker --types <标签> --media-id <draft_media_id>。详情：' + ledger.output.split('\n').filter(l => l.startsWith('[FAIL]')).join(' '))
+  }
 } else if (publish_status === 'UNKNOWN') {
   log('发布 UNKNOWN：publish.py 已进入 pending 保护。人工核对草稿箱后用 '
     + '--clear-pending（未产生草稿）或 --resolve-media-id <id>（已产生）恢复，再重跑 --execute 同指纹')

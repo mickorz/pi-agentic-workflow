@@ -149,7 +149,7 @@ pi-workflow run packages/wx-article/scripts/wechat_sticker_cards.js \
   --args '{"article_dir":"<文章目录绝对路径>","shots_dir":"<截图目录>","count":7,"style_mode":"editorial","publish_method":"draft"}'
 ```
 
-args 契约：article_dir 必需；shots_dir 截图目录（规划 agent 会复制进 _cards/assets）；count 页数上限（缺 6，硬上限 9）；title/content 可显式传（覆盖 pages.json）；publish_method draft(缺省)|none；account_slot 缺 1；skip_confirm 跳规划门——**确认点 1 已在 workflow 外经大纲.md 完成（2026-11-12 改制），常规路径一律 skip_confirm:true**；发布授权 checkpoint 仍不可 skip。
+args 契约：article_dir 必需；shots_dir 截图目录（规划 agent 会复制进 _cards/assets）；count 页数上限（缺 6，硬上限 9）；title/content 可显式传（覆盖 pages.json）；types 发布登记标签逗号分隔（缺省 开源项目，随内容定，进发布索引）；publish_method draft(缺省)|none；account_slot 缺 1；skip_confirm 跳规划门——**确认点 1 已在 workflow 外经大纲.md 完成（2026-11-12 改制），常规路径一律 skip_confirm:true**；发布授权 checkpoint 仍不可 skip。
 
 checkpoint 语义：带 `--non-interactive` 时人工门进入等待态（退出码 3），批准后 `printf 'y\n' | pi-workflow resume <runId> --yes` 续跑（只余 checkpoint 一个 readline，喂一个 y；详见 pitfalls #6）。
 
