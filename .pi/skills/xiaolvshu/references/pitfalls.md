@@ -105,3 +105,11 @@
   三处必须同时带（build_html 内部也调校验，只给 validate 或只给 publish 会中途 FAIL）
 - **风险与处置**：draft/add 接口不拦（能入箱），但**后台编辑/发表时才拦**。被拦时就地在后台改短标题即可——图片和配文都已入箱，不需要重传图，也不用重跑 publish
 - 纪律：用 override 前必须向用户说清"超限 N 字 + 后台可能拦"，拿到明确同意再用；规划时也把主关键词保留的合规备选写进大纲标题候选，万一后台拦可直接切换
+
+## 28. 官网 canvas demo 未加载就截图（2026-12-10，lobehub-live2d-studio 篇）
+
+- 症状：页 1 封面截到空画布——工作台 UI 面板齐全但中部无角色，审图 agent 判 REVISION_REQUIRED（封面承诺"会动的立绘"与图不符）
+- 根因：官网 canvas 内嵌 demo 默认不加载（需勾选「示例角色」或等待）；**canvas 内容不进 a11y 快照**——snapshot 能看到 canvas 节点和面板文字，但画布里有没有角色完全不可见，"适合性判定"与"内容已渲染"是两回事
+- 解法：截图前对画布区做亮像素占比验证（截图后零依赖 PNG 扫描，或 evaluate 临时 2d canvas drawImage 中转读像素——webgl canvas 无 preserveDrawingBuffer 时 toDataURL 会黑）；角色在场应有显著非背景亮像素，空画布趋近 0
+- 附带坑：站点主题存 localStorage，裸 text 点击可能顺手切主题（dark 变 light 全白图）——重截前 localStorage.clear() + Emulation.setEmulatedMedia 强制目标主题
+- 规矩：canvas 类 demo 站（游戏/3D/动画）采集一律"亮像素验证→截图"，不认快照判定；审图抓出空画布属正常质量网，重截重渲走手动路径（render --only → normalize → mark_review → verify）
