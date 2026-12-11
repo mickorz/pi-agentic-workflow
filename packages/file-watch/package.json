@@ -1,0 +1,38 @@
+{
+  "name": "@pi-agentic-workflow/file-watch",
+  "version": "0.1.0",
+  "description": "Folder file-change monitoring for pi-agentic-workflow: event+snapshot dual-layer folder watcher with quiet period, cooldown, externally-owned state checkpoints and classified fault codes. Re-implemented after PiBot scheduler/folders (Apache-2.0).",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3"
+  }
+}

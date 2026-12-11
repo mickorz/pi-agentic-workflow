@@ -22,7 +22,7 @@
     "baseUrl": ".",
     "paths": {
       "@pi-agentic-workflow/channel/*": [
-        "packages/channel/src/*"
+        "packages/channel/dist/src/*"
       ]
     }
   },
