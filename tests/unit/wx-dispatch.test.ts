@@ -8,16 +8,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { WorkflowRegistry } from "../../src/dispatch/registry.ts";
+import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.ts";
 import { createRunApplicationService } from "../../src/index.js";
-import { IntentRouter, type RoutingLLM } from "../../src/dispatch/intent-router.ts";
-import { ConversationStore } from "../../src/dispatch/conversation.ts";
-import { TaskStore } from "../../src/dispatch/task-store.ts";
-import { Dispatcher, type ExecutionService } from "../../src/dispatch/dispatcher.ts";
+import { IntentRouter, type RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.ts";
+import { ConversationStore } from "@pi-agentic-workflow/channel/dispatch/conversation.ts";
+import { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.ts";
+import { Dispatcher, type ExecutionService } from "@pi-agentic-workflow/channel/dispatch/dispatcher.ts";
 import { ModelRouter } from "../../src/model-routing/model-router.ts";
-import { MessageInbox } from "../../src/gateway/message-inbox.ts";
-import { CHAT_FALLBACK_REPLY } from "../../src/gateway/wechat/bot-adapter.ts";
-import { DispatchError, type RoutePlan, type WorkflowRegistration } from "../../src/contracts/wx.ts";
+import { MessageInbox } from "@pi-agentic-workflow/channel/gateway/message-inbox.ts";
+import { CHAT_FALLBACK_REPLY } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.ts";
+import { DispatchError, type RoutePlan, type WorkflowRegistration } from "@pi-agentic-workflow/channel/contracts/wx.ts";
 
 // ── 测试装置 ──
 
@@ -273,7 +273,7 @@ test("契约：execute() 重校验——计划后流程下线 → WORKFLOW_NOT_F
 test("契约：dispatch 层无 gateway 依赖（§2.1-3 跨入口复用）", () => {
   const files = ["registry.ts", "intent-router.ts", "conversation.ts", "dispatcher.ts", "task-store.ts"];
   for (const file of files) {
-    const source = fs.readFileSync(path.resolve(`src/dispatch/${file}`), "utf-8");
+    const source = fs.readFileSync(path.resolve(`packages/channel/src/dispatch/${file}`), "utf-8");
     assert.ok(!/from\s+"[^"]*gateway/.test(source), `${file} 不得 import gateway`);
   }
 });

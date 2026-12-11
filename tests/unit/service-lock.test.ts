@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { acquireServiceLock, releaseServiceLock, readServiceLock } from "../../src/gateway/service-lock.ts";
+import { acquireServiceLock, releaseServiceLock, readServiceLock } from "@pi-agentic-workflow/channel/gateway/service-lock.ts";
 
 function tmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "svc-lock-"));

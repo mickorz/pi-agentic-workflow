@@ -5,7 +5,7 @@
  */
 
 import { createHash } from "node:crypto";
-import type { WorkflowRegistry } from "../dispatch/registry.js";
+import type { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
 
 /** 递归键排序的稳定序列化（对象键序无关） */
 export function stableStringify(value: unknown): string {

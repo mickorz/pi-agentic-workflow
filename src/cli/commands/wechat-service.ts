@@ -21,11 +21,11 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
-import { readServiceLock } from "../../gateway/service-lock.js";
-import { readBotStatus, aggregateServiceStatus, type BotStatusFile } from "../../gateway/bot-status.js";
-import { readBotStats } from "../../gateway/bot-stats.js";
+import { readServiceLock } from "@pi-agentic-workflow/channel/gateway/service-lock.js";
+import { readBotStatus, aggregateServiceStatus, type BotStatusFile } from "@pi-agentic-workflow/channel/gateway/bot-status.js";
+import { readBotStats } from "@pi-agentic-workflow/channel/gateway/bot-stats.js";
 import { listRuns } from "@pi-agentic-workflow/core";
-import { DEFAULT_WORKFLOW_SOURCES } from "../../dispatch/workflow-sources.js";
+import { DEFAULT_WORKFLOW_SOURCES } from "@pi-agentic-workflow/channel/dispatch/workflow-sources.js";
 
 const PM2_APP_NAME = "wechat-bot";
 

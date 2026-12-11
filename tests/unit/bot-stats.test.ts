@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { BotStatsRecorder, readBotStats } from "../../src/gateway/bot-stats.js";
+import { BotStatsRecorder, readBotStats } from "@pi-agentic-workflow/channel/gateway/bot-stats.js";
 
 function tmp(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "bot-stats-"));

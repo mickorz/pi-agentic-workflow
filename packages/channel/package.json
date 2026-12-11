@@ -1,0 +1,58 @@
+{
+  "name": "@pi-agentic-workflow/channel",
+  "version": "0.1.0",
+  "description": "External channel access layer for pi-agentic-workflow: WeChat bot gateway, channel-agnostic message dispatch/routing, notify outbox, message contracts and audit log. Host-agnostic — new channels (telegram/discord/...) plug in as gateway subdirectories.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./gateway/*": {
+      "types": "./dist/src/gateway/*",
+      "import": "./dist/src/gateway/*",
+      "default": "./dist/src/gateway/*"
+    },
+    "./dispatch/*": {
+      "types": "./dist/src/dispatch/*",
+      "import": "./dist/src/dispatch/*",
+      "default": "./dist/src/dispatch/*"
+    },
+    "./notify/*": {
+      "types": "./dist/src/notify/*",
+      "import": "./dist/src/notify/*",
+      "default": "./dist/src/notify/*"
+    },
+    "./contracts/*": {
+      "types": "./dist/src/contracts/*",
+      "import": "./dist/src/contracts/*",
+      "default": "./dist/src/contracts/*"
+    },
+    "./audit/*": {
+      "types": "./dist/src/audit/*",
+      "import": "./dist/src/audit/*",
+      "default": "./dist/src/audit/*"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@pi-agentic-workflow/core": "^0.1.0"
+  }
+}

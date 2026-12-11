@@ -16,7 +16,7 @@ import { promisify } from "node:util";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { WorkflowRegistry } from "../../src/dispatch/registry.js";
+import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
 import { PendingActionStore } from "../../src/agent-host/pending-action.js";
 import { renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade } from "../../src/agent-host/task-control-facade.js";

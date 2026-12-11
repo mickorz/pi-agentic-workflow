@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseWorkflowScript } from "@pi-agentic-workflow/core";
-import { WorkflowRegistry } from "../../src/dispatch/registry.js";
+import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
 import { readFileSync as rf } from "node:fs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");

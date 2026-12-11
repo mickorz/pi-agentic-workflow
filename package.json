@@ -27,7 +27,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "npm run build -w @pi-agentic-workflow/channel && tsc",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/unit/*.ts",
     "test:integration": "tsx --test tests/integration/*.ts",
@@ -41,7 +41,8 @@
     "@pi-agentic-workflow/storage-jsonl": "file:packages/storage-jsonl",
     "@pi-agentic-workflow/obsidian-extension": "file:packages/obsidian-extension",
     "@pi-agentic-workflow/pi-adapter": "file:packages/pi-adapter",
-    "@pi-agentic-workflow/web-server": "file:packages/web-server"
+    "@pi-agentic-workflow/web-server": "file:packages/web-server",
+    "@pi-agentic-workflow/channel": "file:packages/channel"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

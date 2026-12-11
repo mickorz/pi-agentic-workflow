@@ -92,19 +92,19 @@ export type {
 export { toV2Event } from "@pi-agentic-workflow/web-server";
 
 // wechat-dispatch（WX-P1）
-export { WorkflowRegistry } from "./dispatch/registry.js";
-export { IntentRouter, CONFIDENCE_GATE } from "./dispatch/intent-router.js";
-export type { RoutingLLM } from "./dispatch/intent-router.js";
-export { ConversationStore } from "./dispatch/conversation.js";
-export { TaskStore } from "./dispatch/task-store.js";
-export { Dispatcher } from "./dispatch/dispatcher.js";
-export type { ExecutionService } from "./dispatch/dispatcher.js";
+export { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
+export { IntentRouter, CONFIDENCE_GATE } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
+export type { RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
+export { ConversationStore } from "@pi-agentic-workflow/channel/dispatch/conversation.js";
+export { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
+export { Dispatcher } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
+export type { ExecutionService } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
 export { ModelRouter } from "./model-routing/model-router.js";
 export type { ModelPoolConfig, ModelAvailability } from "./model-routing/model-router.js";
-export { MessageInbox } from "./gateway/message-inbox.js";
-export { WechatBotAdapter, CHAT_FALLBACK_REPLY } from "./gateway/wechat/bot-adapter.js";
-export type { BotAdapter } from "./gateway/wechat/bot-adapter.js";
-export { Notifier } from "./notify/notifier.js";
+export { MessageInbox } from "@pi-agentic-workflow/channel/gateway/message-inbox.js";
+export { WechatBotAdapter, CHAT_FALLBACK_REPLY } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
+export type { BotAdapter } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
+export { Notifier } from "@pi-agentic-workflow/channel/notify/notifier.js";
 export type {
   Intent,
   Action,
@@ -120,5 +120,5 @@ export type {
   PlanInput,
   ExecutionAuthorization,
   ExecuteResult,
-} from "./contracts/wx.js";
-export { DispatchError } from "./contracts/wx.js";
+} from "@pi-agentic-workflow/channel/contracts/wx.js";
+export { DispatchError } from "@pi-agentic-workflow/channel/contracts/wx.js";

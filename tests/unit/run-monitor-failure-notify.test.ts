@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RunMonitor, type RunMonitorDeps } from "../../src/dispatch/run-monitor.js";
+import { RunMonitor, type RunMonitorDeps } from "@pi-agentic-workflow/channel/dispatch/run-monitor.js";
 
 /**
  * 失败通知契约：必须携带 manifest.error 的真实失败原因（真机教训 2026-10-26：

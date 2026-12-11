@@ -6,8 +6,8 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { WechatBotAdapter } from "../../src/gateway/wechat/bot-adapter.js";
-import type { BotInboundMessage } from "../../src/contracts/wx.js";
+import { WechatBotAdapter } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
+import type { BotInboundMessage } from "@pi-agentic-workflow/channel/contracts/wx.js";
 
 function msg(userId: string, messageId: string): { userId: string; messageId: string; text: string; timestamp: Date } {
   return { userId, messageId, text: `hi-${messageId}`, timestamp: new Date() };

@@ -12,7 +12,7 @@ import {
   readBotStatus,
   aggregateServiceStatus,
   POLL_STALE_MS,
-} from "../../src/gateway/bot-status.js";
+} from "@pi-agentic-workflow/channel/gateway/bot-status.js";
 
 function tmp(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "bot-status-"));

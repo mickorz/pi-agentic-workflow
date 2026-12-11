@@ -18,13 +18,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { extractUrls, hostMatchesDomain, hostOf, routeByUrlDirect } from "../../src/dispatch/url-router.js";
-import { WorkflowRegistry } from "../../src/dispatch/registry.js";
-import { Dispatcher } from "../../src/dispatch/dispatcher.js";
-import { IntentRouter } from "../../src/dispatch/intent-router.js";
-import { TaskStore } from "../../src/dispatch/task-store.js";
+import { extractUrls, hostMatchesDomain, hostOf, routeByUrlDirect } from "@pi-agentic-workflow/channel/dispatch/url-router.js";
+import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
+import { Dispatcher } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
+import { IntentRouter } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
+import { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
 import { WechatApp } from "../../src/gateway/wechat-app.js";
-import type { BotInboundMessage, WorkflowRegistration } from "../../src/contracts/wx.js";
+import type { BotInboundMessage, WorkflowRegistration } from "@pi-agentic-workflow/channel/contracts/wx.js";
 import { FileBackedSessionRegistry, ScriptedHostedSession } from "../../src/agent-host/fakes.js";
 
 // ── extractUrls ──

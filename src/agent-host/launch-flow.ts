@@ -15,9 +15,9 @@
 import { RunLaunchStore, RunLinkStore } from "./run-launch.js";
 import { computeArgsDigest } from "./digest.js";
 import type { RunLaunchAttempt } from "./types.js";
-import type { ExecutionAuthorization, ExecuteResult, RoutePlan } from "../contracts/wx.js";
-import type { Dispatcher } from "../dispatch/dispatcher.js";
-import type { TaskStore } from "../dispatch/task-store.js";
+import type { ExecutionAuthorization, ExecuteResult, RoutePlan } from "@pi-agentic-workflow/channel/contracts/wx.js";
+import type { Dispatcher } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
+import type { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
 
 export interface LaunchCoordinatorDeps {
   attempts: RunLaunchStore;

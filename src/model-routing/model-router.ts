@@ -7,7 +7,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import type { ModelRoutingDecision, ModelTier } from "../contracts/wx.js";
+import type { ModelRoutingDecision, ModelTier } from "@pi-agentic-workflow/channel/contracts/wx.js";
 
 export interface ModelPoolConfig {
   /** tier → 模型 spec 列表（有序，first 策略取首个可用） */

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { renderWorkflowCatalog, WORKFLOW_CATALOG_RE } from "../../src/gateway/catalog.js";
-import type { WorkflowRegistration } from "../../src/contracts/wx.js";
+import { renderWorkflowCatalog, WORKFLOW_CATALOG_RE } from "@pi-agentic-workflow/channel/gateway/catalog.js";
+import type { WorkflowRegistration } from "@pi-agentic-workflow/channel/contracts/wx.js";
 
 function row(over: Partial<WorkflowRegistration>): WorkflowRegistration {
   return {

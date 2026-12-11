@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RunMonitor, type RunMonitorDeps, type RunLinkRow } from "../../src/dispatch/run-monitor.js";
+import { RunMonitor, type RunMonitorDeps, type RunLinkRow } from "@pi-agentic-workflow/channel/dispatch/run-monitor.js";
 
 /**
  * interrupted 补扫契约（真机 2026-10-28 run-mvqdnrv1-5405：binding 停在 interrupted

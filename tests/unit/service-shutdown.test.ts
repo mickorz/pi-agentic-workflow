@@ -7,7 +7,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createGracefulShutdown } from "../../src/gateway/service-shutdown.js";
+import { createGracefulShutdown } from "@pi-agentic-workflow/channel/gateway/service-shutdown.js";
 
 function flush(): Promise<void> {
   return new Promise((r) => setTimeout(r, 0));

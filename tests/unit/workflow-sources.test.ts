@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { WorkflowRegistry } from "../../src/dispatch/registry.js";
-import { DEFAULT_WORKFLOW_SOURCES } from "../../src/dispatch/workflow-sources.js";
+import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
+import { DEFAULT_WORKFLOW_SOURCES } from "@pi-agentic-workflow/channel/dispatch/workflow-sources.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
 

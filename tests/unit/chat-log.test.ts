@@ -7,9 +7,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { WechatBotAdapter } from "../../src/gateway/wechat/bot-adapter.js";
-import { ChatLog } from "../../src/gateway/wechat/chat-log.js";
-import type { ChatLogEntry } from "../../src/gateway/wechat/chat-log.js";
+import { WechatBotAdapter } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
+import { ChatLog } from "@pi-agentic-workflow/channel/gateway/wechat/chat-log.js";
+import type { ChatLogEntry } from "@pi-agentic-workflow/channel/gateway/wechat/chat-log.js";
 
 function tmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "chatlog-test-"));

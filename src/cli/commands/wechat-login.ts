@@ -19,7 +19,7 @@ const QR_MAX_REFRESH = 5;
 /** rebind 后：服务形态自动优雅重启（旧进程仍持旧凭据）；前台形态提示手动重启 */
 async function restartServiceAfterRebind(): Promise<void> {
   const { findPm2App, createShellPm2Runner } = await import("./wechat-service.js");
-  const { readServiceLock } = await import("../../gateway/service-lock.js");
+  const { readServiceLock } = await import("@pi-agentic-workflow/channel/gateway/service-lock.js");
   const runner = createShellPm2Runner();
   const app = findPm2App(runner);
   if (app) {
@@ -58,7 +58,7 @@ async function resolveServiceDataDir(): Promise<string | null> {
     // PM2 不可用：走兜底
   }
   try {
-    const { readServiceLock } = await import("../../gateway/service-lock.js");
+    const { readServiceLock } = await import("@pi-agentic-workflow/channel/gateway/service-lock.js");
     if (readServiceLock(".pi-wechat")) return path.resolve(".pi-wechat");
   } catch {
     // 无锁：无服务形态
@@ -84,7 +84,7 @@ export async function notifyLoginBound(dataDir: string | null): Promise<void> {
     process.stdout.write("[提示] 暂无绑定用户（首条消息自动绑定），跳过绑定确认消息\n");
     return;
   }
-  const { Outbox } = await import("../../notify/outbox.js");
+  const { Outbox } = await import("@pi-agentic-workflow/channel/notify/outbox.js");
   new Outbox(dataDir).enqueue({
     userId,
     kind: "info",

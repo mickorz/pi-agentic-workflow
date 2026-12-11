@@ -16,8 +16,8 @@ import { LaunchCoordinator } from "./launch-flow.js";
 import { computeArgsDigest, computeRegistryDigest, sha256Hex } from "./digest.js";
 import { OBSIDIAN_OP_KIND } from "./task-control-facade.js";
 import type { PendingAction } from "./types.js";
-import type { RoutePlan } from "../contracts/wx.js";
-import type { WorkflowRegistry } from "../dispatch/registry.js";
+import type { RoutePlan } from "@pi-agentic-workflow/channel/contracts/wx.js";
+import type { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
 
 export interface PendingFlowDeps {
   pending: PendingActionStore;
