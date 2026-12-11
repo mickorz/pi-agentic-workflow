@@ -1,0 +1,19 @@
+{
+  "name": "durable-bridge-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "host": "tsx src/host.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-durable": "1.9.1",
+    "@pi-agentic-workflow/core": "file:../../packages/core",
+    "@pi-agentic-workflow/storage-jsonl": "file:../../packages/storage-jsonl"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

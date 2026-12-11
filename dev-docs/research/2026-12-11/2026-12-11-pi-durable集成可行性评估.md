@@ -1,8 +1,8 @@
 # Pi Durable 集成可行性评估
 
 > 日期：2026-12-11
-> 状态：评估完成，POC 待执行
-> 结论：混合架构可行，推荐 `packages/durable-bridge` 独立集成包；先 POC 后迁移
+> 状态：**POC 已执行，B/D 四场景 29 断言全 PASS**（结果见第九节订正与执行报告）
+> 结论：混合架构可行，推荐 `packages/durable-bridge` 独立集成包；B/D 已验证，毕业前补 A/C/E
 > 实测对象：`@earendil-works/pi-durable@1.9.1`（tarball 解包逐项核对 README 与 d.ts）
 
 ## 一、结论先行
@@ -70,7 +70,9 @@ phases.run = async (task, runtime) => {
 
 ### 4.2 Task Ownership ↔ claimRun 的归属划分
 
-同一个"谁在跑"的问题，两层各答一半，必须定主从：
+> **[2026-12-11 POC 订正]** 原方案“ownerInstanceId 直接用 durableTaskId”不可行：Bridge 先 claim 会把租约写在自己名下，`engine.resume()` 内部的 claimRun 随即被拒抛错——两层认领是互斥故障不是冗余。定案：phase handler 顶部只查状态（getRun）+ 调 engine.resume()（认领由 engine 内部完成），Bridge 绝不自己 claimRun；ownerInstanceId 保持“一次执行实例”语义（engine-<pid>），durableTaskId 只作 runId 派生源（关联标识）。
+
+同一个“谁在跑”的问题，两层各答一半，必须定主从：
 
 - **durable task 状态机是唯一事实源**：task 的 phase 即"这个 workflow run 该不该在跑"。
 - **claimRun 是执行层租约**：ownerInstanceId 直接用 durable taskId（如 `task-<id>`），leaseUntil 由 phase 活性维护。Worker 与 task 一对一，durable task 死 → 租约必然过期 → resume 时再认领。
@@ -135,6 +137,16 @@ POC 优先级：B 和 D 是真正的新东西（两层恢复不打架 + signal �
 2. 不迁移现有 packages；durable-bridge 与微信等业务解耦，保持可复用包定位（对齐 v3 范围红线：core 不塞任务队列，durable-bridge 同理不塞业务）。
 3. POC 放 `sandbox/durable-bridge-poc/`，按第六节 A-E 场景执行，B/D 优先；通过后按毕业路径合入 packages 并补读者向文档。
 4. pi-durable 版本锁 1.9.1，升级视为显式动作。
+
+## 九、POC 后订正（2026-12-11 晚，执行报告：dev-docs/progress-result/2026-12-11/2026-12-11-durable-bridge-POC-执行报告.md）
+
+POC 实测（B-compensated 8 / B-plain 7 / D-normal 6 / D-crash-window 8，全 PASS，真实进程树杀）对本文的三处订正：
+
+1. **4.1/4.2 的接缝修正**：Bridge 层禁止自己 claimRun（互斥故障，见 4.2 订正框）；runId 确定性派生自 taskId（prepare 崩溃重跑不产生第二个 run，免 memo）。
+2. **本仓 core 存在一个被 POC 复现的真 bug**：`engine.resume()` 写 24h 租约 + `JsonlPersistence.claimRun` 判定 ② 不看 owner 存活 → 恢复#1 成功后崩溃，恢复#2 被旧租约拒（B-plain 复现原文：“仍被存活 owner 持有，拒绝恢复”）。POC 用 LeaseCompensatingPersistence（bridge 层，死亡 owner 租约过期化后重试）验证了修复方向；core 侧规范化修复建议见执行报告第三节。engine.ts:350 “此处恒可认领”注释已过时（0-C 加互斥判定后不成立）。
+3. **4.3 补充实测语义**：signal 投递是 commit = 写操作，只能由写进程投（host 轮询决策文件→tx.signal）；signal 值可在任务睡上之前投递（pi-durable 先存任务上）；重复投递返回 duplicate 天然幂等；SQLite 读者可并存已由只读探针验证。
+
+POC 实测新增确认：进行中节点副作用不幂等（mark2 三行实锤）——v3 副作用第二阶段 effect+idempotencyKey 原语有真实需求支撑。毕业判断与前置条件见执行报告第四节。
 
 ## 参考
 
