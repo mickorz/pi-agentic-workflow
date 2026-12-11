@@ -211,12 +211,14 @@ def scenario_b(mode: str) -> int:
         m2_lines = len(m2.read_text(encoding="utf-8").strip().splitlines()) if m2.exists() else 0
         sc.check("node2 行数 == 3（两次重跑各追加一次，进行中节点副作用不幂等——预期内）", m2_lines == 3, f"实际 {m2_lines} 行")
     else:
+        # 2026-12-12 core 租约修复后：死亡 owner 残留租约不再阻塞接管，plain 模式同样连续恢复成功
+        # （本场景从"bug 复现"转为"修复回归"——POC 报告保留 B-plain 原始复现记录）
         sc.check(
-            "plain 模式复现 bug：恢复#2 被旧租约拒绝（host 失败退出）",
-            exited and code not in (0,) and ("仍被存活 owner 持有" in log_text or "failed" in log_text),
+            "plain 模式连续恢复成功（core 假锁修复生效）",
+            bool(exited and code == 0 and "[host] done" in log_text and wait_file(m3, 5)),
             log_text,
         )
-        sc.check("run 未完成（node3 不存在）", not m3.exists())
+        sc.check("node3 只执行一次", mark3 := m3.exists() and len(m3.read_text(encoding="utf-8").strip().splitlines()) == 1, "")
 
     for f in (p1, p2, p3):
         if f.poll() is None:

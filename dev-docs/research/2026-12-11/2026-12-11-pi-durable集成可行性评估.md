@@ -148,6 +148,14 @@ POC 实测（B-compensated 8 / B-plain 7 / D-normal 6 / D-crash-window 8，全 P
 
 POC 实测新增确认：进行中节点副作用不幂等（mark2 三行实锤）——v3 副作用第二阶段 effect+idempotencyKey 原语有真实需求支撑。毕业判断与前置条件见执行报告第四节。
 
+## 十、Batch1 结果回填（2026-12-11 晚，报告：dev-docs/progress-result/2026-12-11/2026-12-11-durable-bridge-POC-Batch1-执行报告.md）
+
+1. **三个增量原语全部实测验证**：sleepUntil（C 场景三段式真实进程：睡眠不占 Worker/提前重启不提前执行/deadline 自动唤醒）、TaskGraph/JoinPolicy（A 场景：createTask+waiting 同 commit 原子、allSettled 唤醒、失败隔离 `art=completed,gameplay=failed,tech=completed`）、Signals（前批 B/D）。
+2. **Core 假锁已根治**（fb4fe15 独立提交）：claimRun 锁内死亡 owner 判定 + 终态清租约 + 错误区分；契约套件补 3 用例；546 单测 22 失败与基线逐条同名 0 新失败。第四节 4.2 的 Bridge 层补偿 adapter 转为兼容适配器（可退役）。
+3. **requestId 去重成为 Bridge 公开契约**（同 commit scan+create 原子化）：并发重复提交与重启重复提交均验证无孤立 task。
+4. 恢复语义定案：已提交节点不重复执行 / 进行中节点可能重新执行 / 外部副作用需幂等保护——不做 Exactly Once 宣传。
+5. Batch3 拆包设计定案：dev-docs/design/2026-12-11/2026-12-11-durable-bridge拆包方案.md（DurableTaskManager / WorkflowTaskAdapter / request-id / lease-compat 四件，依赖单向红线，pi-durable 锁 1.9.1）。
+
 ## 参考
 
 - `@earendil-works/pi-durable@1.9.1` README（tarball 实测）：npm https://www.npmjs.com/package/@earendil-works/pi-durable
