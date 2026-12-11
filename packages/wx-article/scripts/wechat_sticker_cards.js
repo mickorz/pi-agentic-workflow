@@ -350,8 +350,8 @@ if (publish_status === 'DRAFTED') {
      '--types', args.types || '开源项目',
      '--media-id', m ? m[1] : ''], 'publish_ledger', 60000)
   if (!ledger.ok) {
-    // 瞬态失败重试一次（2026-12-11 早间冷启动窗口曾无因 exit 2，重试后同参数成功）
-    await new Promise((r) => setTimeout(r, 3000))
+    // 瞬态失败重试一次（DSL 沙箱无 setTimeout，延时用命令节点实现）
+    await command({ executable: 'node', args: ['-e', 'setTimeout(()=>process.exit(0),3000)'], timeoutMs: 10000, label: 'ledger-retry-delay' })
     ledger = await runPy(SC + '/publish_ledger.py',
       ['add', '--article-dir', args.article_dir,
        '--title', (ledgerTitle.stdout || '').trim(),

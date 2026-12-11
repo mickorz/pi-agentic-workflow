@@ -36,3 +36,9 @@ lemo-opuscar 篇经 workflow 发布成功（DRAFTED，draft_media_id 正常返�
 - 时间相关性：resume 发生在早间机器唤醒后的冷启动窗口（事件时间戳 10:13）——python 启动器冷路径偶发异常码是 Windows 已知行为，未能锁定根因
 - 处置：登记数据手工补（幂等，重复 add 会 SKIP）；workflow 加"失败 3s 后重试一次 + WARN 输出尾部 300 字"（原 [FAIL] 行过滤对 argparse usage 类错误是盲的——usage 打到 stderr 且不带 [FAIL] 前缀）
 - 教训补充：**WARN 诊断信息要放完整输出尾部而非按前缀过滤**，否则自造的日志过滤器会把线索滤没
+
+## 三次案例（2026-12-11 下午，photocraft 篇）
+
+- 登记再次 exit 2（参数全带），且新增的**重试代码在 DSL 沙箱里炸**：`setTimeout is not defined`——workflow DSL 执行环境不暴露 Node 全局定时器，`await new Promise(r=>setTimeout(r,3000))` 直接 ReferenceError，把 run 整个拉成 failed（发布本体已成功入箱）
+- 教训：**workflow DSL 脚本里不要用 Node 全局（setTimeout/console 计时器类），延时一律走命令节点**（`node -e "setTimeout(()=>process.exit(0),3000)"`）
+- 登记已手工补；ledger exit 2 根因仍未锁定（包装层复现恒 exit 0），WARN 现在会带输出尾部 300 字，下次失败可直接看到 argparse 报错原文
