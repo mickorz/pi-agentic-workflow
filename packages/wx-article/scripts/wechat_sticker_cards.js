@@ -343,16 +343,26 @@ if (publish_status === 'DRAFTED') {
     args: ['-e', "const p=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(p.title||'')", pagesPath],
     timeoutMs: 15000, label: 'ledgerTitle',
   })
-  const ledger = await runPy(SC + '/publish_ledger.py',
+  let ledger = await runPy(SC + '/publish_ledger.py',
     ['add', '--article-dir', args.article_dir,
      '--title', (ledgerTitle.stdout || '').trim(),
      '--kind', 'sticker',
      '--types', args.types || '开源项目',
      '--media-id', m ? m[1] : ''], 'publish_ledger', 60000)
+  if (!ledger.ok) {
+    // 瞬态失败重试一次（2026-12-11 早间冷启动窗口曾无因 exit 2，重试后同参数成功）
+    await new Promise((r) => setTimeout(r, 3000))
+    ledger = await runPy(SC + '/publish_ledger.py',
+      ['add', '--article-dir', args.article_dir,
+       '--title', (ledgerTitle.stdout || '').trim(),
+       '--kind', 'sticker',
+       '--types', args.types || '开源项目',
+       '--media-id', m ? m[1] : ''], 'publish_ledger_retry', 60000)
+  }
   if (ledger.ok) {
     log(ledger.output.split('\n').filter(l => l.startsWith('[OK]')).join('\n'))
   } else {
-    log('[WARN] 发布登记失败（exit ' + ledger.exitCode + '），发布本身已成功；手动补：publish_ledger.py add --article-dir <目录> --title <标题> --kind sticker --types <标签> --media-id <draft_media_id>。详情：' + ledger.output.split('\n').filter(l => l.startsWith('[FAIL]')).join(' '))
+    log('[WARN] 发布登记失败（exit ' + ledger.exitCode + '，重试后仍败），发布本身已成功；手动补：publish_ledger.py add --article-dir <目录> --title <标题> --kind sticker --types <标签> --media-id <draft_media_id>。输出尾部：' + ledger.output.slice(-300))
   }
 } else if (publish_status === 'UNKNOWN') {
   log('发布 UNKNOWN：publish.py 已进入 pending 保护。人工核对草稿箱后用 '
