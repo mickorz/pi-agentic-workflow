@@ -21,6 +21,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { PersistenceConflictError, type WorkflowPersistence } from "@pi-agentic-workflow/core";
+import { spawnSync } from "node:child_process";
 
 export interface ContractSuiteContext {
   p: WorkflowPersistence;
@@ -33,6 +34,25 @@ export interface ContractSuiteOptions {
   name: string;
   /** 每条测试一个全新实例（隔离状态） */
   make(): ContractSuiteContext | Promise<ContractSuiteContext>;
+}
+
+/**
+ * 取一个确认死亡的 pid（spawn 即退子进程并用与 isPidAlive 同一语义验证）；
+ * 高 pid 重用率环境下"刚死的 pid"可能立即被新进程占用，验证不通过则换下一个。
+ */
+function findDeadPid(): number {
+  for (let i = 0; i < 10; i++) {
+    const dead = spawnSync(process.execPath, ["-e", "process.exit(0)"]);
+    const pid = dead.pid!;
+    if (!pid || pid <= 0) continue;
+    try {
+      process.kill(pid, 0);
+      continue; // 已被重用（kill 成功=活），换下一个
+    } catch {
+      return pid;
+    }
+  }
+  throw new Error("找不到稳定死亡的 pid（重试 10 次）");
 }
 
 export function runPersistenceContractSuite(options: ContractSuiteOptions): void {
@@ -226,6 +246,77 @@ export function runPersistenceContractSuite(options: ContractSuiteOptions): void
       assert.notEqual(w1, w2, "两个 Worker 不得同时认领成功");
       const owner = (await p.getRun("m3"))?.ownerInstanceId;
       assert.ok(owner === "worker-1" || owner === "worker-2", `owner 必须是竞争者之一，实际 ${owner}`);
+    } finally {
+      cleanup();
+    }
+  });
+
+  // 2026-12-11 租约假锁修复：死亡 owner（engine-<pid> 格式）的未过期残留租约不再阻塞接管。
+  // 背景：engine.resume 写 24h 租约后进程崩溃，租约期内任何 resume 被拒（连续恢复必挂，POC B-plain 复现）。
+  test(`[${name}] 死亡 owner 的未过期残留租约可被接管（假锁修复）`, async () => {
+    const { p, cleanup } = await make();
+    try {
+      const deadPid = findDeadPid();
+      await p.createRun(manifest("dead1", "interrupted"));
+      await p.transitionRun({
+        runId: "dead1",
+        patch: { ownerInstanceId: `engine-${deadPid}`, leaseUntil: "2099-01-01T00:00:00.000Z" },
+      });
+      assert.equal(
+        await p.claimRun({ runId: "dead1", ownerInstanceId: `engine-${process.pid}`, leaseUntil: "2099-01-01T00:00:00.000Z" }),
+        true,
+        "死亡 owner 的残留租约不得阻塞接管",
+      );
+    } finally {
+      cleanup();
+    }
+  });
+
+  test(`[${name}] 活 owner（engine-<存活pid>）+ 未过期租约 → 拒绝认领`, async () => {
+    const { p, cleanup } = await make();
+    try {
+      await p.createRun(manifest("alive1", "interrupted"));
+      await p.transitionRun({
+        runId: "alive1",
+        patch: { ownerInstanceId: `engine-${process.pid}`, leaseUntil: "2099-01-01T00:00:00.000Z" },
+      });
+      assert.equal(
+        await p.claimRun({ runId: "alive1", ownerInstanceId: "someone-else", leaseUntil: "2099-01-01T00:00:00.000Z" }),
+        false,
+        "存活 owner 持有期间必须拒绝",
+      );
+      // 非 engine-<pid> 格式的自定义 owner：保守视为存活（行为同修复前）
+      await p.createRun(manifest("alive2", "interrupted"));
+      await p.transitionRun({
+        runId: "alive2",
+        patch: { ownerInstanceId: "custom-owner-x", leaseUntil: "2099-01-01T00:00:00.000Z" },
+      });
+      assert.equal(
+        await p.claimRun({ runId: "alive2", ownerInstanceId: "someone-else", leaseUntil: "2099-01-01T00:00:00.000Z" }),
+        false,
+        "未知格式 owner 保守视为存活",
+      );
+    } finally {
+      cleanup();
+    }
+  });
+
+  test(`[${name}] 死亡 owner 接管互斥——两个恢复者竞争同一残留租约，恰好一个成功`, async () => {
+    const { p, cleanup } = await make();
+    try {
+      const deadPid = findDeadPid();
+      await p.createRun(manifest("dead2", "interrupted"));
+      await p.transitionRun({
+        runId: "dead2",
+        patch: { ownerInstanceId: `engine-${deadPid}`, leaseUntil: "2099-01-01T00:00:00.000Z" },
+      });
+      const [r1, r2] = await Promise.all([
+        p.claimRun({ runId: "dead2", ownerInstanceId: "recovery-1", leaseUntil: "2099-01-01T00:00:00.000Z" }),
+        p.claimRun({ runId: "dead2", ownerInstanceId: "recovery-2", leaseUntil: "2099-01-01T00:00:00.000Z" }),
+      ]);
+      assert.notEqual(r1, r2, "两个恢复者不得同时接管成功");
+      const owner = (await p.getRun("dead2"))?.ownerInstanceId;
+      assert.ok(owner === "recovery-1" || owner === "recovery-2", `owner 必须是接管者之一，实际 ${owner}`);
     } finally {
       cleanup();
     }

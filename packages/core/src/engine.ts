@@ -194,13 +194,13 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     const finalize = async (result: WorkflowRunResult | undefined, failure?: { status: string; message: string }): Promise<void> => {
       if (result) {
         await persistence.saveResult(runId, result);
-        await persistence.transitionRun({ runId, expectedNotTerminal: true, patch: { status: "completed" } });
+        await persistence.transitionRun({ runId, expectedNotTerminal: true, patch: { status: "completed", ownerInstanceId: undefined, leaseUntil: undefined } });
       } else if (failure) {
         const { status, message } = failure;
         await persistence.transitionRun({
           runId,
           expectedNotTerminal: true,
-          patch: { status: status as RunManifestOnDisk["status"], ...(status === "failed" ? { error: message } : {}) },
+          patch: { status: status as RunManifestOnDisk["status"], ownerInstanceId: undefined, leaseUntil: undefined, ...(status === "failed" ? { error: message } : {}) },
         });
       }
     };
@@ -347,13 +347,14 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
       // 否则 attach 复用旧 state，新执行拿到已 aborted 的 signal 直接变 cancelled（V2 长驻服务场景）
       active.delete(runId);
       // 显式恢复是终态不可逆守卫的合法例外：CAS 以当前实际状态为期望值（已过上方存活校验）。
-      // v3 9.2：claimRun 作租约闸（JSONL 实现 = isPidAlive 同一语义，此处恒可认领）
+      // v3 9.2：claimRun 作租约闸。JSONL 实现的占用判定 = pid 存活或（存活 owner + 未过期租约）；
+      // 死亡 owner 的残留租约（如本函数上次恢复写入的 24h 租约）不再阻塞重新认领（2026-12-11 假锁修复）。
       const claimed = await persistence.claimRun({
         runId,
         ownerInstanceId: `engine-${process.pid}`,
         leaseUntil: new Date(Date.now() + 24 * 3600_000).toISOString(),
       });
-      if (!claimed) throw new Error(`run ${runId} 仍被存活 owner 持有，拒绝恢复`);
+      if (!claimed) throw new Error(`run ${runId} 仍被存活 owner 持有（ownerInstanceId=${manifest.ownerInstanceId ?? "无"}，leaseUntil=${manifest.leaseUntil ?? "无"}），拒绝恢复；若确认 owner 已死亡，请等待租约过期后重试`);
       const updated = await persistence.transitionRun({
         runId,
         expectedStatus: manifest.status,

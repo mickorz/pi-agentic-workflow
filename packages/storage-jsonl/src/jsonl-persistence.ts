@@ -42,6 +42,17 @@ import {
 import type { JournalEntry } from "@pi-agentic-workflow/core";
 import type { WorkflowEvent } from "@pi-agentic-workflow/core";
 
+/**
+ * ownerInstanceId 是否指向存活执行实例："engine-<pid>" 格式解析 pid 检查；
+ * 其他格式（宿主自定义 owner）保守返回 true（不参与死亡接管，行为同修复前）。
+ */
+function ownerInstanceIdAlive(ownerInstanceId: string | undefined): boolean {
+  if (!ownerInstanceId) return false;
+  const match = /^engine-(\d+)$/.exec(ownerInstanceId);
+  if (!match) return true;
+  return isPidAlive(Number.parseInt(match[1]!, 10));
+}
+
 export interface JsonlPersistenceOptions {
   baseDir: string;
 }
@@ -101,8 +112,14 @@ export class JsonlPersistence implements WorkflowPersistence {
         //  ② 已有 owner 且租约未过期（同进程顺序竞争 / 跨进程认领的互斥标记；上批删 leaseActive 是误删，
         //    契约测试 claimRun 互斥场景抓出：认领不改 status，无此判定则第二个认领者总成功）
         //  ③ 不存在（createRun 缺失由 !current 兜底）
+        // owner 存活判定（2026-12-11 租约假锁修复）：ownerInstanceId 形如 "engine-<pid>" 时解析 pid 检查存活，
+        // 死亡 owner 的残留租约不阻塞接管——engine.resume 写 24h 租约后进程崩溃，租约期内任何 resume
+        // 都被拒（POC B-plain 复现："仍被存活 owner 持有"）。非该格式的 owner（宿主自定义）保守视为存活，
+        // 行为与修复前一致。PID 重用风险：isPidAlive 无法区分同 pid 新进程，误判方向是"多拒绝"（保守），
+        // 租约过期仍是限时的接管通道，不会永久锁死。
         const leaseOwned = current.ownerInstanceId !== undefined && current.leaseUntil !== undefined && Date.parse(current.leaseUntil) > Date.now();
-        if ((current.status === "running" && isPidAlive(current.pid)) || leaseOwned) return false;
+        const ownerAlive = leaseOwned && ownerInstanceIdAlive(current.ownerInstanceId);
+        if ((current.status === "running" && isPidAlive(current.pid)) || ownerAlive) return false;
         // 锁内必须用无锁内核：updateManifest 自身会再拿同锁 → Atomics.wait 自等待死锁
         updateManifestLocked(this.baseDir, input.runId, {
           ownerInstanceId: input.ownerInstanceId,

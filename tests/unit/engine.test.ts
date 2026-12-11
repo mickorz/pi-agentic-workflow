@@ -150,3 +150,36 @@ test("resume：engine 恢复回放已提交节点", withBase(async (base, script
   void WorkflowError;
   void WorkflowErrorCode;
 }));
+
+test("终态清租约：完成/resume 完成后 manifest 不残留 ownerInstanceId/leaseUntil", withBase(async (base, scriptPath) => {
+  const { runner } = makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
+  const engine = createWorkflowEngine({ baseDir: base, runner, persistence: new JsonlPersistence({ baseDir: base }) });
+
+  // 路径 1：直接 start 完成后无租约（start 不写租约，回归保障）
+  const h1 = await engine.start({ scriptPath });
+  await h1.result;
+  const m1 = (await engine.getRun(h1.runId))?.manifest;
+  assert.equal(m1?.status, "completed");
+  assert.equal(m1?.ownerInstanceId, undefined, "完成态不得残留 ownerInstanceId");
+  assert.equal(m1?.leaseUntil, undefined, "完成态不得残留 leaseUntil");
+
+  // 路径 2：resume 写入租约 → 执行完成 → 租约被终态清理（2026-12-11 修复：终态假锁源头治理）
+  const persistence = new JsonlPersistence({ baseDir: base });
+  // 模拟"上次恢复的进程已崩溃"：owner 用一个确认死亡的 pid（本进程活着会被存活判定正确拒绝）
+  const { spawnSync } = await import("node:child_process");
+  const dead = spawnSync(process.execPath, ["-e", "process.exit(0)"]);
+  const deadPid = dead.pid!;
+  try { process.kill(deadPid, 0); throw new Error("dead pid 被重用，测试需要换一个"); } catch { /* 确认已死 */ }
+  await persistence.transitionRun({
+    runId: h1.runId,
+    force: true,
+    patch: { status: "interrupted", ownerInstanceId: `engine-${deadPid}`, leaseUntil: "2099-01-01T00:00:00.000Z" },
+  });
+  const engine2 = createWorkflowEngine({ baseDir: base, runner, persistence: new JsonlPersistence({ baseDir: base }) });
+  const h2 = await engine2.resume(h1.runId);
+  await h2.result;
+  const m2 = (await engine2.getRun(h1.runId))?.manifest;
+  assert.equal(m2?.status, "completed");
+  assert.equal(m2?.ownerInstanceId, undefined, "resume 完成后不得残留 ownerInstanceId（24h 假锁源头）");
+  assert.equal(m2?.leaseUntil, undefined, "resume 完成后不得残留 leaseUntil");
+}));
