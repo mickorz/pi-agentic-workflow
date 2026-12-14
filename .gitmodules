@@ -79,3 +79,7 @@
 	path = thirdparties/ref-to-pptx-skill
 	url = https://github.com/forguse/ref-to-pptx-skill.git
 	branch = main
+[submodule "thirdparties/pi-durable-bot"]
+	path = thirdparties/pi-durable-bot
+	url = https://github.com/Crokily/pi-durable-bot.git
+	branch = main
