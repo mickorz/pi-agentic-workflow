@@ -21,7 +21,7 @@ async function restartServiceAfterRebind(): Promise<void> {
   const { findPm2App, createShellPm2Runner } = await import("./wechat-service.js");
   const { readServiceLock } = await import("@pi-agentic-workflow/channel/gateway/service-lock.js");
   const runner = createShellPm2Runner();
-  const app = findPm2App(runner);
+  const app = findPm2App(runner, "wechat-bot");
   if (app) {
     const r = runner(["restart", "wechat-bot"]);
     process.stdout.write(
@@ -49,7 +49,7 @@ async function restartServiceAfterRebind(): Promise<void> {
 async function resolveServiceDataDir(): Promise<string | null> {
   try {
     const { findPm2App, createShellPm2Runner } = await import("./wechat-service.js");
-    const app = findPm2App(createShellPm2Runner());
+    const app = findPm2App(createShellPm2Runner(), "wechat-bot");
     if (app) {
       const i = app.args.indexOf("--data");
       if (i >= 0 && app.args[i + 1]) return app.args[i + 1] ?? null;

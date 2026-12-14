@@ -1,0 +1,51 @@
+{
+  "name": "@pi-agentic-workflow/pm-service",
+  "version": "0.1.0",
+  "description": "PM2-backed background service toolkit: lifecycle (start/stop/status/restart), ecosystem config generation, OS autostart on login (Windows HKCU Run / macOS launchd), and pm2-logrotate provisioning. Zero runtime dependencies — talks to the global pm2 CLI only.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./pm2": {
+      "types": "./dist/src/pm2.d.ts",
+      "import": "./dist/src/pm2.js",
+      "default": "./dist/src/pm2.js"
+    },
+    "./ecosystem": {
+      "types": "./dist/src/ecosystem.d.ts",
+      "import": "./dist/src/ecosystem.js",
+      "default": "./dist/src/ecosystem.js"
+    },
+    "./lifecycle": {
+      "types": "./dist/src/lifecycle.d.ts",
+      "import": "./dist/src/lifecycle.js",
+      "default": "./dist/src/lifecycle.js"
+    },
+    "./autostart": {
+      "types": "./dist/src/autostart.d.ts",
+      "import": "./dist/src/autostart.js",
+      "default": "./dist/src/autostart.js"
+    },
+    "./logrotate": {
+      "types": "./dist/src/logrotate.d.ts",
+      "import": "./dist/src/logrotate.js",
+      "default": "./dist/src/logrotate.js"
+    }
+  },
+  "bin": {
+    "pm-service-autostart": "./dist/src/cli.js",
+    "pm-service-logrotate": "./dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

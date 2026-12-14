@@ -27,7 +27,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build -w @pi-agentic-workflow/channel && npm run build -w @pi-agentic-workflow/file-watch && tsc",
+    "build": "npm run build -w @pi-agentic-workflow/pm-service && npm run build -w @pi-agentic-workflow/channel && npm run build -w @pi-agentic-workflow/file-watch && tsc",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/unit/*.ts",
     "test:integration": "tsx --test tests/integration/*.ts",

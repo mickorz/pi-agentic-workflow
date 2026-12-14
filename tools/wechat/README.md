@@ -7,8 +7,8 @@
 | 工具 | 用途 |
 |---|---|
 | `task_stats.py` | 任务成功率统计基线（只读消费 `tasks.jsonl`；gzh-article-craft pitfalls 引用） |
-| `setup-autostart.py` | PM2 开机自启装机（Windows 计划任务） |
-| `setup-logrotate.py` | pm2-logrotate 按天滚动装配 |
+| `setup-autostart.py` | PM2 开机自启装机（Windows 计划任务）；**通用版已抽包，新项目用 `npx pm-service-autostart --key <键名>`**（@pi-agentic-workflow/pm-service，本脚本保留作装机对照） |
+| `setup-logrotate.py` | pm2-logrotate 按天滚动装配；**通用版已抽包，新项目用 `npx pm-service-logrotate`** |
 | `standalone-adapter.ts` | 微信登录二维码 SOP 工具（`npx tsx tools/wechat/standalone-adapter.ts --qr`；wechat start 启动失败提示引用） |
 | `verify-p0{a,b,c,d}.py` | P0 各阶段服务验收脚本（历史可重复执行） |
 
