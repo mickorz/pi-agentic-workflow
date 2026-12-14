@@ -8,16 +8,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.ts";
+import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
 import { createRunApplicationService } from "../../src/index.js";
-import { IntentRouter, type RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.ts";
-import { ConversationStore } from "@pi-agentic-workflow/channel/dispatch/conversation.ts";
-import { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.ts";
-import { Dispatcher, type ExecutionService } from "@pi-agentic-workflow/channel/dispatch/dispatcher.ts";
+import { IntentRouter, type RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
+import { ConversationStore } from "@pi-agentic-workflow/channel/dispatch/conversation.js";
+import { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
+import { Dispatcher, type ExecutionService } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
 import { ModelRouter } from "../../src/model-routing/model-router.ts";
-import { MessageInbox } from "@pi-agentic-workflow/channel/gateway/message-inbox.ts";
-import { CHAT_FALLBACK_REPLY } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.ts";
-import { DispatchError, type RoutePlan, type WorkflowRegistration } from "@pi-agentic-workflow/channel/contracts/wx.ts";
+import { MessageInbox } from "@pi-agentic-workflow/channel/gateway/message-inbox.js";
+import { CHAT_FALLBACK_REPLY } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
+import { DispatchError, type RoutePlan, type WorkflowRegistration } from "@pi-agentic-workflow/channel/contracts/wx.js";
 
 // ── 测试装置 ──
 
