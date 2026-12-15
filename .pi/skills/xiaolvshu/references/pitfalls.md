@@ -113,3 +113,10 @@
 - 解法：截图前对画布区做亮像素占比验证（截图后零依赖 PNG 扫描，或 evaluate 临时 2d canvas drawImage 中转读像素——webgl canvas 无 preserveDrawingBuffer 时 toDataURL 会黑）；角色在场应有显著非背景亮像素，空画布趋近 0
 - 附带坑：站点主题存 localStorage，裸 text 点击可能顺手切主题（dark 变 light 全白图）——重截前 localStorage.clear() + Emulation.setEmulatedMedia 强制目标主题
 - 规矩：canvas 类 demo 站（游戏/3D/动画）采集一律"亮像素验证→截图"，不认快照判定；审图抓出空画布属正常质量网，重截重渲走手动路径（render --only → normalize → mark_review → verify）
+
+## 29. crop.manual 参数是 0~1 小数不是百分比；横贯文字条的图裁不净（2026-12-15，nb3-pixel-character-craft 篇）
+
+- **crop.manual 的 x/y/width/height 语义**：全部是 **0~1 小数**（比例），写成百分比（如 13.11）会被 validate_pages 拒（「必须在 0~1」「区域越界」）。-> 写 crop 前先看 schema 校验，别凭直觉传百分数。
+- **横贯式展示图无法 x 裁切**：设计过的 showcase 图常带三条全宽文字带（顶部标题条/中部说明条/底部横幅，实测 cyberpunk story 图三条分别横贯 y=0-140/340-420/640-680）——任何 x 窗口都会在窗口边缘切某条文字。-> 选素材时先判断：全宽文字条 ≥2 条的横图放弃裁切方案，直接换别的素材（同仓库通常有替代 showcase）。
+- **墨迹扫描对浅色内容失效**：米色底+白色人偶（浅色内容）在「列均值高于阈值=空白带」判定里会被当成空白——按扫描结果选的裁剪窗口照样切人偶。-> 扫描后必须目检候选窗口（裁出来给 zai 看边界），浅色图不认单次扫描结论。
+- **本轮实战顺序**：cyberpunk story 图四轮窗口（0.4783/0.0132+0.6184/[47,724]/[47,751]×y 裁切）全部撞文字 → 换 xianxia NPC 图一轮过审；对比卡 takeaway 字段 comparison-card 模板不渲染（规划了没产物）——规划前查 components.py 渲染函数支持的字段。
