@@ -93,8 +93,8 @@ export interface WorkflowEngine {
   readEventsSince(runId: string, afterSequence: number): Promise<WorkflowEvent[]>;
 }
 
-/** v3 9.1：runner 工厂类型（根层提供实现；core 只定义形状） */
-export type RunnerFactory = (ctx: { cwd: string; model?: string }) => AgentSessionRunner;
+/** v3 9.1：runner 工厂类型（根层提供实现；core 只定义形状）。P5.2.3-B：ctx.runId 由 engine 传入 manifest 的持久化 RunId，宿主不得自行推测 */
+export type RunnerFactory = (ctx: { runId: string; cwd: string; model?: string }) => AgentSessionRunner;
 
 export interface EngineConfig {
   /** 注入 runner（测试用 fake；显式实例优先于 runnerFactory） */
@@ -175,7 +175,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     const script = fs.readFileSync(manifest.scriptPath, "utf-8");
     const adapter =
       config.runner ??
-      config.runnerFactory?.({ cwd: manifest.cwd, ...(input.model ? { model: input.model } : {}) });
+      config.runnerFactory?.({ runId, cwd: manifest.cwd, ...(input.model ? { model: input.model } : {}) });
     if (!adapter) {
       // v3 Batch 0-A：core 不再兑底 PiAgentAdapter——缺注入即显式报错，兼容入口见根层 createPiWorkflowEngine
       throw new WorkflowScriptError(

@@ -16,6 +16,10 @@ import type { AgentUsage } from "../runtime/types.js";
 export interface AgentRunOptions {
   label?: string;
   phase?: string;
+  /** P5.2.3-B：本次逻辑调用的稳定身份（runId:节点路径:调用序号），崩溃恢复时保持不变——宿主用它与 attempt 组派发幂等键 */
+  invocationId?: string;
+  /** P5.2.3-B：本次执行的重试序号（从 1 起）；崩溃恢复复用原 invocationId，仅显式重试时递增 */
+  attempt?: number;
   /** agent 类型（explore=只读分析 / general=可写；缺省 explore） */
   agentType?: "explore" | "general" | string;
   /** "provider/modelId" 或裸 "modelId"；缺省用运行级默认模型 */

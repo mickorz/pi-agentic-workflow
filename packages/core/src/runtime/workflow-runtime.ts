@@ -483,6 +483,9 @@ async function executeWorkflow(
             const runOptions: AgentRunOptions = {
               label,
               phase: displayPhase,
+              // P5.2.3-B：身份链路——invocationId 为本 run 内稳定身份（含 runId），崩溃恢复复用；attempt 仅显式重试时递增
+              invocationId: record.id,
+              attempt,
               agentType: scriptOptions.agentType,
               model: modelSpec,
               schema: scriptOptions.schema,
