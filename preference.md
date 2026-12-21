@@ -16,7 +16,7 @@
 
 ## 工具与流程
 
-- **2026-12-21** 生图与预览工作台默认走 ego lite CDP 通道：image-use 生图统一 `export IMAGE_USE_CDP=http://127.0.0.1:9223`（子模块已打补丁），gzh-preview 打开统一 `export GZH_PREVIEW_CDP=http://127.0.0.1:9223`（open_preview.py 同款补丁）；前置=ego lite 带 `--remote-debugging-port=9223` 运行且 chatgpt.com 登录态在 ego 里；chrome-use relay（用户 Chrome）降级为备选（Windows 下 profile 检测失效+隔离上下文登录墙，勿反复重试）。pi-workflow web 端口可换 config `web.port`（4317 可能被排除区间拦），启动一律 nohup+disown。出处：心动CEO AI游戏篇 E_LOGIN 排查；已同步 gzh-article-craft SKILL.md + pitfalls #19/#20。
+- **2026-12-21** 生图与预览工作台默认走 ego lite（ego-browser）CDP 通道：image-use 生图统一 `export IMAGE_USE_CDP=http://127.0.0.1:9223`（子模块已打补丁），gzh-preview 打开统一 `export GZH_PREVIEW_CDP=http://127.0.0.1:9223`（open_preview.py 同款补丁，chrome-use --cdp 驱动 ego lite，标签开在 ego 窗口）；前置=ego lite 带 `--remote-debugging-port=9223` 运行且 chatgpt.com 登录态在 ego 里；chrome-use relay（用户 Chrome）降级为备选（Windows 下 profile 检测失效+隔离上下文登录墙，勿反复重试）。pi-workflow web 端口可换 config `web.port`（4317 可能被排除区间拦），启动一律 nohup+disown。ego-browser nodejs API 不作 image-use/preview 首选驱动（0.6.5.39 空间管理不稳定，见 gzh pitfalls #19）。出处：心动CEO AI游戏篇 E_LOGIN 排查；已同步 gzh-article-craft SKILL.md + pitfalls #19/#20。
 - **2026-11-09** 封面风格默认走 space-image 九套（按内容气质选，必走提炼五项视觉简报），账号 Business AI 3D 降为可选。
 
 - **2026-11-03** git：完成一组修改后默认主动 commit + push，不要询问用户是否提交；提交信息 `type(scope): 中文描述`；例外=用户明确叫停或改动是用户编辑中的半成品。

@@ -131,6 +131,7 @@
 - 根因（三层叠加）：①image-use `_chrome_user_data_dirs()` 只有 macOS/Linux 路径，Windows 下 auto profile 检测永远空；②relay（扩展）开的标签隔离上下文拿不到用户 chatgpt.com 会话（用户手动开不跳登录、relay 开跳 auth/login，稳定复现）；③`.cmd` wrapper 转发含引号 JS 参数会被 cmd.exe `%*` 毁掉（`SyntaxError: Unexpected end of input`，被 `_wait_composer` 静默吞掉）
 - 修复（已落地）：①image-use 子模块打补丁 `_ab()` 读 `IMAGE_USE_CDP` 环境变量插 `--cdp`；②ego lite 带调试端口跑（`--remote-debugging-port=9223`，强杀进程树后拉起）；③生图统一 `export IMAGE_USE_CDP=http://127.0.0.1:9223`；④open_preview.py 同款补丁读 `GZH_PREVIEW_CDP`。SKILL.md 通道优先级已同步
 - 规避：E_LOGIN 三板斧定位（①curl 代理连通；②`chrome-use --cdp http://127.0.0.1:9223 open https://chatgpt.com/ + eval` 看 URL 是否跳 auth/login、composer 选择器分开测 `#prompt-textarea` 与 `form div.ProseMirror[contenteditable="true"]`（新前端只有后者）；③python 调 `_detect_logged_in_profiles()` 看是否空数组）；不要盲目重试生成
+- **ego-browser nodejs API 的坑（2026-12-21 实测，0.6.5.39）**：①python subprocess 喂脚本（input= 管道 / 文件 import）均会触发 `dispatchCdpSendError`（命令被派发到已结束空间报 "task space is no longer assigned"），bash heredoc 才稳定——open_preview.py 的 nodejs 通道因此降为实验备选，生图链路不要用；②用户关闭 ego 里弹出的标签 = 空间被用户接管，后续命令硬停（finish({keep}) 的页同样如此）；③ego lite 长时间堆积 finished/user 空间后行为不稳，重启进程树可清运行时状态
 - 关联：`dev-docs/experience/2026-12-21/2026-12-21-image-use-elogin-windows-cdp-egolite.md`；上游机会：给 image-use 提 PR 补 `_chrome_user_data_dirs()` Windows 路径
 
 ## 20. pi-workflow web 端口 4317 被排除区间拦截 EACCES + 裸 `&` 后台随会话死（2026-12-21）
