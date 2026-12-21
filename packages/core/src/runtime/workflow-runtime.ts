@@ -84,6 +84,8 @@ export interface WorkflowRunOptions {
   agentTimeoutMs?: number | null;
   /** run 级默认重试次数 */
   agentRetries?: number;
+  /** P5.3-C3 重试预算策略（跨 run 透传，缺省内置退避） */
+  agentRetryPolicy?: { initialDelayMs?: number; maxDelayMs?: number; backoffMultiplier?: number; jitter?: boolean; retryableCodes?: string[] };
   runId?: string;
   /** 项目基准目录（相对路径解析基准；缺省 process.cwd()） */
   cwd?: string;
@@ -162,6 +164,8 @@ interface SharedRunContext {
   phases: string[];
   agentTimeoutMs: number | null;
   agentRetries?: number;
+  /** P5.3-C3 重试预算策略（缺省用内置退避常量） */
+  agentRetryPolicy?: { initialDelayMs?: number; maxDelayMs?: number; backoffMultiplier?: number; jitter?: boolean; retryableCodes?: string[] };
   cwd: string;
   phaseFailed: Array<{ label: string; phase?: string; error: string }>;
   continueOnAgentFailure: boolean;
@@ -194,6 +198,7 @@ function createSharedRunContext(options: WorkflowRunOptions, runId: string): Sha
     phases: [],
     agentTimeoutMs: options.agentTimeoutMs !== undefined ? options.agentTimeoutMs : null,
     agentRetries: options.agentRetries,
+    agentRetryPolicy: options.agentRetryPolicy,
     cwd: options.cwd ?? process.cwd(),
     phaseFailed: [],
     continueOnAgentFailure: options.continueOnAgentFailure ?? false,
@@ -574,6 +579,19 @@ async function executeWorkflow(
               return null;
             }
             log(`agent "${label}" 第 ${attempt} 次尝试失败，重试: ${workflowError.message}`);
+            // P5.3-C3 重试退避：指数退避 + jitter，等待期间响应 run 级取消信号（取消传播进退避等待）
+            const retryPolicy = shared.agentRetryPolicy;
+            const initialMs = retryPolicy?.initialDelayMs ?? 1000;
+            const maxMs = retryPolicy?.maxDelayMs ?? 8000;
+            const multiplier = retryPolicy?.backoffMultiplier ?? 2;
+            let backoff = Math.min(initialMs * multiplier ** Math.max(0, attempt - 1), maxMs);
+            if (retryPolicy?.jitter !== false) backoff = Math.floor(backoff * (0.5 + Math.random() / 2));
+            await new Promise<void>((resolve, rejectSignal) => {
+              const done = () => { shared.signal?.removeEventListener("abort", onAbortSignal); resolve(); };
+              const onAbortSignal = () => { clearTimeout(timer); rejectSignal(shared.signal?.reason ?? new Error("aborted during backoff")); };
+              const timer = setTimeout(done, backoff);
+              shared.signal?.addEventListener("abort", onAbortSignal, { once: true });
+            });
           } finally {
             shared.signal?.removeEventListener("abort", onRunAbort);
             compositeScopeStorage.getStore()?.signal?.removeEventListener("abort", onRunAbort);

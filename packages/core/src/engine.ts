@@ -52,6 +52,8 @@ export interface WorkflowInput {
   concurrency?: number;
   timeoutMs?: number | null;
   retries?: number;
+  /** P5.3-C3 重试预算策略（退避/jitter/可重试错误码），manifest 持久化跨进程恢复不重置 */
+  retryPolicy?: { initialDelayMs?: number; maxDelayMs?: number; backoffMultiplier?: number; jitter?: boolean; retryableCodes?: string[] };
   maxAgents?: number;
   continueOnFailure?: boolean;
   /** P1a Phase W（方案 §3）：运行级授权信号（服务端传入，非 args）；manifest 持久化供 resume 重建 */
@@ -223,6 +225,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         ...(input.maxAgents ? { maxAgents: input.maxAgents } : {}),
         ...(input.timeoutMs !== undefined ? { agentTimeoutMs: input.timeoutMs } : {}),
         ...(input.retries !== undefined ? { agentRetries: input.retries } : {}),
+        ...(input.retryPolicy !== undefined ? { agentRetryPolicy: input.retryPolicy } : {}),
         signal: state.controller.signal,
         continueOnAgentFailure: input.continueOnFailure ?? false,
         ...(input.authorized !== undefined ? { authorized: input.authorized } : {}),
@@ -314,6 +317,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
           concurrency: input.concurrency,
           timeoutMs: input.timeoutMs,
           retries: input.retries,
+          ...(input.retryPolicy !== undefined ? { retryPolicy: input.retryPolicy } : {}),
           maxAgents: input.maxAgents,
           continueOnFailure: input.continueOnFailure,
           authorized: input.authorized ?? false,
@@ -370,6 +374,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         concurrency: opts.concurrency,
         timeoutMs: opts.timeoutMs,
         retries: opts.retries,
+        ...(opts.retryPolicy !== undefined ? { retryPolicy: opts.retryPolicy } : {}),
         maxAgents: opts.maxAgents,
         continueOnFailure: opts.continueOnFailure,
         authorized: opts.authorized,
@@ -408,7 +413,8 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     async cancel(runId) {
       const state = active.get(runId);
       if (!state) throw new Error(`no active run in this engine: ${runId}`);
-      state.controller.abort();
+      // P5.3-C0：abort 携带 WORKFLOW_ABORTED reason——runWorkflow catch 据此落 cancelled 终态（而非 failed）
+      state.controller.abort(new WorkflowError(`run ${runId} 已被取消`, WorkflowErrorCode.WORKFLOW_ABORTED, { recoverable: false }));
     },
 
     async respondToCheckpoint(runId, decision) {

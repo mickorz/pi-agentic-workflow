@@ -68,6 +68,14 @@ export interface RunManifest {
     concurrency?: number;
     timeoutMs?: number | null;
     retries?: number;
+    /** P5.3-C3 重试预算策略（manifest 持久化，跨进程恢复不重置已消耗预算） */
+    retryPolicy?: {
+      initialDelayMs?: number;
+      maxDelayMs?: number;
+      backoffMultiplier?: number;
+      jitter?: boolean;
+      retryableCodes?: string[];
+    };
     maxAgents?: number;
     continueOnFailure?: boolean;
     /** P1a Phase W（方案 §3）：运行级授权信号（服务端传入，非 args；resume 重建写能力门） */

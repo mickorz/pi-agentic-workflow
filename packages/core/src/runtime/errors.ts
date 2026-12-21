@@ -30,13 +30,39 @@ export class WorkflowError extends Error {
   readonly code: WorkflowErrorCode;
   /** recoverable=true 的失败在 parallel 中塌缩为 null，且可被重试 */
   readonly recoverable: boolean;
+  /** P5.3-C1 结构化错误契约：错误类别（model/network/timeout/permission/artifact/configuration/cancelled/interrupted/unknown），由 Adapter 映射 */
+  readonly category: string;
 
-  constructor(message: string, code: WorkflowErrorCode, options: { recoverable: boolean }) {
+  constructor(message: string, code: WorkflowErrorCode, options: { recoverable: boolean; category?: string }) {
     super(message);
     this.name = "WorkflowError";
     this.code = code;
     this.recoverable = options.recoverable;
+    this.category = options.category ?? "unknown";
   }
+}
+
+/**
+ * P5.3-C1 结构化错误契约（评审定义）：Adapter 将底层错误映射为该形状，
+ * Core 据此决定重试（retryable）与状态语义（category），不再统一转普通 Error。
+ */
+export interface ExecutionError {
+  code: string;
+  category:
+    | "model"
+    | "network"
+    | "timeout"
+    | "permission"
+    | "artifact"
+    | "configuration"
+    | "cancelled"
+    | "interrupted"
+    | "unknown";
+  retryable: boolean;
+  message: string;
+  runId: string;
+  invocationId: string;
+  attempt: number;
 }
 
 /** 把任意抛出物包装为 WorkflowError；未知错误视为可恢复（网络抖动等） */
