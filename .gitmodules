@@ -83,3 +83,7 @@
 	path = thirdparties/pi-durable-bot
 	url = https://github.com/Crokily/pi-durable-bot.git
 	branch = main
+[submodule "thirdparties/LoopForge"]
+	path = thirdparties/LoopForge
+	url = https://github.com/Tencent/LoopForge.git
+	branch = main
