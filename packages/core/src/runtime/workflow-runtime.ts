@@ -203,6 +203,7 @@ function createSharedRunContext(options: WorkflowRunOptions, runId: string): Sha
     agentTimeoutMs: options.agentTimeoutMs !== undefined ? options.agentTimeoutMs : null,
     agentRetries: options.agentRetries,
     agentRetryPolicy: options.agentRetryPolicy,
+    resumeAttemptBase: options.resumeAttemptBase,
     cwd: options.cwd ?? process.cwd(),
     phaseFailed: [],
     continueOnAgentFailure: options.continueOnAgentFailure ?? false,
