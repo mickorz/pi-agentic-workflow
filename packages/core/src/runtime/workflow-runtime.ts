@@ -166,6 +166,8 @@ interface SharedRunContext {
   agentRetries?: number;
   /** P5.3-C3 重试预算策略（缺省用内置退避常量） */
   agentRetryPolicy?: { initialDelayMs?: number; maxDelayMs?: number; backoffMultiplier?: number; jitter?: boolean; retryableCodes?: string[] };
+  /** P5.3-D3 跨重启重试预算：节点已消耗的 attempt（resume 从 events 统计） */
+  resumeAttemptBase?: Map<string, number>;
   cwd: string;
   phaseFailed: Array<{ label: string; phase?: string; error: string }>;
   continueOnAgentFailure: boolean;
@@ -469,9 +471,11 @@ async function executeWorkflow(
       record.timeoutMs = timeout;
       const retries = normalizeAgentRetries(scriptOptions.retries ?? shared.agentRetries ?? 1);
       const maxAttempts = retries + 1;
+      // P5.3-D3 跨重启重试预算：attempt 从已消耗数+1 开始（events 恢复），不重置预算
+      const consumedAttempts = shared.resumeAttemptBase?.get("pending") ?? 0;
 
       try {
-        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        for (let attempt = consumedAttempts + 1; attempt <= maxAttempts; attempt++) {
           record.attempt = attempt;
           record.maxAttempts = maxAttempts;
           record.attemptStartedAt = Date.now();
@@ -506,9 +510,29 @@ async function executeWorkflow(
                 shared.events.emit("agent.session.created", { nodeId: record.id, payload: { sessionId } });
               },
             };
-            const execution = await withTimeout(shared.agentRunner.run(prompt, runOptions), timeout, label, () =>
+            // P5.3-D1 Attempt 安全换手：持有底层 runner promise——超时后先等 Adapter 实际终止旧 Attempt
+            // （Adapter 收到 abort 后停止任务并确认，waitForTaskOrCancel 有 15s 上限），确认后才抛超时错误重试；
+            // 宽限（20s）内未确认终止则转为不可重试错误（未确认停止的任务保留待协调，禁止自动重试）
+            const runnerPromise = shared.agentRunner.run(prompt, runOptions);
+            const execution = await withTimeout(runnerPromise, timeout, label, () =>
               attemptController.abort(),
-            );
+            ).catch(async (error) => {
+              if (error instanceof WorkflowError && error.code === WorkflowErrorCode.AGENT_TIMEOUT) {
+                const grace = 20000;
+                const outcome = await Promise.race([
+                  runnerPromise.then(() => "stopped", () => "stopped"),
+                  new Promise<string>((resolve) => setTimeout(() => resolve("unconfirmed"), grace)),
+                ]);
+                if (outcome === "unconfirmed") {
+                  throw new WorkflowError(
+                    `agent "${label}" 超时后旧 Attempt 停止确认失败（${grace}ms），禁止自动重试`,
+                    WorkflowErrorCode.AGENT_TIMEOUT,
+                    { recoverable: false, category: "timeout" },
+                  );
+                }
+              }
+              throw error;
+            });
             const value = execution.value;
             record.status = "ok";
             record.durationMs = Date.now() - agentStarted;
@@ -580,6 +604,8 @@ async function executeWorkflow(
             }
             log(`agent "${label}" 第 ${attempt} 次尝试失败，重试: ${workflowError.message}`);
             // P5.3-C3 重试退避：指数退避 + jitter，等待期间响应 run 级取消信号（取消传播进退避等待）
+            // P5.3-D3 跨重启重试预算：attempt 从已消耗数+1 开始（journal/events 恢复），不重置
+            const consumedAttempts = shared.resumeAttemptBase?.get(record.id) ?? 0;
             const retryPolicy = shared.agentRetryPolicy;
             const initialMs = retryPolicy?.initialDelayMs ?? 1000;
             const maxMs = retryPolicy?.maxDelayMs ?? 8000;

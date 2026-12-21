@@ -62,6 +62,8 @@ export interface RunManifest {
   createdAt: string;
   updatedAt: string;
   error?: string;
+  /** P5.3-D2 取消意图与确认状态（requested/stopping/confirmed/stop_failed）；cancelled 终态时为 confirmed */
+  cancellation?: { status: "requested" | "stopping" | "confirmed" | "stop_failed"; at?: string; pending?: number };
   /** 运行级配置（resume 重建时使用） */
   options?: {
     model?: string;

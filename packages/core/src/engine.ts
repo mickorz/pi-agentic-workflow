@@ -171,7 +171,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
     };
   };
 
-  const execute = (manifest: RunManifestOnDisk, input: WorkflowInput, resumeJournal?: Map<string, unknown>): WorkflowHandle => {
+  const execute = (manifest: RunManifestOnDisk, input: WorkflowInput, resumeJournal?: Map<string, unknown>, resumeAttemptBase?: Map<string, number>): WorkflowHandle => {
     const state = attach(manifest.runId);
     const runId = manifest.runId;
     const script = fs.readFileSync(manifest.scriptPath, "utf-8");
@@ -226,6 +226,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         ...(input.timeoutMs !== undefined ? { agentTimeoutMs: input.timeoutMs } : {}),
         ...(input.retries !== undefined ? { agentRetries: input.retries } : {}),
         ...(input.retryPolicy !== undefined ? { agentRetryPolicy: input.retryPolicy } : {}),
+        ...(resumeAttemptBase !== undefined ? { resumeAttemptBase } : {}),
         signal: state.controller.signal,
         continueOnAgentFailure: input.continueOnFailure ?? false,
         ...(input.authorized !== undefined ? { authorized: input.authorized } : {}),
@@ -339,6 +340,10 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         throw new Error(`run ${runId} still active (pid=${manifest.pid})`);
       }
       if (manifest.status === "completed") throw new Error(`run ${runId} already completed`);
+      // P5.3-D2：已取消 Run 显式拒绝恢复（终态约束）——取消意图（requested/stopping/stop_failed）同样不可恢复，
+      // 防止绕过宿主恢复协调器的显式 resume 路径复活已取消任务
+      if (manifest.status === "cancelled") throw new Error(`run ${runId} already cancelled（已取消的 Run 不可恢复）`);
+      if (manifest.cancellation !== undefined) throw new Error(`run ${runId} 存在取消意图（cancellation=${manifest.cancellation.status ?? "requested"}），拒绝恢复`);
       // 哈希校验
       const script = fs.readFileSync(manifest.scriptPath, "utf-8");
       if (hashContent(script) !== manifest.scriptHash) {
@@ -347,6 +352,15 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         });
       }
       const journal = await persistence.loadJournal(runId);
+      // P5.3-D3 跨重启重试预算：从 events 统计每个节点已消耗的 attempt（node.failed 最大序号），恢复不重置预算
+      const consumedEvents = await persistence.readEvents(runId);
+      const resumeAttemptBase = new Map<string, number>();
+      for (const event of consumedEvents) {
+        const anyEvent = event as { type?: string; nodeId?: string; attempt?: number };
+        if (anyEvent.type === "node.failed" && anyEvent.nodeId && typeof anyEvent.attempt === "number") {
+          resumeAttemptBase.set(anyEvent.nodeId, Math.max(resumeAttemptBase.get(anyEvent.nodeId) ?? 0, anyEvent.attempt));
+        }
+      }
       // 同进程恢复：丢弃旧执行态（cancel/中断后 controller 已 abort、事件缓冲已消费），
       // 否则 attach 复用旧 state，新执行拿到已 aborted 的 signal 直接变 cancelled（V2 长驻服务场景）
       active.delete(runId);
@@ -378,7 +392,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
         maxAgents: opts.maxAgents,
         continueOnFailure: opts.continueOnFailure,
         authorized: opts.authorized,
-      }, journal);
+      }, journal, resumeAttemptBase);
     },
 
     async getRun(runId) {
