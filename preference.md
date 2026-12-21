@@ -45,6 +45,8 @@
 
 ## 工具与流程（xiaolvshu 续）
 
+- **2026-12-21** 官网被墙时的采集替代通道：官网域名不可达（如 *.pages.dev 被墙，直连/代理均失败）时，若仓库内含官网静态源码（如 pages_dist/，且原生中文则更优），直接本地起 http.server 镜像采集，内容与线上一致，判定与截图纪律不变（site-probe.md 留痕不可达原因）；官方 hero/渲染图等 README 引用的仓库图片优先直接复制原图（比截 README 首屏信息量更高）。纯英文 README 且首屏图片已单独收齐时跳过 README 首屏截图（翻译+注入成本高零新增信息）。出处：live2d-forge 篇。
+
 - **2026-12-03** 页 2 版式定案：封面后首张内容卡（页 2）一律用 **checklist 列表形式**，不用 text-card 大段陈述——开篇痛点/能力用编号列表（points+notes）更易扫读，规划时直接按 checklist 写。出处：mdldm-maitian 篇用户反馈"第二张如果是文字卡，下次都设成列表形式"。已同步入 xiaolvshu SKILL.md A 节 pages.json 硬约束段。
 
 ## 工程与架构
