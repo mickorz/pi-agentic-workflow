@@ -342,7 +342,7 @@ export function createWorkflowEngine(config: EngineConfig = {}): WorkflowEngine 
       if (manifest.status === "completed") throw new Error(`run ${runId} already completed`);
       // P5.3-D2：已取消 Run 显式拒绝恢复（终态约束）——取消意图（requested/stopping/stop_failed）同样不可恢复，
       // 防止绕过宿主恢复协调器的显式 resume 路径复活已取消任务
-      if (manifest.status === "cancelled") throw new Error(`run ${runId} already cancelled（已取消的 Run 不可恢复）`);
+      if (manifest.status === "cancelled" || manifest.status === "cancelling" || manifest.status === "stop_failed") throw new Error(`run ${runId} 已取消或取消进行中（${manifest.status}），不可恢复`);
       if (manifest.cancellation !== undefined) throw new Error(`run ${runId} 存在取消意图（cancellation=${manifest.cancellation.status ?? "requested"}），拒绝恢复`);
       // 哈希校验
       const script = fs.readFileSync(manifest.scriptPath, "utf-8");

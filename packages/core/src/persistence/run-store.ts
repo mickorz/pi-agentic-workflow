@@ -23,7 +23,11 @@ export type RunStatus =
   | "failed"
   | "cancelled"
   | "waiting_checkpoint"
-  | "interrupted";
+  | "interrupted"
+  /** P5.4-B 状态迁移表：running + 用户请求取消 → cancelling（底层任务停止中） */
+  | "cancelling"
+  /** P5.4-B 状态迁移表：取消停止确认失败（等待协调处理；协调成功 → cancelled） */
+  | "stop_failed";
 
 /** 宿主执行元数据（v3 9.3 拆分）：core 关心任务执行状态，宿主关心任务跑在哪个进程/Worker */
 export interface HostExecutionMetadata {

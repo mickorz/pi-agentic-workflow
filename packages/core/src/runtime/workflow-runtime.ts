@@ -86,6 +86,8 @@ export interface WorkflowRunOptions {
   agentRetries?: number;
   /** P5.3-C3 重试预算策略（跨 run 透传，缺省内置退避） */
   agentRetryPolicy?: { initialDelayMs?: number; maxDelayMs?: number; backoffMultiplier?: number; jitter?: boolean; retryableCodes?: string[] };
+  /** P5.3-D3 跨重启重试预算：节点已消耗的 attempt（resume 从 events 统计），attempt 循环从此+1 开始 */
+  resumeAttemptBase?: Map<string, number>;
   runId?: string;
   /** 项目基准目录（相对路径解析基准；缺省 process.cwd()） */
   cwd?: string;
@@ -472,7 +474,9 @@ async function executeWorkflow(
       const retries = normalizeAgentRetries(scriptOptions.retries ?? shared.agentRetries ?? 1);
       const maxAttempts = retries + 1;
       // P5.3-D3 跨重启重试预算：attempt 从已消耗数+1 开始（events 恢复），不重置预算
-      const consumedAttempts = shared.resumeAttemptBase?.get("pending") ?? 0;
+      const consumedAttempts = shared.resumeAttemptBase?.get(record.id) ?? 0;
+      // P5.3-C3 重试退避策略（SharedRunContext 透传；缺省内置常量）
+      const retryPolicy = shared.agentRetryPolicy;
 
       try {
         for (let attempt = consumedAttempts + 1; attempt <= maxAttempts; attempt++) {
@@ -520,16 +524,27 @@ async function executeWorkflow(
               if (error instanceof WorkflowError && error.code === WorkflowErrorCode.AGENT_TIMEOUT) {
                 const grace = 20000;
                 const outcome = await Promise.race([
-                  runnerPromise.then(() => "stopped", () => "stopped"),
+                  // P5.4-A StopOutcome：仅接受明确停止确认；未标记的普通拒绝视为未确认禁止重试——
+                  // 例外：AbortError（signal 中断的标准错误）为旧版/测试 fake 语义，保持 "stopped" 兼容
+                  runnerPromise.then(
+                    () => "stopped",
+                    (error) => {
+                      if (error?.cancelled === true && error?.stopConfirmed === true) return "stopped";
+                      if (error?.cancelled === true && error?.notDispatched === true) return "not_dispatched";
+                      if (error instanceof Error && (error.name === "AbortError" || /\babort(?:ed)?\b/i.test(error.message))) return "stopped";
+                      return "unconfirmed";
+                    },
+                  ),
                   new Promise<string>((resolve) => setTimeout(() => resolve("unconfirmed"), grace)),
                 ]);
                 if (outcome === "unconfirmed") {
                   throw new WorkflowError(
-                    `agent "${label}" 超时后旧 Attempt 停止确认失败（${grace}ms），禁止自动重试`,
+                    `agent "${label}" 超时后旧 Attempt 停止确认失败（${grace}ms），禁止自动重试（待协调）`,
                     WorkflowErrorCode.AGENT_TIMEOUT,
                     { recoverable: false, category: "timeout" },
                   );
                 }
+                // "stopped"/"not_dispatched"：旧 Attempt 已确认终止/无副作用，允许进入下一次 Attempt
               }
               throw error;
             });
@@ -603,21 +618,34 @@ async function executeWorkflow(
               return null;
             }
             log(`agent "${label}" 第 ${attempt} 次尝试失败，重试: ${workflowError.message}`);
-            // P5.3-C3 重试退避：指数退避 + jitter，等待期间响应 run 级取消信号（取消传播进退避等待）
-            // P5.3-D3 跨重启重试预算：attempt 从已消耗数+1 开始（journal/events 恢复），不重置
-            const consumedAttempts = shared.resumeAttemptBase?.get(record.id) ?? 0;
-            const retryPolicy = shared.agentRetryPolicy;
-            const initialMs = retryPolicy?.initialDelayMs ?? 1000;
-            const maxMs = retryPolicy?.maxDelayMs ?? 8000;
-            const multiplier = retryPolicy?.backoffMultiplier ?? 2;
-            let backoff = Math.min(initialMs * multiplier ** Math.max(0, attempt - 1), maxMs);
-            if (retryPolicy?.jitter !== false) backoff = Math.floor(backoff * (0.5 + Math.random() / 2));
-            await new Promise<void>((resolve, rejectSignal) => {
-              const done = () => { shared.signal?.removeEventListener("abort", onAbortSignal); resolve(); };
-              const onAbortSignal = () => { clearTimeout(timer); rejectSignal(shared.signal?.reason ?? new Error("aborted during backoff")); };
-              const timer = setTimeout(done, backoff);
-              shared.signal?.addEventListener("abort", onAbortSignal, { once: true });
-            });
+            // P5.3-C3 重试退避：指数退避 + jitter，等待期间响应 run 级取消信号（取消传播进退避等待）；
+            // P5.3-C2：retryableCodes 配置时，仅允许列表内的错误码自动重试
+            const retryable = retryPolicy?.retryableCodes !== undefined
+              ? retryPolicy.retryableCodes.includes(workflowError.code)
+              : workflowError.recoverable;
+            if (retryable) {
+              const initialMs = retryPolicy?.initialDelayMs ?? 1000;
+              const maxMs = retryPolicy?.maxDelayMs ?? 8000;
+              const multiplier = retryPolicy?.backoffMultiplier ?? 2;
+              let backoff = Math.min(initialMs * multiplier ** Math.max(0, attempt - 1), maxMs);
+              if (retryPolicy?.jitter !== false) backoff = Math.floor(backoff * (0.5 + Math.random() / 2));
+              await new Promise<void>((resolve, rejectSignal) => {
+                const done = () => { shared.signal?.removeEventListener("abort", onAbortSignal); resolve(); };
+                const onAbortSignal = () => { clearTimeout(timer); rejectSignal(shared.signal?.reason ?? new Error("aborted during backoff")); };
+                const timer = setTimeout(done, backoff);
+                shared.signal?.addEventListener("abort", onAbortSignal, { once: true });
+              });
+            } else {
+              // P5.3-C2 决策表：不可重试错误直接失败（permission/configuration/未确认停止等）
+              record.status = "failed";
+              record.error = `不可重试错误（category=${workflowError.category ?? "unknown"}）：${workflowError.message}`;
+              shared.events.emit("node.failed", {
+                nodeId: record.id,
+                attempt,
+                payload: { label, error: record.error },
+              });
+              throw workflowError;
+            }
           } finally {
             shared.signal?.removeEventListener("abort", onRunAbort);
             compositeScopeStorage.getStore()?.signal?.removeEventListener("abort", onRunAbort);
