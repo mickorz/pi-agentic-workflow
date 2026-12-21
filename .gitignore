@@ -28,6 +28,7 @@ packages/wx-article/.aws-article/
 packages/gzh-preview/fixture-vault/
 .aws-article/
 packages/wx-article/aws.env
+.pi/skills/*/secure.env
 .pi/tasks/
 
 # Python 运行产物
