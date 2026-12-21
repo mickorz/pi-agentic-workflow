@@ -11,6 +11,11 @@ token 读取 pi-workflow.config.json 的 web.token（固定 token，gitignore）
 用法:
     python3 open_preview.py                          # 打开工作台首页
     python3 open_preview.py --dir <文章目录绝对路径>   # 直接进指定文章预览
+
+通道（2026-12-21 定案）：默认走 ego lite CDP——设环境变量 GZH_PREVIEW_CDP（如
+http://127.0.0.1:9223，ego lite 需带 --remote-debugging-port=9223 运行，预览页
+与 chatgpt.com 登录态都在 ego 里）；未设该变量时回落 chrome-use relay（用户
+Chrome）。两者都需要 chrome-use CLI 在 PATH 上。
 """
 import argparse
 import json
@@ -97,8 +102,12 @@ def main():
         ["eval", "localStorage.setItem('%s', %s); 'set'" % (TOKEN_KEY, json.dumps(token))],
         ["open", target],
     ]
+    # 2026-12-21: CDP 通道注入（ego lite），同 image-use 的 IMAGE_USE_CDP 补丁模式；
+    # relay 隔离上下文拿不到用户登录态且标签易落后台窗口，ego CDP 是默认推荐通道
+    cdp = os.environ.get("GZH_PREVIEW_CDP", "").strip()
+    prefix = ["--cdp", cdp] if cdp else []
     for argv in steps:
-        proc = subprocess.run([binary] + argv, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
+        proc = subprocess.run([binary] + prefix + argv, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
         if proc.returncode != 0:
             print("[FAIL] chrome-use %s 失败（exit %d）" % (argv[0], proc.returncode))
             print((proc.stdout or "")[-400:])
@@ -106,7 +115,7 @@ def main():
             print("指引：确认 Chrome 开着且 relay 扩展在线（preflight_relay.py 预检）；不要为此杀 Chrome")
             return 1
 
-    print("[OK] 已在 Chrome 打开（token 已注入，无需粘贴）: " + target)
+    print("[OK] 已打开（token 已注入，无需粘贴）: " + target + ("（ego lite CDP）" if cdp else "（Chrome relay）"))
     return 0
 
 

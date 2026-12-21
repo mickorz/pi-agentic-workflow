@@ -122,5 +122,19 @@
 - 现象：用户在预览工作台改了章题、点保存、点了「导出渲染 HTML」，聊天回复确认后，agent 直接用 chrome-devtools MCP 另开 Chrome 注入 token 准备自己重新导出，被用户当场指出"为什么没按流程读取我保存的文件"
 - 根因：把确认点 2 误解为"确认后由 agent 执行导出"，实际语义是"用户已在工作台完成编辑+导出，聊天确认即可发布"；没检查产物状态就动手
 - 后果：跳过用户改动检查（本次用户删了章题副题，若直接 publish 会用旧认知漏掉改动）；多开一个 Chrome 实例还会加剧 chrome-use 多实例 E_ENV 问题
-- 规避（脚本化，不靠 agent 自觉）：跑 `python packages/wx-article/scripts/draft_manager/post_confirm_check.py --article-dir <dir>`，按输出行动——`=== READY TO PUBLISH ===` 直接 publish；`=== NEED ACTION ===` 让用户重新导出后重跑；输出 `[WARN] 正文 CHANGED` 时发布前重跑 check_state+更新 humanizer 缓存
+- 规避（脚本化，不靠 agent 自觉）：跑 `python packages/wx-article/scripts/draft_manager/post_confirm_check.py --article-dir <dir>`，按输出行动——`=== READY TO PUBLISH ===` 直接 publish；`=== NEED ACTION ===` 让用户重新导出后重跑；输出 `[WARN] 正文 CHANGED` 时发布前重跑 check_state+更新 humanizer 缓存。确需 agent 补导出时走工作台前端按钮（chrome-use eval 触发 `.gzh-toolbar button` 里含「导出」的按钮），不要另开浏览器实例
 - 关联：`dev-docs/experience/2026-11-24/2026-11-24-gzh-confirm2-check-user-saved-artifacts-first.md`、SKILL.md G.5 节"收到确认后的标准动作"
+
+## 19. 生图 E_LOGIN：Windows 下 relay 通道不可用，走 ego lite CDP（2026-12-21）
+
+- 现象：relay 预检 `[OK]` 但 image-use 全部条目 E_LOGIN（`composer never appeared`），用户确认 chatgpt.com 已登录，反复重试无效
+- 根因（三层叠加）：①image-use `_chrome_user_data_dirs()` 只有 macOS/Linux 路径，Windows 下 auto profile 检测永远空；②relay（扩展）开的标签隔离上下文拿不到用户 chatgpt.com 会话（用户手动开不跳登录、relay 开跳 auth/login，稳定复现）；③`.cmd` wrapper 转发含引号 JS 参数会被 cmd.exe `%*` 毁掉（`SyntaxError: Unexpected end of input`，被 `_wait_composer` 静默吞掉）
+- 修复（已落地）：①image-use 子模块打补丁 `_ab()` 读 `IMAGE_USE_CDP` 环境变量插 `--cdp`；②ego lite 带调试端口跑（`--remote-debugging-port=9223`，强杀进程树后拉起）；③生图统一 `export IMAGE_USE_CDP=http://127.0.0.1:9223`；④open_preview.py 同款补丁读 `GZH_PREVIEW_CDP`。SKILL.md 通道优先级已同步
+- 规避：E_LOGIN 三板斧定位（①curl 代理连通；②`chrome-use --cdp http://127.0.0.1:9223 open https://chatgpt.com/ + eval` 看 URL 是否跳 auth/login、composer 选择器分开测 `#prompt-textarea` 与 `form div.ProseMirror[contenteditable="true"]`（新前端只有后者）；③python 调 `_detect_logged_in_profiles()` 看是否空数组）；不要盲目重试生成
+- 关联：`dev-docs/experience/2026-12-21/2026-12-21-image-use-elogin-windows-cdp-egolite.md`；上游机会：给 image-use 提 PR 补 `_chrome_user_data_dirs()` Windows 路径
+
+## 20. pi-workflow web 端口 4317 被排除区间拦截 EACCES + 裸 `&` 后台随会话死（2026-12-21）
+
+- 现象：`pi-workflow web` 报 `listen EACCES: permission denied 127.0.0.1:4317`（之前同端口能起）；或服务起活后 bash 会话一结束就死，open_preview 接着报"web 服务不可达"
+- 根因：①Windows 动态端口排除区间（Hyper-V/WSL 保留）随时变化，`netsh interface ipv4 show excludedportrange protocol=tcp` 可查，4317 可能落进 4268-4367；②裸 `&` 后台进程随 bash 会话终止被 SIGHUP 带走
+- 规避：①查排除区间后换 `pi-workflow.config.json` 的 `web.port`（如 4400），`open_preview.py` 自动跟随无需改代码；②启动一律 `nohup pi-workflow web --port <port> > log 2>&1 & disown`；③起服务后必 `netstat` 验 LISTEN 再继续

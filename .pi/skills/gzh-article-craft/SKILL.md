@@ -88,9 +88,13 @@ python3 "$U" --article-dir <文章目录> --session <session.jsonl 路径>
 - **禁用网友 @handle 表达**（2026-10-29 定案）：正文不得出现 @某某 网名句柄（含不带 @ 的英文 handle，如 LinearUncle）；引用的事实与金句保留，只去掉句柄
 - **去第三人称转述框架（2026-11-04 定案）**：正文不用"一位独立开发者发推讨教""有网友分享"类人物转述框架——引用材料的事实与场景直接**去人称化**融入行文：把"他遇到两个痛点"写成"这套做法很快撞上两个真痛点"，把人物状态写成现象本身；需要保留金句时用直接引语(引号引用原句,不加"他说");需要留出处时用最轻的来源标注("评论区当场有人接话"而非"有位做产品的人回复说");禁止为叙事感虚构人物视角
 
-## 浏览器通道优先级（2026-11-12 定案）
+## 浏览器通道优先级（2026-11-12 定案；2026-12-21 生图与预览改道 ego lite）
 
-需要浏览器采集/操作（引用截图下载、网页截图、登录态页面）时：**默认 chrome-use**（image-use/open_preview 同通道，驱动用户已登录 Chrome，零 API key、免粘贴）；**chrome-use 不可用才回落 pi-browser-use**（或 curl 直下等替代通道）。不可用判定：relay 预检 `[FAIL]` 且处理后仍不连（见 dev-docs/experience/2026-10-29/2026-10-29-chrome-use-relay-not-connected-upgrade-1-5.md）、pi-browser-use ENOENT 等（见 dev-docs/experience/2026-11-05/2026-11-05-pi-browser-use-enoent-stale-nvm-execpath.md——nvm 迁移后需重启 pi 会话）。不要跳过 chrome-use 直接走替代通道。
+- **生图（image-use web 后端）与 gzh-preview 预览工作台：默认走 ego lite（ego-browser）CDP 通道（2026-12-21 定案）**。背景：Windows 下 image-use 的 profile 自动检测失效（`_chrome_user_data_dirs()` 无 Windows 路径）且 relay 隔离上下文拿不到用户 chatgpt.com 登录态，E_LOGIN 反复重试无效；chatgpt.com 登录态与预览标签统一落 ego lite（用户日常浏览器），全链路实测可出图（详见 dev-docs/experience/2026-12-21/2026-12-21-image-use-elogin-windows-cdp-egolite.md）
+  - 前置：ego lite 带 `--remote-debugging-port=9223` 运行（没带就重启：`taskkill //F //IM ego.exe //T` 后 `cmd /c start "" "C:\Program Files\Citro Labs\ego lite\Application\ego.exe" --remote-debugging-port=9223`；重启前告知用户）；ego 里 chatgpt.com 已登录
+  - 预检替代 relay 预检：`curl -s http://127.0.0.1:9223/json/version` 有 Browser 字段即 `[OK]`；再用 `chrome-use --cdp http://127.0.0.1:9223 eval` 验 chatgpt.com composer 出现
+  - 生图命令统一带 `export IMAGE_USE_CDP=http://127.0.0.1:9223`（image-use 子模块已打补丁，`_ab()` 读该变量插 `--cdp`，默认行为不变）；preview 打开带 `export GZH_PREVIEW_CDP=http://127.0.0.1:9223`（open_preview.py 同款补丁）
+- **通用浏览器采集/操作（引用截图下载、网页截图、登录态页面）：仍默认 chrome-use**（relay 驱动用户 Chrome）；**chrome-use 不可用才回落 pi-browser-use**（或 curl 直下等替代通道）。被墙站点（X 等）pi-browser-use 无代理时，用系统 Chrome headless + `--proxy-server=http://127.0.0.1:7897` + `--virtual-time-budget=20000` 直出截图。不可用判定与升级路径见 dev-docs/experience/2026-10-29/2026-10-29-chrome-use-relay-not-connected-upgrade-1-5.md、dev-docs/experience/2026-11-05/2026-11-05-pi-browser-use-enoent-stale-nvm-execpath.md。不要跳过 chrome-use 直接走替代通道
 
 ## C. 真实素材采集（引用截图+外部真实图源，2026-11-19 升级）
 
@@ -128,19 +132,24 @@ node packages/wx-article/scripts/image_gen/export-review.mjs --article-dir <文�
 
 渲染 `review-image-prompts.md`（2026-10-28 修复命名：review- 前缀命中正文定位排除规则，旧名 image-prompts-review.md 会把 md 候选搞成不唯一）：风格头全文 + 逐张完整成稿（style_prefix+分隔符+prompt）+ expected_text + 状态 + 调整指引。**不设用户过目门（2026-11-12 两确认点制）**：文档作为留档与生成后核对参照；agent 自查发现 prompt 问题直接改 `image-prompts.json` 源头重渲染（本文档只读）。
 
-## F. 生图（batch 直跑）
+## F. 生图（batch 直跑，ego lite CDP 通道）
 
 ```bash
 # 两确认点制（2026-11-12）：preview 用户签样门取消，batch 直跑（style_approved 自动通道）
+# 2026-12-21 定案：生图通道走 ego lite CDP（chatgpt.com 登录态与预览标签统一在 ego-browser）
+export IMAGE_USE_CDP="http://127.0.0.1:9223"   # 前置：ego lite 带 9223 调试端口运行且 chatgpt.com 已登录
 pi-workflow run packages/wx-article/scripts/article_image_generate.js --non-interactive \
   --args '{"article_dir":"<绝对路径>","mode":"batch","provider":"image-use","skip_confirm":true,"style_approved":true,"retry_failed":true}'
 # 若执行器报风格门（style_gate required）：先跑一次 preview+style_approved:true 完成自动锁定再 batch
 ```
 
+- **生成前预检（2026-12-21 改定，替代 relay 预检）**：①`curl -s http://127.0.0.1:9223/json/version` 有 Browser 字段（ego lite 在跑且调试端口开）；②`chrome-use --cdp http://127.0.0.1:9223 open https://chatgpt.com/ + eval` 验 composer 出现且 URL 不跳 auth/login。两项都过才进 batch；ego 没开调试端口就带端口重启（重启前告知用户，进程树强杀 `taskkill //F //IM ego.exe //T` 后带 `--remote-debugging-port=9223` 拉起）
+- **relay 通道（preflight_relay.py）降级为备选**：Windows 下 image-use profile 自动检测失效 + relay 隔离上下文登录墙，E_LOGIN 反复重试无效（见 pitfalls #19）；仅用户明确要求走用户 Chrome 时使用
+
 - **preview 用户签样门取消（2026-11-12 两确认点制）**：不再等用户看封面确认后才 batch；风格锁定靠 space-image 九套默认+历史偏好（preference.md），封面/图质量由 agent 视觉核对把关（expected_text 逐张核对+approve-text）；用户对图不满意在确认点 2（预览工作台）提出，agent 改 prompt → 重 batch → 重新入文核对
 - `provider: image-use`（默认 pi-image-gen 是智谱 API，需要 IMAGE_GEN_API_KEY，一般没配）
 - **`retry_failed: true` 必带**（manifest 里有 failed 条目时不重试会"空跑"，见 pitfalls #6）
-- **生成前先跑 relay 预检（2026-10-29 定案，替代口头提醒"记得开 Chrome"）**：`python packages/wx-article/scripts/image_gen/preflight_relay.py` → 输出 `[OK]` 才进 batch；`[FAIL]` 时按脚本输出的中文指引让用户处理（正常打开日常使用的 Chrome 即可，扩展随浏览器自动上线；**绝不杀 Chrome**），处理后复跑预检直到 `[OK]`；命令找不到或仍不连，升级与 native host 注册路径见 dev-docs/experience/2026-10-29/2026-10-29-chrome-use-relay-not-connected-upgrade-1-5.md。relay `[OK]` 但生成报 E_LOGIN 时多为 Chrome 冷启动 composer 未就绪：先用浏览器打开 chatgpt.com 预热再重跑，勿杀 Chrome
+- **生成前先跑预检（2026-12-21 改定，见上方通道段）**：ego CDP 两步预检（/json/version + composer）都过才 batch；**relay `[OK]` 但生成报 E_LOGIN 时不要反复重试**——先按 pitfalls #19 三板斧定位（curl 代理连通 → chrome-use eval 看 URL 是否跳 auth/login → 查 profile 检测返回），Windows 下大概率是通道问题不是登录问题
 - **风格头与 body 示意图冲突已由 enrichPlan 消歧（2026-11-12 定案）**：非 cover 条目自动插"以下方风格描述为准直接出图"指令；若单张 body 图仍跑偏成海报风，先查 fullPrompt 拼装与 image-prompts.json 里是否手写了与风格头互斥的句子；body 竖版图提示词应写"上下堆叠、文字尽量大、禁英文代码注记行"保证手机可读
 - E_ENV（chrome-use 驱动不了 Chrome）处置见 pitfalls #5：**不要杀 Chrome**——让用户正常开 Chrome（relay 扩展随浏览器上线），冷启动/杀进程后的 profile 拉不起 chatgpt.com
 - 生成成功后：封面走文字核对（expected_text → content_review pending → `--approve-text`），正文图同理
@@ -212,9 +221,9 @@ pi-workflow run packages/wx-article/scripts/article_image_generate.js --non-inte
 2. **检查 article.yaml 的 digest**:封面图占第 1 行后,自动 digest 会抓成第一个章题(如"一、xxx")——手工改成一句话导语再继续
 3. `check_state.py --article-dir <dir>`(prepare_ready=true 才继续;看 cover/exact_235/序号提示)
 4. **G.5 预览工作台 = 确认点 2(2026-11-03 新增,必过,方案见 `dev-docs/planning/2026-11-03/2026-11-03-GZH排版工作台执行方案.md`;2026-11-12 定名确认点 2)**:check_state 通过后、publish 之前,打开本地预览工作台,用户在预览内编辑/浏览/保存:
-   1. **打开工作台**:若 Server 未起,先跑 `pi-workflow web`(或 `node dist/cli/index.js web`)。**优先用 chrome-use 免粘贴打开器(2026-11-04 定案)**:`python3 packages/gzh-preview/open_preview.py --dir <文章目录绝对路径>`——自动读 pi-workflow.config.json 固定 token、注入 localStorage、在用户 Chrome 里直接打开已登录页面,用户只需看;chrome-use 不可用/relay 未连时才回落旧方式(把横幅 URL + token 给用户,让用户打开 `<URL>/gzh-preview` 粘贴 token)。vault root 自动从 `.aws-article/config.json` 解析,也可用 `GZH_PREVIEW_VAULT_ROOT` 指定
+   1. **打开工作台**：若 Server 未起，先跑 `pi-workflow web --port 4400`（**必须 nohup + disown 后台跑**，裸 `&` 会随 bash 会话结束被杀；**端口默认 4317 可能落入 Windows 排除区间报 EACCES**，`netsh interface ipv4 show excludedportrange protocol=tcp` 查区间，换 config `web.port` 即可，open_preview 自动跟随，见 pitfalls #20）。**优先用免粘贴打开器（2026-11-04 定案；2026-12-21 改道 ego lite）**：`export GZH_PREVIEW_CDP=http://127.0.0.1:9223 && python packages/gzh-preview/open_preview.py --dir <文章目录绝对路径>`——自动读 pi-workflow.config.json 固定 token、经 ego lite CDP（9223）注入 localStorage 打开已登录页面，用户只需看；脚本未设 GZH_PREVIEW_CDP 时回落 chrome-use relay（用户 Chrome，标签可能落后台窗口且上下文隔离，不推荐）。仍不可用时才回落旧方式（把横幅 URL + token 给用户，让用户打开 `<URL>/gzh-preview` 粘贴 token）。vault root 自动从 `.aws-article/config.json` 解析，也可用 `GZH_PREVIEW_VAULT_ROOT` 指定
    2. **用户操作**:左侧改正文、切主题、看图(含 GIF);页面上的"保存"直接写回文章目录(md 原子替换,切主题只写 article.yaml 的 style 字段不动正文)
-   3. **确认点 2（预览内编辑+聊天确认，与确认点 1 同为全流程仅有的两个用户门）**:用户在预览工作台内编辑正文、切主题、看图(含 GIF)、点"保存"写回文章目录(md 原子替换,切主题只写 article.yaml 的 style 字段不动正文);对图/文不满意可当场在聊天提出,agent 修订后重新进本确认点。改完在聊天里回复确认后才能继续;若用户改了正文,保存后**必须重跑 check_state**(digest/图片引用可能变化),通过才进第 5 步。**收到确认后的标准动作（2026-11-24 黎曼猜想篇教训，脚本化执行不得跳步）**：跑 `python packages/wx-article/scripts/draft_manager/post_confirm_check.py --article-dir <dir>`，按输出行动：`=== READY TO PUBLISH ===`（退出码 0）→ 直接 publish；`=== NEED ACTION ===`（退出码 1）→ 让用户在工作台重新点「导出渲染 HTML」，处理完重跑本脚本；输出含 `[WARN] 正文 CHANGED` 时发布前必须重跑 check_state 并更新 humanizer 缓存对应章。**禁止不经脚本检查就直接开浏览器重新导出**——确认点 2 的语义是"用户已在工作台完成编辑+导出，聊天确认即可发布"（2026-11-24 教训：用户已保存章题修改+已导出，agent 另开 Chrome 重复导出被当场指出，详见 dev-docs/experience/2026-11-24/2026-11-24-gzh-confirm2-check-user-saved-artifacts-first.md 与 pitfalls #18）。**确认即停台+关台(2026-11-12 定案,Minimax H3-Image/前缀缓存审计篇两例纠偏)**:用户回复确认发布的同时,agent 自己起的预览 web 服务(`pi-workflow web`,默认端口 4317)就地停掉——起服务时记下 PID(或 netstat 查端口监听进程)后 kill,不留到事后收尾再停;**同时处理 agent 用 open_preview.py 打开的 Chrome 预览标签页**:服务已死页面是死链,提醒用户 Ctrl+W 手动关闭(agent 进程对浏览器标签无所有权关不掉;待 open_preview.py 支持 --close 或发布后由工作台前端自杀再改自动关);不是 agent 起的服务(用户自己常驻的)不动
+   3. **确认点 2(预览内编辑+聊天确认,与确认点 1 同为全流程仅有的两个用户门)**:用户在预览工作台内编辑正文、切主题、看图(含 GIF)、点"保存"写回文章目录(md 原子替换,切主题只写 article.yaml 的 style 字段不动正文);对图/文不满意可当场在聊天提出,agent 修订后重新进本确认点。改完在聊天里回复确认后才能继续;若用户改了正文,保存后**必须重跑 check_state**(digest/图片引用可能变化),通过才进第 5 步。**收到确认后的标准动作(2026-11-24 黎曼猜想篇教训,脚本化执行不得跳步)**:跑 `python packages/wx-article/scripts/draft_manager/post_confirm_check.py --article-dir <dir>`,按输出行动:`=== READY TO PUBLISH ===`(退出码 0)→ 直接 publish;`=== NEED ACTION ===`(退出码 1)→ 让用户在工作台重新点「导出渲染 HTML」,处理完重跑本脚本;输出含 `[WARN] 正文 CHANGED` 时发布前必须重跑 check_state 并更新 humanizer 缓存对应章。**禁止不经脚本检查就直接开浏览器重新导出**--确认点 2 的语义是"用户已在工作台完成编辑+导出,聊天确认即可发布"(2026-11-24 教训:用户已保存章题修改+已导出,agent 另开 Chrome 重复导出被当场指出,详见 dev-docs/experience/2026-11-24/2026-11-24-gzh-confirm2-check-user-saved-artifacts-first.md 与 pitfalls #18)。**确认即停台+关台(2026-11-12 定案,Minimax H3-Image/前缀缓存审计篇两例纠偏)**:用户回复确认发布的同时,agent 自己起的预览 web 服务(`pi-workflow web`,端口看 config `web.port`,默认 4317/改 4400)就地停掉——起服务时用 nohup 记录(或 netstat 查端口监听进程)后 kill,不留到事后收尾再停;**同时处理 agent 用 open_preview.py 打开的 Chrome 预览标签页**:服务已死页面是死链,提醒用户 Ctrl+W 手动关闭(agent 进程对浏览器标签无所有权关不掉;待 open_preview.py 支持 --close 或发布后由工作台前端自杀再改自动关);不是 agent 起的服务(用户自己常驻的)不动
    4. **原则**:切模板不改正文;预览页无发布权限,发布仍走第 5 步 publish。**入箱方式唯一:layout-html（2026-11-12 强制定案，前缀缓存审计篇踩坑：动过主题仍走默认转换被用户纠出）**——所有文章 publish 必须加 `--html-file layout.html`，不再支持默认固定转换：G.5 确认后先确保工作台已点「导出渲染 HTML」生成文章目录 layout.html(或 POST /api/gzh/article/export)，检查 layout.html 比正文新、图片引用齐全，然后 publish 加 `--html-file layout.html`(图片引用保持 imgs/ 相对路径，上传时统一替换微信 URL)。**发布前还要确认草稿未在后台设置定时发布**(定时中的草稿被微信锁定，draft_update 报 errcode 53407，需先在后台取消定时才能更新；前缀缓存审计篇同日踩坑)
    5. 主题推荐初表(实际键名见 huasheng_editor styles.js,18 个):AI 术语科普→`wechat-anthropic`;技术教程→`wechat-tech`;GitHub 项目推荐→`warm-docs`;企业 AI 案例→`warm-dossier`;行业趋势分析→`wechat-ft`;深度观点→`wechat-apple`;杂志风→`warm-dossier`;极简→`wechat-apple`。仅推荐,最终用户拍板
 5. `publish.py --article-dir <dir> --cover imgs/cover-*.png --account-slot 1 --md-file <md> --title <t> --digest <d> --author AI奇点 --html-file layout.html`(layout-html 为唯一入箱方式,见上;封面非精确 2.35:1 会自动缩放并备份 `_cover-original/`;[COVER] 行看动作)。**标题/摘要不得带包裹引号**(2026-10-29 定案):昨天发生过 article.yaml 里 `title: "xxx"` 连引号进微信草稿标题的事故;publish.py 已加 `_unquote` 防护(去掉一层成对引号),但传参时仍直接裸串,不要手滑把引号写进值里
