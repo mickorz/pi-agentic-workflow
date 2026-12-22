@@ -343,7 +343,7 @@ if (publish_status === 'DRAFTED') {
     args: ['-e', "const p=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(p.title||'')", pagesPath],
     timeoutMs: 15000, label: 'ledgerTitle',
   })
-  let ledger = await runPy(SC + '/publish_ledger.py',
+  let ledger = await runPy(scriptDir + '/publish_ledger.py',
     ['add', '--article-dir', args.article_dir,
      '--title', (ledgerTitle.stdout || '').trim(),
      '--kind', 'sticker',
@@ -352,7 +352,7 @@ if (publish_status === 'DRAFTED') {
   if (!ledger.ok) {
     // 瞬态失败重试一次（DSL 沙箱无 setTimeout，延时用命令节点实现）
     await command({ executable: 'node', args: ['-e', 'setTimeout(()=>process.exit(0),3000)'], timeoutMs: 10000, label: 'ledger-retry-delay' })
-    ledger = await runPy(SC + '/publish_ledger.py',
+    ledger = await runPy(scriptDir + '/publish_ledger.py',
       ['add', '--article-dir', args.article_dir,
        '--title', (ledgerTitle.stdout || '').trim(),
        '--kind', 'sticker',
