@@ -59,7 +59,7 @@ python3 "$S" cutout --url <https://...> --out out_cutout.png
 | 项 | 值 | 说明 |
 | --- | --- | --- |
 | model | `gemini-3-pro-image` | 唯一实测过的模型 |
-| mode | `img2img` | 必须带参考图（`--ref`）；`text2img` 参数口子已留但**未实测**，用前先跑一次验证 |
+| mode | `img2img` 默认 / `text2img` 已实测（2026-12-21 task 35358） | 有风格参考图时走 img2img（`--ref`）；纯 icon/无合适参考时走 text2img——**不要硬塞不相关参考图当噪声**（2026-12-21 教训：拿后台截图当“扁平风格”参考属不当沿用） |
 | aspect_ratio | `16:9` | 默认；换比例只影响生图尺寸档，裁切靠下游自己处理 |
 | image_size | `2K` | 实际产出 2048x1152（16:9 时） |
 | num_outputs | 1 | |
