@@ -110,7 +110,7 @@ SSE（`data:` 行取最后一条）或普通 JSON，两种都要兼容。
 | 症状 | 处置 |
 | --- | --- |
 | 生图慢 / 超 300s | 远程排队，`--timeout` 加大即可；超时是诊断信号不是重试信号，先 `task <id>` 续查（2026-12-21 实测排队约 25 分钟出图） |
-| cutout 报 `status=timeout` | 去底是同步等待（服务端 timeout_seconds，默认 180s），远程排队时直接超时退出；加大 `--timeout` 或换空闲时段重试 |
+| cutout 报 `status=timeout` | 去底是同步等待（服务端 timeout_seconds，默认 180s），远程排队时直接超时退出；加大 `--timeout` 或换空闲时段重试（2026-12-21 复测：队列空闲时 300s 内顺利出图，排队是间歇性的） |
 | 任务完成但无 images | 远端偶发，重提交任务 |
 | remove_background 报失败 | 先确认输入不是全透明/单色图；必要时跳过去底看原图 |
 | 缺 FGUI_MCP_TOKEN | 配 secure.env 或环境变量，token 向用户索取 |
