@@ -345,25 +345,35 @@ def cmd_upload(args: argparse.Namespace) -> int:
 
 
 def cmd_generate(args: argparse.Namespace) -> int:
-    """一条龙：upload 参考图 -> generate -> poll -> download。"""
+    """一条龙：upload 参考图 -> generate -> poll -> download。
+
+    模式自动推断：给 --ref 走 img2img，不给走 text2img；--mode 仅用于显式覆盖。
+    """
     cfg = load_config()
     client = RemoteMcpClient(cfg["url"], cfg["token"])
     client.initialize()
+    mode = args.mode
+    if mode and args.ref and mode == "text2img":
+        print("[FAIL] 显式 --mode text2img 与 --ref 矛盾：要么去掉 --ref，要么不传 --mode 走 img2img")
+        return 2
+    if not mode:
+        mode = "img2img" if args.ref else "text2img"
     out = _out_path(args, "generated.png")
     remote = ""
     if args.ref:
         remote = client.upload_image(Path(args.ref))
         print(f"[OK] 参考图已上传 remote_path={remote}")
-    elif args.mode == "img2img":
+    elif mode == "img2img":
         print("[FAIL] img2img 模式必须提供 --ref 参考图")
         return 2
+    print(f"[OK] 生图模式 mode={mode}")
     task_id = client.generate_image(
         prompt=args.prompt,
         prototype_image_path=remote,
         model=args.model,
         aspect_ratio=args.aspect,
         image_size=args.size,
-        mode=args.mode,
+        mode=mode,
     )
     print(f"[OK] 任务已提交 task_id={task_id}")
     url = client.poll_task_result(task_id, download_to=out, timeout_sec=args.timeout)
@@ -415,7 +425,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--prompt", required=True, help="生图提示词（禁写尺寸/比例数字）")
     p.add_argument("--ref", default="", help="参考图本地路径（img2img 必填）")
     p.add_argument("--out", default="", help="输出本地路径（默认 generated.png）")
-    p.add_argument("--mode", default="img2img", choices=["img2img", "text2img"], help="生图模式（text2img 未实测）")
+    p.add_argument("--mode", default=None, choices=["img2img", "text2img"], help="显式指定模式（默认自动推断：给 --ref 走 img2img，不给走 text2img）")
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--aspect", default=DEFAULT_ASPECT, help="宽高比，默认 16:9")
     p.add_argument("--size", default=DEFAULT_SIZE, help="尺寸档，默认 2K")

@@ -37,13 +37,20 @@ S=".pi/skills/fgui-image-mcp/scripts/mcp_client.py"
 # 0. 连通性自测（initialize 握手）
 python3 "$S" doctor
 
-# 1. 图生图一条龙：参考图 + 提示词 -> 下载成品（默认 gemini-3-pro-image / 16:9 / 2K）
+# 1. 文生图（默认：不给 --ref 自动走 text2img，纯提示词生图）
+python3 "$S" generate --prompt "<提示词>" --out out_raw.png
+
+# 2. 图生图（给 --ref 自动走 img2img：上传参考图 -> 生图 -> 轮询 -> 下载）
 python3 "$S" generate --ref <参考图.png> --prompt "<提示词>" --out out_raw.png
 
-# 2. 只上传参考图（拿远程 path 给后续步骤复用）
+# 模式选择纪律：有真实风格参考才给 --ref；纯 icon/无合适参考时不给，
+# 严禁硬塞不相关图片当参考（参考图是风格/构图锚点，塞噪声图会污染出图）。
+# 显式覆盖用 --mode img2img / --mode text2img（与 --ref 矛盾时报错）。
+
+# 3. 只上传参考图（拿远程 path 给后续步骤复用）
 python3 "$S" upload <参考图.png>
 
-# 3. 轮询既有任务（断点续取，task_id 从 generate 输出拿）
+# 4. 轮询既有任务（断点续取，task_id 从 generate 输出拿）
 python3 "$S" task <task_id> --out out_raw.png
 
 # 4. 高精度去底 -> 透明 PNG（本地图或远程 URL；远程忙时加 --timeout 加大服务端等待）
@@ -59,7 +66,7 @@ python3 "$S" cutout --url <https://...> --out out_cutout.png
 | 项 | 值 | 说明 |
 | --- | --- | --- |
 | model | `gemini-3-pro-image` | 唯一实测过的模型 |
-| mode | `img2img` 默认 / `text2img` 已实测（2026-12-21 task 35358） | 有风格参考图时走 img2img（`--ref`）；纯 icon/无合适参考时走 text2img——**不要硬塞不相关参考图当噪声**（2026-12-21 教训：拿后台截图当“扁平风格”参考属不当沿用） |
+| mode | 自动推断：给 `--ref` 走 `img2img`，不给走 `text2img`（两者均已实测） | `--mode` 仅用于显式覆盖；有真实风格参考才走 img2img，纯 icon/无合适参考走 text2img，严禁硬塞不相关参考图当噪声（2026-12-21 教训） |
 | aspect_ratio | `16:9` | 默认；换比例只影响生图尺寸档，裁切靠下游自己处理 |
 | image_size | `2K` | 实际产出 2048x1152（16:9 时） |
 | num_outputs | 1 | |
@@ -113,6 +120,7 @@ SSE（`data:` 行取最后一条）或普通 JSON，两种都要兼容。
 | cutout 报 `status=timeout` | 去底是同步等待（服务端 timeout_seconds，默认 180s），远程排队时直接超时退出；加大 `--timeout` 或换空闲时段重试（2026-12-21 复测：队列空闲时 300s 内顺利出图，排队是间歇性的） |
 | 任务完成但无 images | 远端偶发，重提交任务 |
 | remove_background 报失败 | 先确认输入不是全透明/单色图；必要时跳过去底看原图 |
+| 生图任务报 `401 UNAUTHENTICATED / ACCOUNT_STATE_INVALID` | 远程服务端背后调 gemini（Vertex AI）的服务账号被删/禁，服务端故障非客户端问题；等恢复或找服务方（2026-12-21 傍晚突发，task 35359/35360 连续复现，同日早些 task 35354/35357/35358 均正常） |
 | 缺 FGUI_MCP_TOKEN | 配 secure.env 或环境变量，token 向用户索取 |
 | 提示词里写了尺寸数字 | 删掉，改用参考图传达几何信息 |
 | 下载报 ascii codec 错 | 图片 URL 可能含中文文件名（如 `MCP生成-xxx.png`），http.client 请求行只接受 ASCII；脚本已做 percent-encode，裸调时需自行 `quote(url)` |
