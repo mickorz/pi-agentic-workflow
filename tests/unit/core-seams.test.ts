@@ -53,7 +53,7 @@ test("runWorkflow 缺 commandExecutor：脚本调 command() 抛 COMMAND_EXECUTOR
 });
 
 test("core 包边界（Batch 1）：契约/编排模块零宿主层 import", () => {
-  const root = path.resolve(import.meta.dirname, "../../packages/core/src");
+  const root = path.resolve(import.meta.dirname, "../../../m-stack/packages/core/src");
   const hostMarkers = ['"../server/', '"../cli/', '"../dispatch/', '"../gateway/', '"../../src/server', '@earendil-works'];
   for (const rel of [
     "runtime/persistence-contract.ts",
@@ -79,8 +79,8 @@ test("core 包边界（Batch 1）：契约/编排模块零宿主层 import", () 
 });
 
 test("core 源码零 Pi 依赖：engine/runtime 不 import adapters/pi", () => {
-  // v3 验收：Pi 解耦 = core（engine + runtime）grep 零命中
-  const root = path.resolve(import.meta.dirname, "../../packages/core/src");
+  // v3 验收：Pi 解耦 = core（engine + runtime）grep 零命中（core 源码 M3 起唯一维护源为 m-stack）
+  const root = path.resolve(import.meta.dirname, "../../../m-stack/packages/core/src");
   for (const rel of ["engine.ts", "runtime/workflow-runtime.ts", "runtime/command-executor.ts"]) {
     const source = fs.readFileSync(path.join(root, rel), "utf8");
     assert.equal(
