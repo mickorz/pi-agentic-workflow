@@ -12,11 +12,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWorkflowEngine } from "@pi-agentic-workflow/core";
+import { createWorkflowEngine } from "@mickorz/workflow-core";
 import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
 
 const tmpDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "core-seams-"));
 
