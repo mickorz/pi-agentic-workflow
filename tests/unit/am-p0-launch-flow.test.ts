@@ -9,12 +9,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
-import { Dispatcher } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
-import { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
-import { RunMonitor } from "@pi-agentic-workflow/channel/dispatch/run-monitor.js";
-import { Outbox } from "@pi-agentic-workflow/channel/notify/outbox.js";
-import type { WorkflowRegistration, TaskBinding } from "@pi-agentic-workflow/channel/contracts/wx.js";
+import { WorkflowRegistry } from "@mickorz/channel/dispatch/registry.js";
+import { Dispatcher } from "@mickorz/channel/dispatch/dispatcher.js";
+import { TaskStore } from "@mickorz/channel/dispatch/task-store.js";
+import { RunMonitor } from "@mickorz/channel/dispatch/run-monitor.js";
+import { Outbox } from "@mickorz/channel/notify/outbox.js";
+import type { WorkflowRegistration, TaskBinding } from "@mickorz/channel/contracts/wx.js";
 import { RunLaunchStore, RunLinkStore } from "../../src/agent-host/run-launch.js";
 import { LaunchCoordinator } from "../../src/agent-host/launch-flow.js";
 

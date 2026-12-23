@@ -6,7 +6,7 @@ import path from "node:path";
 import { runWorkflow } from "@mickorz/workflow-core";
 import { parseWorkflowScript } from "@mickorz/workflow-core";
 import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
-import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
+import { PiAgentAdapter } from "@mickorz/pi-adapter";
 import { nodeSpawnCommandExecutor } from "../adapters/node/node-spawn-command-executor.js";
 import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "@mickorz/storage-jsonl";
 import { appendEvent, lastEventSequence } from "@mickorz/storage-jsonl";

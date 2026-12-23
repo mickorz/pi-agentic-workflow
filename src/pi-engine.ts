@@ -11,7 +11,7 @@
  */
 
 import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "@mickorz/workflow-core";
-import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
+import { PiAgentAdapter } from "@mickorz/pi-adapter";
 import { nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
 import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
 import { JsonlPersistence } from "@mickorz/storage-jsonl";

@@ -36,13 +36,13 @@
   },
   "dependencies": {
     "@earendil-works/pi-coding-agent": "^1.2.0",
+    "@mickorz/channel": "^0.1.0",
     "@mickorz/file-watch": "^0.1.0",
+    "@mickorz/pi-adapter": "^0.1.0",
     "@mickorz/pm-service": "^0.1.0",
     "@mickorz/storage-jsonl": "^0.1.0",
     "@mickorz/workflow-core": "^0.1.0",
-    "@pi-agentic-workflow/channel": "file:packages/channel",
     "@pi-agentic-workflow/obsidian-extension": "file:packages/obsidian-extension",
-    "@pi-agentic-workflow/pi-adapter": "file:packages/pi-adapter",
     "@pi-agentic-workflow/web-server": "file:packages/web-server",
     "acorn": "^8.14.0",
     "fastify": "^5.12.7"

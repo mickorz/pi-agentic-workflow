@@ -20,21 +20,21 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
-import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
-import { DEFAULT_WORKFLOW_SOURCES } from "@pi-agentic-workflow/channel/dispatch/workflow-sources.js";
-import { WechatBotAdapter } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
-import { ChatLog } from "@pi-agentic-workflow/channel/gateway/wechat/chat-log.js";
-import { MockWechatClient } from "@pi-agentic-workflow/channel/gateway/wechat/mock-client.js";
-import { createRouteStubLlm } from "@pi-agentic-workflow/channel/gateway/wechat/route-stub.js";
+import { WorkflowRegistry } from "@mickorz/channel/dispatch/registry.js";
+import { DEFAULT_WORKFLOW_SOURCES } from "@mickorz/channel/dispatch/workflow-sources.js";
+import { WechatBotAdapter } from "@mickorz/channel/gateway/wechat/bot-adapter.js";
+import { ChatLog } from "@mickorz/channel/gateway/wechat/chat-log.js";
+import { MockWechatClient } from "@mickorz/channel/gateway/wechat/mock-client.js";
+import { createRouteStubLlm } from "@mickorz/channel/gateway/wechat/route-stub.js";
 import { WechatApp } from "../../gateway/wechat-app.js";
 import { createPiRunApplicationService } from "../../pi-engine.js";
-import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
-import type { RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
+import { PiAgentAdapter } from "@mickorz/pi-adapter";
+import type { RoutingLLM } from "@mickorz/channel/dispatch/intent-router.js";
 import { wechatLogin } from "./wechat-login.js";
-import { acquireServiceLock, releaseServiceLock } from "@pi-agentic-workflow/channel/gateway/service-lock.js";
-import { createGracefulShutdown } from "@pi-agentic-workflow/channel/gateway/service-shutdown.js";
-import { BotStatusMonitor } from "@pi-agentic-workflow/channel/gateway/bot-status.js";
-import { BotStatsRecorder } from "@pi-agentic-workflow/channel/gateway/bot-stats.js";
+import { acquireServiceLock, releaseServiceLock } from "@mickorz/channel/gateway/service-lock.js";
+import { createGracefulShutdown } from "@mickorz/channel/gateway/service-shutdown.js";
+import { BotStatusMonitor } from "@mickorz/channel/gateway/bot-status.js";
+import { BotStatsRecorder } from "@mickorz/channel/gateway/bot-stats.js";
 import { wechatService } from "./wechat-service.js";
 
 export interface WechatCommandOptions {
@@ -253,6 +253,8 @@ export async function wechat(argv: string[], options: WechatCommandOptions = {})
     chatLog: new ChatLog(dataDir),
     // --mock-client：注入文件型测试客户端（除微信传输线协议外全链真实；绑定/幂等/授权门照常）
     ...(mockClient ? { clientFactory: async () => new MockWechatClient(dataDir) } : {}),
+    // 微信桥接依赖宿主注入（channel 包已不内置宿主仓库相对路径）
+    wechatBridgePath: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../thirdparties/pi-wechat-assistant/src"),
     onStatus: (status, attempt) => botStatusMonitor.handleAdapterStatus(status, attempt),
     onPollOk: () => botStatusMonitor.handlePollOk(),
   });

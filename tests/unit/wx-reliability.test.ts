@@ -8,15 +8,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { redact } from "@pi-agentic-workflow/channel/audit/redact.js";
-import type { BotInboundMessage, WorkflowRegistration } from "@pi-agentic-workflow/channel/contracts/wx.js";
-import type { ExecutionService } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
-import type { RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
-import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
-import { TaskController, type TaskControlCheckpoint, type TaskControlService } from "@pi-agentic-workflow/channel/dispatch/task-control.js";
-import { MessageInbox } from "@pi-agentic-workflow/channel/gateway/message-inbox.js";
+import { redact } from "@mickorz/channel/audit/redact.js";
+import type { BotInboundMessage, WorkflowRegistration } from "@mickorz/channel/contracts/wx.js";
+import type { ExecutionService } from "@mickorz/channel/dispatch/dispatcher.js";
+import type { RoutingLLM } from "@mickorz/channel/dispatch/intent-router.js";
+import { WorkflowRegistry } from "@mickorz/channel/dispatch/registry.js";
+import { TaskController, type TaskControlCheckpoint, type TaskControlService } from "@mickorz/channel/dispatch/task-control.js";
+import { MessageInbox } from "@mickorz/channel/gateway/message-inbox.js";
 import { WechatApp } from "../../src/gateway/wechat-app.ts";
-import { WechatBotAdapter } from "@pi-agentic-workflow/channel/gateway/wechat/bot-adapter.js";
+import { WechatBotAdapter } from "@mickorz/channel/gateway/wechat/bot-adapter.js";
 import { ModelRouter, ModelRoutingLog } from "../../src/model-routing/model-router.ts";
 
 // ── 测试装置 ──

@@ -16,13 +16,13 @@
  */
 
 import path from "node:path";
-import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
+import { PiAgentAdapter } from "@mickorz/pi-adapter";
 import { createPiRunApplicationService } from "../../pi-engine.js";
-import { DispatchError, type RoutePlan } from "@pi-agentic-workflow/channel/contracts/wx.js";
-import { Dispatcher } from "@pi-agentic-workflow/channel/dispatch/dispatcher.js";
-import { IntentRouter, type RoutingLLM } from "@pi-agentic-workflow/channel/dispatch/intent-router.js";
-import { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
-import { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
+import { DispatchError, type RoutePlan } from "@mickorz/channel/contracts/wx.js";
+import { Dispatcher } from "@mickorz/channel/dispatch/dispatcher.js";
+import { IntentRouter, type RoutingLLM } from "@mickorz/channel/dispatch/intent-router.js";
+import { TaskStore } from "@mickorz/channel/dispatch/task-store.js";
+import { WorkflowRegistry } from "@mickorz/channel/dispatch/registry.js";
 
 const MAX_TEXT = 2000; // 超长拒绝（防把上下文塞进路由提示词）
 

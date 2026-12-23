@@ -26,10 +26,10 @@ import type {
   WorkflowExecuteResult,
   WorkflowSearchItem,
 } from "./types.js";
-import type { TaskBinding, RoutePlan } from "@pi-agentic-workflow/channel/contracts/wx.js";
-import type { TaskControlService } from "@pi-agentic-workflow/channel/dispatch/task-control.js";
-import type { TaskStore } from "@pi-agentic-workflow/channel/dispatch/task-store.js";
-import type { WorkflowRegistry } from "@pi-agentic-workflow/channel/dispatch/registry.js";
+import type { TaskBinding, RoutePlan } from "@mickorz/channel/contracts/wx.js";
+import type { TaskControlService } from "@mickorz/channel/dispatch/task-control.js";
+import type { TaskStore } from "@mickorz/channel/dispatch/task-store.js";
+import type { WorkflowRegistry } from "@mickorz/channel/dispatch/registry.js";
 
 export interface TaskControlFacadeDeps {
   registry: WorkflowRegistry;

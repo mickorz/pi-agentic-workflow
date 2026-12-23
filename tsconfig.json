@@ -19,12 +19,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
-    "baseUrl": ".",
-    "paths": {
-      "@pi-agentic-workflow/channel/*": [
-        "packages/channel/dist/src/*"
-      ]
-    }
+    "baseUrl": "."
   },
   "include": [
     "src/**/*.ts"
