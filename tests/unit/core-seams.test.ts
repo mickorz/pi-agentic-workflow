@@ -13,7 +13,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createWorkflowEngine } from "@mickorz/workflow-core";
-import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
+import { JsonlPersistence } from "@mickorz/storage-jsonl";
 import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
 import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";

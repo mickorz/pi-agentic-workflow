@@ -1,7 +1,7 @@
 /**
  * pi-workflow wechat service —— 微信业务装配层（2026-12-14 包化改造）
  *
- * 通用 PM2 后台托管已抽包 @pi-agentic-workflow/pm-service（lifecycle/ecosystem/pm2/autostart/logrotate）；
+ * 通用 PM2 后台托管已抽包 @mickorz/pm-service（lifecycle/ecosystem/pm2/autostart/logrotate）；
  * 本文件只做微信业务装配，不再含 pm2 调用细节：
  *   spec：appName=wechat-bot、entry=<root>/src/cli/index.ts、nodeArgs=--import tsx、
  *         buildArgs=wechat start + consumed flags 绝对路径重写、env PI_WECHAT_SERVICE=1
@@ -28,7 +28,7 @@ import {
   type ServiceAppSpec,
   type LifecycleHooks,
   type Pm2Runner,
-} from "@pi-agentic-workflow/pm-service";
+} from "@mickorz/pm-service";
 import { readServiceLock } from "@pi-agentic-workflow/channel/gateway/service-lock.js";
 import { readBotStatus, aggregateServiceStatus, type BotStatusFile } from "@pi-agentic-workflow/channel/gateway/bot-status.js";
 import { readBotStats } from "@pi-agentic-workflow/channel/gateway/bot-stats.js";

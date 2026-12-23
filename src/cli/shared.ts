@@ -8,8 +8,8 @@ import { parseWorkflowScript } from "@mickorz/workflow-core";
 import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
 import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
 import { nodeSpawnCommandExecutor } from "../adapters/node/node-spawn-command-executor.js";
-import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "@pi-agentic-workflow/storage-jsonl";
-import { appendEvent, lastEventSequence } from "@pi-agentic-workflow/storage-jsonl";
+import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "@mickorz/storage-jsonl";
+import { appendEvent, lastEventSequence } from "@mickorz/storage-jsonl";
 import {
   createManifest,
   hashArgs,

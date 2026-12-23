@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import * as readline from "node:readline/promises";
 import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
-import { loadJournal } from "@pi-agentic-workflow/storage-jsonl";
+import { loadJournal } from "@mickorz/storage-jsonl";
 import { hashArgs, hashContent, isPidAlive, readManifest, runDir } from "@mickorz/workflow-core";
 import { createTerminalCheckpointProvider } from "@pi-agentic-workflow/web-server";
 import { EXIT, executeWorkflowRun } from "../shared.js";

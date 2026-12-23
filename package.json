@@ -27,7 +27,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build -w @pi-agentic-workflow/pm-service && npm run build -w @pi-agentic-workflow/channel && npm run build -w @pi-agentic-workflow/file-watch && tsc",
+    "build": "npm run build -w @pi-agentic-workflow/channel && tsc",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/unit/*.ts",
     "test:integration": "tsx --test tests/integration/*.ts",
@@ -36,15 +36,16 @@
   },
   "dependencies": {
     "@earendil-works/pi-coding-agent": "^1.2.0",
+    "@mickorz/file-watch": "^0.1.0",
+    "@mickorz/pm-service": "^0.1.0",
+    "@mickorz/storage-jsonl": "^0.1.0",
     "@mickorz/workflow-core": "^0.1.0",
-    "acorn": "^8.14.0",
-    "fastify": "^5.12.7",
-    "@pi-agentic-workflow/storage-jsonl": "file:packages/storage-jsonl",
+    "@pi-agentic-workflow/channel": "file:packages/channel",
     "@pi-agentic-workflow/obsidian-extension": "file:packages/obsidian-extension",
     "@pi-agentic-workflow/pi-adapter": "file:packages/pi-adapter",
     "@pi-agentic-workflow/web-server": "file:packages/web-server",
-    "@pi-agentic-workflow/channel": "file:packages/channel",
-    "@pi-agentic-workflow/file-watch": "file:packages/file-watch"
+    "acorn": "^8.14.0",
+    "fastify": "^5.12.7"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

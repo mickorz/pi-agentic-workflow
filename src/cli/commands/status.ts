@@ -9,7 +9,7 @@ import {
   readManifest,
   runDir,
 } from "@mickorz/workflow-core";
-import { journalPath, loadJournal } from "@pi-agentic-workflow/storage-jsonl";
+import { journalPath, loadJournal } from "@mickorz/storage-jsonl";
 
 export async function status(argv: string[]): Promise<number> {
   const runId = argv[0];

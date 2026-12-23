@@ -31,7 +31,7 @@ export type {
   SaveDecisionInput,
 } from "@mickorz/workflow-core";
 export { PersistenceConflictError } from "@mickorz/workflow-core";
-export { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
+export { JsonlPersistence } from "@mickorz/storage-jsonl";
 
 // 根聚合层兼容入口（core 去默认后的宿主默认注入）
 export { createPiWorkflowEngine, createPiRunApplicationService, piRunnerFactory } from "./pi-engine.js";
@@ -46,7 +46,7 @@ export { validateJsonSchema, SchemaValidationError } from "@mickorz/workflow-cor
 export type { SchemaIssue } from "@mickorz/workflow-core";
 
 // 持久化（P2）
-export { loadJournal, appendJournalEntry } from "@pi-agentic-workflow/storage-jsonl";
+export { loadJournal, appendJournalEntry } from "@mickorz/storage-jsonl";
 export {
   listRuns,
   readManifest,
@@ -62,7 +62,7 @@ export type { RunManifest, RunStatus, RunListItem } from "@mickorz/workflow-core
 export { WORKFLOW_EVENT_SCHEMA_VERSION, isWorkflowEvent } from "@mickorz/workflow-core";
 export type { WorkflowEvent, WorkflowEventType, WorkflowEventSink } from "@mickorz/workflow-core";
 export { createEventEmitter } from "@mickorz/workflow-core";
-export { appendEvent, readEvents, validateEventSequence, eventsPath } from "@pi-agentic-workflow/storage-jsonl";
+export { appendEvent, readEvents, validateEventSequence, eventsPath } from "@mickorz/storage-jsonl";
 
 // 引擎公共 API（P3）
 export { createWorkflowEngine } from "@mickorz/workflow-core";

@@ -10,7 +10,7 @@ import {
   snapshotChanges,
   watchFolder,
   type FolderTriggerState,
-} from "@pi-agentic-workflow/file-watch";
+} from "@mickorz/file-watch";
 
 const tmpRoot = async () =>
   await fs.promises.realpath(fs.mkdtempSync(path.join(os.tmpdir(), "file-watch-")));

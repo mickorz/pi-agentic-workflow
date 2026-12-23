@@ -26,7 +26,7 @@ import {
   type Pm2Result,
   type Pm2Runner,
   type ServiceAppSpec,
-} from "@pi-agentic-workflow/pm-service";
+} from "@mickorz/pm-service";
 
 function mkRunner(handler: (args: string[]) => Pm2Result | "record"): { runner: Pm2Runner; commands: string[][] } {
   const commands: string[][] = [];

@@ -15,7 +15,7 @@ import {
   updateManifest,
   writeResult,
 } from "@mickorz/workflow-core";
-import { appendJournalEntry, loadJournal } from "@pi-agentic-workflow/storage-jsonl";
+import { appendJournalEntry, loadJournal } from "@mickorz/storage-jsonl";
 
 function withDir(fn: (dir: string) => Promise<void> | void) {
   return async () => {

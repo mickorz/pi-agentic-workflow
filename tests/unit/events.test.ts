@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { appendEvent, readEvents, validateEventSequence, eventsPath } from "@pi-agentic-workflow/storage-jsonl";
+import { appendEvent, readEvents, validateEventSequence, eventsPath } from "@mickorz/storage-jsonl";
 import { createEventEmitter } from "@mickorz/workflow-core";
 import type { WorkflowEvent } from "@mickorz/workflow-core";
 
