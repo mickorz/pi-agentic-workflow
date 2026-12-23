@@ -27,7 +27,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "npm run build --workspaces --if-present && tsc",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/unit/*.ts",
     "test:integration": "tsx --test tests/integration/*.ts",
