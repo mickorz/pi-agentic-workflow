@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
 
 test("纯函数链：前项结果传入后项", async () => {

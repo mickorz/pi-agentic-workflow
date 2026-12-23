@@ -10,7 +10,7 @@ import path from "node:path";
 import { createWebApp } from "@pi-agentic-workflow/web-server";
 import { ProjectRegistry } from "@pi-agentic-workflow/web-server";
 import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
-import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
+import type { AgentSessionRunner } from "@mickorz/workflow-core";
 import { resolveWebConfig } from "@pi-agentic-workflow/web-server";
 
 interface SseEvent {

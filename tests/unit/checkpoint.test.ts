@@ -2,10 +2,10 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
-import type { JournalEntry } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
+import type { JournalEntry } from "@mickorz/workflow-core";
 
 const SCRIPT = `export const meta = { name: "cp" }
 phase("review")

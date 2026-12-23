@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RunSupervisor } from "@pi-agentic-workflow/web-server";
 import { createRunApplicationService } from "@pi-agentic-workflow/web-server";
-import { readManifest } from "@pi-agentic-workflow/core";
+import { readManifest } from "@mickorz/workflow-core";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const workerEntry = path.join(repoRoot, "src/server/worker-main.ts");

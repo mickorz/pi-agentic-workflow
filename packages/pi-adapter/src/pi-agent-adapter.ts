@@ -17,11 +17,11 @@
 
 import { randomUUID } from "node:crypto";
 import { createAgentSession, SessionManager } from "@earendil-works/pi-coding-agent";
-import type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "@pi-agentic-workflow/core";
-import type { AgentUsage } from "@pi-agentic-workflow/core";
+import type { AgentSessionRunner, AgentRunOptions, AgentExecutionResult } from "@mickorz/workflow-core";
+import type { AgentUsage } from "@mickorz/workflow-core";
 import { ModelResolver } from "./model-resolver.js";
 import { resolveToolProfile } from "./tool-profiles.js";
-import { validateJsonSchema } from "@pi-agentic-workflow/core";
+import { validateJsonSchema } from "@mickorz/workflow-core";
 
 export interface PiAdapterOptions {
   /** 会话默认工作目录 */

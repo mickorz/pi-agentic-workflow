@@ -35,7 +35,7 @@ import type { WebServerConfig } from "./config.js";
 import type { RunApplicationService } from "./application/run-service.js";
 import { ServiceError, type StartRunOptions } from "./application/run-service.js";
 import { ProjectError, type ProjectRegistry } from "./projects.js";
-import type { WorkflowEvent } from "@pi-agentic-workflow/core";
+import type { WorkflowEvent } from "@mickorz/workflow-core";
 import { registerStaticRoutes } from "./static-routes.js";
 
 export interface WebAppDeps {

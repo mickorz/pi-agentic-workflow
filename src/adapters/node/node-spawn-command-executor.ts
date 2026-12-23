@@ -16,9 +16,9 @@ import {
   DEFAULT_COMMAND_TIMEOUT_MS,
   type CommandContext,
   type CommandExecutor,
-} from "@pi-agentic-workflow/core";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
-import type { CommandResult, CommandSpec } from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
+import type { CommandResult, CommandSpec } from "@mickorz/workflow-core";
 
 export class NodeSpawnCommandExecutor implements CommandExecutor {
   async execute(spec: CommandSpec, context: CommandContext): Promise<CommandResult> {

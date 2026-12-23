@@ -4,7 +4,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { isWorkflowEvent, validateEventSequence, type WorkflowEvent } from "@pi-agentic-workflow/core";
+import { isWorkflowEvent, validateEventSequence, type WorkflowEvent } from "@mickorz/workflow-core";
 
 export function eventsPath(runDir: string): string {
   return path.join(runDir, "events.jsonl");

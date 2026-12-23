@@ -9,8 +9,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createManifest, readManifest, TERMINAL_STATUSES, updateManifest } from "@pi-agentic-workflow/core";
-import type { RunManifest } from "@pi-agentic-workflow/core";
+import { createManifest, readManifest, TERMINAL_STATUSES, updateManifest } from "@mickorz/workflow-core";
+import type { RunManifest } from "@mickorz/workflow-core";
 
 function tmpBase(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "v2-terminal-guard-"));

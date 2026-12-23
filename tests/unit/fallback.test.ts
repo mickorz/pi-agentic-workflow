@@ -2,9 +2,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
 
 test("首候选成功即返回", async () => {
   const { runner } = makeRunner(async () => ({ type: "text" as const, value: "first", sessionId: "s" }));

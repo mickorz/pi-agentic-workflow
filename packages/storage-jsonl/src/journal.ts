@@ -9,7 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import type { JournalEntry } from "@pi-agentic-workflow/core";
+import type { JournalEntry } from "@mickorz/workflow-core";
 
 export type { JournalEntry };
 export type Journal = Map<string, JournalEntry & { key: string }>;

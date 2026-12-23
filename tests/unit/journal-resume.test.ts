@@ -2,9 +2,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import type { JournalEntry } from "@pi-agentic-workflow/core";
+import type { JournalEntry } from "@mickorz/workflow-core";
 
 const THREE_NODE = `export const meta = { name: "three_node" }
 phase("work")

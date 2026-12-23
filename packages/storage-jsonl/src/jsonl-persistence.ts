@@ -28,7 +28,7 @@ import {
   writeResult,
   type RunListItem,
   type RunManifestOnDisk,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 import { appendJournalEntry, loadJournal } from "./journal.js";
 import { appendEvent, lastEventSequence, readEvents } from "./jsonl-sink.js";
 import {
@@ -38,9 +38,9 @@ import {
   type SaveDecisionInput,
   type TransitionRunInput,
   type WorkflowPersistence,
-} from "@pi-agentic-workflow/core";
-import type { JournalEntry } from "@pi-agentic-workflow/core";
-import type { WorkflowEvent } from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
+import type { JournalEntry } from "@mickorz/workflow-core";
+import type { WorkflowEvent } from "@mickorz/workflow-core";
 
 /**
  * ownerInstanceId 是否指向存活执行实例："engine-<pid>" 格式解析 pid 检查；

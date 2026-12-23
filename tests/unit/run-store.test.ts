@@ -14,7 +14,7 @@ import {
   runsRoot,
   updateManifest,
   writeResult,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 import { appendJournalEntry, loadJournal } from "@pi-agentic-workflow/storage-jsonl";
 
 function withDir(fn: (dir: string) => Promise<void> | void) {

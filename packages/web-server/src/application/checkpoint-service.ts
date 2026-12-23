@@ -15,7 +15,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { runDir } from "@pi-agentic-workflow/core";
+import { runDir } from "@mickorz/workflow-core";
 import type { CheckpointRecordV2, RunDecision } from "../web.js";
 
 interface RequestedLine {

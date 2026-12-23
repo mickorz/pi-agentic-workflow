@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWorkflowEngine } from "@pi-agentic-workflow/core";
+import { createWorkflowEngine } from "@mickorz/workflow-core";
 import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 import { makeRunner } from "../helpers/fake-runner.js";
 
@@ -140,7 +140,7 @@ test("resume：engine 恢复回放已提交节点", withBase(async (base, script
   assert.equal(calls, 1);
 
   // 标记为 interrupted 后 resume（绕过 completed 检查：用新 run 模拟 —— 直接验证哈希拒绝）
-  const { WorkflowError, WorkflowErrorCode } = await import("@pi-agentic-workflow/core");
+  const { WorkflowError, WorkflowErrorCode } = await import("@mickorz/workflow-core");
   // completed 不能 resume
   const resumed = await engine.resume(first.runId).then(
     () => "ok",

@@ -3,9 +3,9 @@
  */
 
 import path from "node:path";
-import { runWorkflow } from "@pi-agentic-workflow/core";
-import { parseWorkflowScript } from "@pi-agentic-workflow/core";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
+import { parseWorkflowScript } from "@mickorz/workflow-core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
 import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
 import { nodeSpawnCommandExecutor } from "../adapters/node/node-spawn-command-executor.js";
 import { appendJournalEntry, loadJournal, type Journal, type JournalEntry } from "@pi-agentic-workflow/storage-jsonl";
@@ -18,9 +18,9 @@ import {
   updateManifest,
   writeResult,
   type RunManifestOnDisk,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 import type { ConfirmChannel } from "@pi-agentic-workflow/web-server";
-import type { WorkflowEvent } from "@pi-agentic-workflow/core";
+import type { WorkflowEvent } from "@mickorz/workflow-core";
 
 export interface ExecuteOptions {
   baseDir: string;

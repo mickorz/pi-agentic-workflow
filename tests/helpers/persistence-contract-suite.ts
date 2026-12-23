@@ -20,7 +20,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { PersistenceConflictError, type WorkflowPersistence } from "@pi-agentic-workflow/core";
+import { PersistenceConflictError, type WorkflowPersistence } from "@mickorz/workflow-core";
 import { spawnSync } from "node:child_process";
 
 export interface ContractSuiteContext {

@@ -10,10 +10,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createWorkflowEngine } from "@pi-agentic-workflow/core";
+import { createWorkflowEngine } from "@mickorz/workflow-core";
 import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { hashArgs, hashContent, runDir } from "@pi-agentic-workflow/core";
+import { hashArgs, hashContent, runDir } from "@mickorz/workflow-core";
 
 const SCRIPT = `export const meta = { name: "v1_compat_demo" }
 const a = await agent("one", { label: "n1" })

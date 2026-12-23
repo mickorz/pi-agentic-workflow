@@ -9,7 +9,7 @@ import {
   isPidAlive,
   readManifest,
   updateManifest,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 
 export async function stop(argv: string[]): Promise<number> {
   const runId = argv[0];

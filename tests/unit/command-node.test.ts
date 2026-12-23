@@ -5,11 +5,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { nodeSpawnCommandExecutor } from "../../src/adapters/node/node-spawn-command-executor.js";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
-import type { JournalEntry } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
+import type { JournalEntry } from "@mickorz/workflow-core";
 
 const echoRunner = () => makeRunner(async (p) => ({ type: "text" as const, value: `v:${p}`, sessionId: "s" }));
 

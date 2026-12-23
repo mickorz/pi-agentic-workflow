@@ -5,11 +5,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
 import { appendEvent, readEvents, validateEventSequence, eventsPath } from "@pi-agentic-workflow/storage-jsonl";
-import { createEventEmitter } from "@pi-agentic-workflow/core";
-import type { WorkflowEvent } from "@pi-agentic-workflow/core";
+import { createEventEmitter } from "@mickorz/workflow-core";
+import type { WorkflowEvent } from "@mickorz/workflow-core";
 
 const SCRIPT = `export const meta = { name: "evt", phases: [{ title: "p1" }] }
 phase("p1")

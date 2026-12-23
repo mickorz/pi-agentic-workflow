@@ -21,7 +21,7 @@ import {
   vaultQueryCanonicalize,
 } from "@pi-agentic-workflow/obsidian-extension";
 import { detectPython } from "@pi-agentic-workflow/obsidian-extension";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";
 import { makeRunner } from "../helpers/fake-runner.js";
 

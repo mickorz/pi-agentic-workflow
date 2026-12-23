@@ -10,7 +10,7 @@
  * pi-code-mode 等其他宿主不使用本文件（自带 runner 与沙盒 commandExecutor）。
  */
 
-import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "@pi-agentic-workflow/core";
+import { createWorkflowEngine, type EngineConfig, type WorkflowEngine } from "@mickorz/workflow-core";
 import { PiAgentAdapter } from "@pi-agentic-workflow/pi-adapter";
 import { nodeSpawnCommandExecutor } from "./adapters/node/node-spawn-command-executor.js";
 import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-extension";

@@ -17,9 +17,9 @@ import {
   detectPython,
   vaultResolve,
 } from "@pi-agentic-workflow/obsidian-extension";
-import { runWorkflow } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
 import { makeRunner } from "../helpers/fake-runner.js";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
 
 const dmDir = path.resolve("packages/wx-article/scripts/draft_manager");
 const resolverScript = path.join(dmDir, "vault_resolver.py");

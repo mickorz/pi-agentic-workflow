@@ -30,12 +30,12 @@ import {
   updateManifest,
   type RunListItem,
   type RunManifestOnDisk,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 import { appendEvent } from "@pi-agentic-workflow/storage-jsonl";
 import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
-import type { WorkflowEvent } from "@pi-agentic-workflow/core";
-import { parseWorkflowScript } from "@pi-agentic-workflow/core";
-import { WorkflowScriptError } from "@pi-agentic-workflow/core";
+import type { WorkflowEvent } from "@mickorz/workflow-core";
+import { parseWorkflowScript } from "@mickorz/workflow-core";
+import { WorkflowScriptError } from "@mickorz/workflow-core";
 import {
   createWorkflowEngine,
   type CheckpointDecision,
@@ -43,7 +43,7 @@ import {
   type WorkflowEngine,
   type WorkflowHandle,
   type WorkflowInput,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 
 /** 内存事件队列上限（与 engine 一致；超出丢弃最旧，消费者走持久层游标） */
 const EVENT_BUFFER_LIMIT = 500;

@@ -27,8 +27,8 @@ import { createObsidianCapabilityRegistry } from "@pi-agentic-workflow/obsidian-
 import { renderPendingActionApproval } from "../../src/agent-host/pending-flow.js";
 import { TaskControlFacade } from "../../src/agent-host/task-control-facade.js";
 import { computeArgsDigest, computeRegistryDigest } from "../../src/agent-host/digest.js";
-import { runWorkflow } from "@pi-agentic-workflow/core";
-import { WorkflowError, WorkflowErrorCode } from "@pi-agentic-workflow/core";
+import { runWorkflow } from "@mickorz/workflow-core";
+import { WorkflowError, WorkflowErrorCode } from "@mickorz/workflow-core";
 import type { PendingAction } from "../../src/agent-host/types.js";
 
 // 测试从仓库根运行（npm test / tsx --test），与 vault-resolver.test.ts 一致用 cwd 相对定位
@@ -401,7 +401,7 @@ test("article_publish：vault_ref 定位 → 状态检查失败 early-exit（rej
 });
 
 test("article_prepare / obsidian_outline：parseWorkflowScript 可解析且定位段在首相位", async () => {
-  const { parseWorkflowScript } = await import("@pi-agentic-workflow/core");
+  const { parseWorkflowScript } = await import("@mickorz/workflow-core");
   const prepare = parseWorkflowScript(
     fs.readFileSync(path.resolve("packages/wx-article/scripts/article_prepare.js"), "utf8"),
   );

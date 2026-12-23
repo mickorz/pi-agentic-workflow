@@ -15,7 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { wechatService, findPm2App } from "../../src/cli/commands/wechat-service.js";
 import type { Pm2Result, Pm2Runner } from "@pi-agentic-workflow/pm-service";
-import { listRuns } from "@pi-agentic-workflow/core";
+import { listRuns } from "@mickorz/workflow-core";
 
 function mkRunner(handler: (args: string[]) => Pm2Result | "record"): { runner: Pm2Runner; commands: string[][] } {
   const commands: string[][] = [];

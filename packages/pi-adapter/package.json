@@ -1,7 +1,7 @@
 {
   "name": "@pi-agentic-workflow/pi-adapter",
   "version": "0.1.0",
-  "description": "Pi coding agent adapter for @pi-agentic-workflow/core's AgentSessionRunner: session isolation, tool profiles (explore/general), model resolution, usage tracking",
+  "description": "Pi coding agent adapter for @mickorz/workflow-core's AgentSessionRunner: session isolation, tool profiles (explore/general), model resolution, usage tracking",
   "type": "module",
   "license": "MIT",
   "main": "./dist/src/index.js",
@@ -27,7 +27,7 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@pi-agentic-workflow/core": "^0.1.0",
+    "@mickorz/workflow-core": "^0.1.0",
     "@earendil-works/pi-coding-agent": "^1.2.0",
     "@earendil-works/pi-ai": "^1.4.0"
   }

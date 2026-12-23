@@ -14,16 +14,16 @@
 
 import path from "node:path";
 import fs from "node:fs";
-import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory, type WorkflowCapabilityRegistry } from "@pi-agentic-workflow/core";
-import type { CommandExecutor } from "@pi-agentic-workflow/core";
-import type { WorkflowPersistence } from "@pi-agentic-workflow/core";
-import type { WorkflowEvent } from "@pi-agentic-workflow/core";
+import { createWorkflowEngine, type WorkflowEngine, type WorkflowHandle, type RunSnapshot, WorkflowScriptError, type RunnerFactory, type WorkflowCapabilityRegistry } from "@mickorz/workflow-core";
+import type { CommandExecutor } from "@mickorz/workflow-core";
+import type { WorkflowPersistence } from "@mickorz/workflow-core";
+import type { WorkflowEvent } from "@mickorz/workflow-core";
 import { CheckpointService } from "./checkpoint-service.js";
 import { loadJournal } from "@pi-agentic-workflow/storage-jsonl";
 import { JsonlPersistence } from "@pi-agentic-workflow/storage-jsonl";
-import { readManifest, updateManifest, isPidAlive, runDir, type RunListItem } from "@pi-agentic-workflow/core";
+import { readManifest, updateManifest, isPidAlive, runDir, type RunListItem } from "@mickorz/workflow-core";
 import type { CheckpointRecordV2, RunDecision } from "../web.js";
-import type { AgentSessionRunner } from "@pi-agentic-workflow/core";
+import type { AgentSessionRunner } from "@mickorz/workflow-core";
 
 export type ServiceErrorCode =
   | "INVALID_INPUT"

@@ -32,7 +32,7 @@ import {
 import { readServiceLock } from "@pi-agentic-workflow/channel/gateway/service-lock.js";
 import { readBotStatus, aggregateServiceStatus, type BotStatusFile } from "@pi-agentic-workflow/channel/gateway/bot-status.js";
 import { readBotStats } from "@pi-agentic-workflow/channel/gateway/bot-stats.js";
-import { listRuns } from "@pi-agentic-workflow/core";
+import { listRuns } from "@mickorz/workflow-core";
 import { DEFAULT_WORKFLOW_SOURCES } from "@pi-agentic-workflow/channel/dispatch/workflow-sources.js";
 
 const PM2_APP_NAME = "wechat-bot";

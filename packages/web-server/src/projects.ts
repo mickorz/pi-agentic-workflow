@@ -13,9 +13,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { parseWorkflowScript } from "@pi-agentic-workflow/core";
-import type { WorkflowMeta } from "@pi-agentic-workflow/core";
-import { WorkflowError } from "@pi-agentic-workflow/core";
+import { parseWorkflowScript } from "@mickorz/workflow-core";
+import type { WorkflowMeta } from "@mickorz/workflow-core";
+import { WorkflowError } from "@mickorz/workflow-core";
 
 /** 遍历上限（防白名单根被海量文件拖垮服务） */
 const MAX_WORKFLOW_FILES = 500;

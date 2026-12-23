@@ -2,7 +2,7 @@
  * pi-workflow list —— 列出全部 run（含死进程补偿态）
  */
 
-import { listRuns } from "@pi-agentic-workflow/core";
+import { listRuns } from "@mickorz/workflow-core";
 
 export async function list(_argv: string[]): Promise<number> {
   const runs = listRuns(process.cwd());

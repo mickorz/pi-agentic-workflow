@@ -8,7 +8,7 @@ import {
   isPidAlive,
   readManifest,
   runDir,
-} from "@pi-agentic-workflow/core";
+} from "@mickorz/workflow-core";
 import { journalPath, loadJournal } from "@pi-agentic-workflow/storage-jsonl";
 
 export async function status(argv: string[]): Promise<number> {
