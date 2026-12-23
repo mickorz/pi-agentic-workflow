@@ -64,3 +64,4 @@ packages/content-intelligence/collectors/out/
 sandbox/*
 !sandbox/README.md
 !sandbox/durable-bridge-poc/
+.mstack-state.json
