@@ -87,3 +87,7 @@
 	path = thirdparties/LoopForge
 	url = https://github.com/Tencent/LoopForge.git
 	branch = main
+[submodule "thirdparties/orca-flow"]
+	path = thirdparties/orca-flow
+	url = https://github.com/Paul-Jeo/orca-flow.git
+	branch = main
